@@ -1,0 +1,22 @@
+{
+  "public/assets/avenue.jpg": {
+    "input": "View_Avenue.jpg",
+    "source_sha256": "f7bc52b391dc872a4018a2dd211974cc554ba85a60349c2b5d5d57cca09bdd82",
+    "sha256": "5d12d4c36ad27bd3abf86fce84ac815471b85331532fd5e1f2f10617689df819"
+  },
+  "public/assets/gate.jpg": {
+    "input": "View_Gate.jpg",
+    "source_sha256": "bd358f130f1d7e22d37fc2ae976dbe24516ea982fd1f7bc64136aa0c5cc870e0",
+    "sha256": "a1eb5eed16517ae6db5ba0f9a594aed133c45c8128bed0bc9eea676f1f1f8ea5"
+  },
+  "public/assets/library.jpg": {
+    "input": "View_Library.jpg",
+    "source_sha256": "aed1833f0de71a585a940d36c9e0b2c6aef1ddeeb7e4b6c2bd22268a0c57f082",
+    "sha256": "1ae43fe76d247e8dfd5ec22d3b3bf6d23e39b169700489556076853c31e95edc"
+  },
+  "public/assets/jinjiang.jpg": {
+    "input": "View_Jinjiang.jpg",
+    "source_sha256": "26c7a4e6d217f069fdcfac05e6eb0a716263afad343b647c43f405cf0cd4d7de",
+    "sha256": "7576877b000db019821ef8758a955ae469f454baa17024fb815415b501f72f97"
+  }
+}

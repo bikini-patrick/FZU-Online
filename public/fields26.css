@@ -1,0 +1,24 @@
+#sports26:empty{display:none}
+#sports26{position:absolute;left:50%;bottom:56px;transform:translateX(-50%);max-width:min(370px,90vw);width:max-content;min-width:260px;padding:10px 14px;color:#fff;background:linear-gradient(115deg,#0c3349f7,#0a4c50f2);border-radius:17px;border:1px solid #cffffc45;box-shadow:0 5px 18px #08293a3d;font-size:13px;font-weight:600}
+.s26top,.s26controls,.s26top span{display:flex;align-items:center;justify-content:center;gap:8px}
+.s26top{color:#ddf4f6;margin-bottom:8px;font-size:12px;font-variant-numeric:tabular-nums}
+.s26top strong{color:#ffdd8b;white-space:nowrap}
+.s26top span{gap:3px;white-space:nowrap}
+.s26top b{display:block;max-width:4em;text-overflow:ellipsis;overflow:hidden}
+#sports26 button{padding:8px 13px;min-height:34px;font-size:13px;font-weight:700;border-radius:30px}
+#sports26 .s26go{background:#ffcb75;color:#422504;gap:6px}
+#sports26 .s26go kbd{border:1px solid #75430a88;border-radius:5px;padding:0 4px}
+#sports26 .s26cancel{background:#ffffff1f;color:white}
+.s26result{text-align:center;color:#fff0ac;line-height:34px}
+.s26bar{height:12px;margin:10px 3px 12px;background:linear-gradient(90deg,#b8d5e259 28%,#8fe8cb 28% 46%,#ffe297 46% 54%,#8fe8cb 54% 72%,#b8d5e259 72%);position:relative;border-radius:9px}
+.s26bar.s26basket{background:linear-gradient(90deg,#b8d5e259 36%,#8fe8cb 36% 46%,#ffe297 46% 54%,#8fe8cb 54% 64%,#b8d5e259 64%)}
+.s26bar i{position:absolute;left:0;top:-4px;height:20px;width:6px;background:#fff;box-shadow:0 1px 5px #102d40aa;transform:translateX(-50%);border-radius:5px;animation:s26sweep 1600ms linear infinite alternate}
+@keyframes s26sweep{to{left:100%}}
+@media(pointer:coarse),(max-width:780px){
+ #sports26{bottom:max(11px,env(safe-area-inset-bottom));padding:8px 10px}
+ #sports26 .s26go kbd{display:none}
+ .s26top{font-size:11px;gap:4px}.s26top b{max-width:3em}
+}
+@media(max-width:590px) and (orientation:portrait){#sports26{bottom:max(177px,calc(env(safe-area-inset-bottom) + 162px))}}
+@media(max-width:620px) and (orientation:landscape){#sports26{min-width:210px;max-width:50vw}.s26top span:nth-of-type(n+3){display:none}.s26controls{gap:4px}#sports26 button{padding:7px 9px;font-size:12px}}
+

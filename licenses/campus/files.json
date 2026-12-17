@@ -1,0 +1,941 @@
+{
+  "edition": "FZU-Online 3.3",
+  "source_archive": "FZU-Online-v3.3.0-source.zip",
+  "source_url": "https://github.com/bikini-patrick/FZU-Online/releases/download/v3.3.0/FZU-Online-v3.3.0-source.zip",
+  "description": "同版配对目录。内含混合来源，分类仅用于定位，请查分项条款。",
+  "attribution": "© OpenStreetMap contributors",
+  "license_for_osm": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "osm": {
+    "counts": {
+      "node": 10414,
+      "way": 894,
+      "relation": 51
+    },
+    "tags": {
+      "highway": 770,
+      "surface": 18,
+      "lanes": 30,
+      "maxspeed": 22,
+      "building:levels": 21,
+      "website": 2
+    },
+    "surface_by_highway": {
+      "primary": 4,
+      "secondary": 6,
+      "tertiary": 4,
+      "trunk": 3,
+      "unclassified": 1
+    }
+  },
+  "counts": {
+    "routes-and-manifests": 16,
+    "rebuild-source": 55,
+    "campus-intermediate": 15,
+    "ODbL-1.0-extract": 1,
+    "CC0-environment": 9,
+    "game-assets": 36,
+    "CC-BY-4.0-original": 18
+  },
+  "files": [
+    {
+      "path": "community/places/avenue.json",
+      "group": "routes-and-manifests",
+      "bytes": 446,
+      "sha256": "869f06d3f184b847f629b458b44b1915493fb30a6a378c2b75a930883d1f69f7"
+    },
+    {
+      "path": "community/places/class.json",
+      "group": "routes-and-manifests",
+      "bytes": 427,
+      "sha256": "2abe97ccde52784d49b30d19d5e20a75f797eb813eb54b4164ff32ab8322222e"
+    },
+    {
+      "path": "community/places/dial.json",
+      "group": "routes-and-manifests",
+      "bytes": 426,
+      "sha256": "a2161bbf6821d1f013785507623a0081aac7b1d1943c5079d4902f063a9d59b0"
+    },
+    {
+      "path": "community/places/dorm.json",
+      "group": "routes-and-manifests",
+      "bytes": 400,
+      "sha256": "38dbca78cdab2df1a7db665b6d3dd315c0831a5dd9e940aec66f8ddd720e5eed"
+    },
+    {
+      "path": "community/places/food.json",
+      "group": "routes-and-manifests",
+      "bytes": 424,
+      "sha256": "bb9395a28f8d62e70cf0582d1e1cb5fda467e43c6a7412f660c996e75ac25aed"
+    },
+    {
+      "path": "community/places/gate.json",
+      "group": "routes-and-manifests",
+      "bytes": 430,
+      "sha256": "37a4ed189b8681394d5eddd8bc8a0a92e9354820f3b69d388f7b5285cd72e568"
+    },
+    {
+      "path": "community/places/jinjiang.json",
+      "group": "routes-and-manifests",
+      "bytes": 414,
+      "sha256": "c48e247054408e1e0de5740186a3daeec7f9664e44c447ae8ff6151853834999"
+    },
+    {
+      "path": "community/places/rose.json",
+      "group": "routes-and-manifests",
+      "bytes": 452,
+      "sha256": "a8dfb0ccae94e2cccf9a49a6717f2c588908f91a7b1f9b19f82959ea301cf508"
+    },
+    {
+      "path": "community/places/study.json",
+      "group": "routes-and-manifests",
+      "bytes": 415,
+      "sha256": "abf9d178e07a9df8cd2f6122aba604ab4ce456e9f2021cd7370c2494e2bb73a1"
+    },
+    {
+      "path": "model/README.md",
+      "group": "rebuild-source",
+      "bytes": 3468,
+      "sha256": "3146186352cc7408ffd7a1efec07e1837fca40f1b59ac17b885ca0f21c10b8c9"
+    },
+    {
+      "path": "model/data/baseline.gz",
+      "group": "campus-intermediate",
+      "bytes": 767894,
+      "sha256": "1155ab7272585b7e148065cc5b09bec10464192e12515c12cfb190de8eaa0637"
+    },
+    {
+      "path": "model/data/belt.gz",
+      "group": "campus-intermediate",
+      "bytes": 47331,
+      "sha256": "1a8cbbdc2d6ca665697e825e04f5467f778762ad7fd9eb53f9d4714864d18d0d"
+    },
+    {
+      "path": "model/data/belt_orig.gz",
+      "group": "campus-intermediate",
+      "bytes": 49008,
+      "sha256": "d417ed8a77758b9585fadd8c9247be67881cf8b3232b1fd070f865b816046b0b"
+    },
+    {
+      "path": "model/data/campus.json.gz",
+      "group": "campus-intermediate",
+      "bytes": 771045,
+      "sha256": "8ae2b27dcd826b56cc7f0799e915bed2df1122a1fcf6fa5691d52dfcf5b21df3"
+    },
+    {
+      "path": "model/data/dial.gz",
+      "group": "campus-intermediate",
+      "bytes": 62916,
+      "sha256": "be833f998aa51133d808a0754be119578cf2e86dbeb9e5d346c782ee67e9c99e"
+    },
+    {
+      "path": "model/data/fascia.gz",
+      "group": "campus-intermediate",
+      "bytes": 299977,
+      "sha256": "59bc323d0b64e52d9ad8319d41ba91a29a6bc5499f68bcd3c72d2aad040a603f"
+    },
+    {
+      "path": "model/data/fzu.osm",
+      "group": "ODbL-1.0-extract",
+      "bytes": 1581808,
+      "sha256": "13e69f9b189c42aae4dbaec0d63f70d4954938bf1369d1a28c56a9f2a6a86886"
+    },
+    {
+      "path": "model/data/gate.json.gz",
+      "group": "campus-intermediate",
+      "bytes": 14365,
+      "sha256": "586fdaa5ceeb6d2004bc24a4d3ccc3afbb4662233ea25a24edb73bde6b065755"
+    },
+    {
+      "path": "model/data/grass.jpg",
+      "group": "CC0-environment",
+      "bytes": 666655,
+      "sha256": "57b8041bfe0d0f01430e4dbaad45e7ddddf0a9fc97317f90dbc51f7b0d9e1b5d"
+    },
+    {
+      "path": "model/data/grassN.jpg",
+      "group": "CC0-environment",
+      "bytes": 904956,
+      "sha256": "1aa3e23bff453f152e089b9f83aa36b4901651e019f7e2ca01d5331a9bbbda78"
+    },
+    {
+      "path": "model/data/letters.json.gz",
+      "group": "campus-intermediate",
+      "bytes": 11973,
+      "sha256": "93801cf870289f5252096fc13c3c103702bc0170f10624a1ebaf61caf4e310c2"
+    },
+    {
+      "path": "model/data/pave.jpg",
+      "group": "CC0-environment",
+      "bytes": 1178347,
+      "sha256": "791d39aadbd48b483468d2ed68d21efce5be197c1d91cf7f3fad7e561c8e7675"
+    },
+    {
+      "path": "model/data/paveN.jpg",
+      "group": "CC0-environment",
+      "bytes": 738746,
+      "sha256": "a7c962384c155498d1878cda1dca7a4ad738cb15fdb06e3c3ec11238be355b37"
+    },
+    {
+      "path": "model/data/quads.gz",
+      "group": "campus-intermediate",
+      "bytes": 1107865,
+      "sha256": "9d22542e654a3e0e37858b565a616ba787c9d79bfa467c60428211eb83aabc35"
+    },
+    {
+      "path": "model/data/road.jpg",
+      "group": "CC0-environment",
+      "bytes": 731707,
+      "sha256": "1aa5ce99f58a625c71d48cfc3e68b65ca85ccb00f39e045c0a928608a0ea25ed"
+    },
+    {
+      "path": "model/data/roadN.jpg",
+      "group": "CC0-environment",
+      "bytes": 1240122,
+      "sha256": "42a1c381b53204e83a982db2864479a30bc127bbdeebb1006f8ee51bff099df3"
+    },
+    {
+      "path": "model/data/sky.hdr",
+      "group": "CC0-environment",
+      "bytes": 5451493,
+      "sha256": "5244534e9cf5b606f2ff513aa00ddb161b0a4826ffd88a0d3bd03ac29247d198"
+    },
+    {
+      "path": "model/data/walk.bin.gz",
+      "group": "campus-intermediate",
+      "bytes": 2487331,
+      "sha256": "41dde25787747708718b7046a7d14a569f7165c99f9e813ba218d840d2378cff"
+    },
+    {
+      "path": "model/data/wall.jpg",
+      "group": "CC0-environment",
+      "bytes": 531968,
+      "sha256": "446261c8d9ae49e5ca9858fe590a71a53cbd3c3b5fcf54f6adcc5c14a649c14f"
+    },
+    {
+      "path": "model/data/wallN.jpg",
+      "group": "CC0-environment",
+      "bytes": 993350,
+      "sha256": "91fb0da4686d6735e6091974c235c0eefd26fd27840547cbfe03b1e6fcde3544"
+    },
+    {
+      "path": "model/output/Qishan-V8.1.blend",
+      "group": "campus-intermediate",
+      "bytes": 79182725,
+      "sha256": "1b4a875dbbde534f676e5d63c2c46235af329f951c99f3ca0abe99dbd47d190d"
+    },
+    {
+      "path": "model/output/chunks.gz",
+      "group": "campus-intermediate",
+      "bytes": 274739,
+      "sha256": "dbcb555f7affa5b56ad7ca425bd42edb6a728e9dcfc00815acd8e323dd5c1689"
+    },
+    {
+      "path": "model/output/sky.jpg",
+      "group": "campus-intermediate",
+      "bytes": 273080,
+      "sha256": "f17c88d90feeb84b8a4682cad06d5a3b4cf3a1be8815ca6187c12c52aa95ec23"
+    },
+    {
+      "path": "model/output/woods.png",
+      "group": "campus-intermediate",
+      "bytes": 1040471,
+      "sha256": "e513e70a1cf14e599823230819b2e1759612b392975dbfc21fd2b310b72d8633"
+    },
+    {
+      "path": "model/output/world.gz",
+      "group": "campus-intermediate",
+      "bytes": 25441692,
+      "sha256": "0d6c2a50bb7408f2d1bfea1b5f41f127c66e6e16afbc274f22f1ab06f6b9e7c5"
+    },
+    {
+      "path": "model/rebuild.py",
+      "group": "rebuild-source",
+      "bytes": 1916,
+      "sha256": "fb95fac37c2319ddfcb7b0e2aee895805fe68f2559473f9d7affc698653f25dd"
+    },
+    {
+      "path": "model/requirements.txt",
+      "group": "rebuild-source",
+      "bytes": 199,
+      "sha256": "c6a559fabc9eef8281bd004a91de279023ccdb86f1a7ce36e70dc15f518f7bae"
+    },
+    {
+      "path": "model/src/academic.py",
+      "group": "rebuild-source",
+      "bytes": 5441,
+      "sha256": "a8794b316763fc030a3edbd121d19ba4f89f77c5a552812965c72c83931b4e1a"
+    },
+    {
+      "path": "model/src/belt.py",
+      "group": "rebuild-source",
+      "bytes": 1155,
+      "sha256": "33a6755e8e76f059c95a2559ffe9f0a550d8ba6efa77465aeb4fb8508f628d46"
+    },
+    {
+      "path": "model/src/botany.py",
+      "group": "rebuild-source",
+      "bytes": 13088,
+      "sha256": "1f5ffe04d72532eb7de3518e9fd3c29d2dbb4f733627f6763019a556b5bcaefa"
+    },
+    {
+      "path": "model/src/build.py",
+      "group": "rebuild-source",
+      "bytes": 26574,
+      "sha256": "3c8993e017fb839ed689555ae4737a2da99ddf03335ba5722c446606dac73a21"
+    },
+    {
+      "path": "model/src/build_flight.py",
+      "group": "rebuild-source",
+      "bytes": 8905,
+      "sha256": "51234fae377fa2831ba2451cae69b512e42f355c276c200e5acbbd2776bb04c2"
+    },
+    {
+      "path": "model/src/build_map.py",
+      "group": "rebuild-source",
+      "bytes": 14516,
+      "sha256": "37cce17eb16aaee8b16cc9197fb9834f17e894a402e452611dd7331746c56930"
+    },
+    {
+      "path": "model/src/canteens.py",
+      "group": "rebuild-source",
+      "bytes": 21416,
+      "sha256": "dd78d8a2d87234ed125313d2c21f1e466db22175206cfc43ad1fda2d06fe229b"
+    },
+    {
+      "path": "model/src/colleges.py",
+      "group": "rebuild-source",
+      "bytes": 31749,
+      "sha256": "d4cbbe025391e9d2a8d4e1bfaa57135284b23935255b5832db823e92b4cbc001"
+    },
+    {
+      "path": "model/src/dialtext.py",
+      "group": "rebuild-source",
+      "bytes": 1956,
+      "sha256": "fed8d35fc48aa41fb584a932e51a92ee6623e80d99546cf1b648317cc9793635"
+    },
+    {
+      "path": "model/src/dorm_detail.py",
+      "group": "rebuild-source",
+      "bytes": 7974,
+      "sha256": "18df99438f37f9f9fada95d743e0d3eaa9f844cdf3efb42a94e685d35e5ffe24"
+    },
+    {
+      "path": "model/src/east_frame.py",
+      "group": "rebuild-source",
+      "bytes": 288,
+      "sha256": "903d63963aeeadbc51b7687247fc462c8f09ea76b64a9a408d9b58c26b51d085"
+    },
+    {
+      "path": "model/src/east_routes.py",
+      "group": "rebuild-source",
+      "bytes": 9451,
+      "sha256": "6014a563b1ce99b6374969c5e65aaa5a5ef7ed516ee2a621028618ee52ce54ec"
+    },
+    {
+      "path": "model/src/eastgate.py",
+      "group": "rebuild-source",
+      "bytes": 16163,
+      "sha256": "820bd87eed0e1ce0eeed43f8e8aaded5f086878a992b479637793e57d01359c3"
+    },
+    {
+      "path": "model/src/electric.py",
+      "group": "rebuild-source",
+      "bytes": 5053,
+      "sha256": "601cf023958ce69420061530042518d80af5d53568d1753a6e80da71dc51a2a3"
+    },
+    {
+      "path": "model/src/engine.js",
+      "group": "rebuild-source",
+      "bytes": 14789,
+      "sha256": "6049d685083c5f2fb7eacb219d24add80ea7747a1d94ceb8d07254c22f3ea50e"
+    },
+    {
+      "path": "model/src/export_preview.py",
+      "group": "rebuild-source",
+      "bytes": 4898,
+      "sha256": "e9245bd0b3b91438806c54cbd9a528650b94be1bea0c56e71e03a82661435059"
+    },
+    {
+      "path": "model/src/fascia.py",
+      "group": "rebuild-source",
+      "bytes": 2489,
+      "sha256": "708b0c2ff56f8b509f3a413a8e4ad288f021983a575e0879dc2b6847b3def68a"
+    },
+    {
+      "path": "model/src/fonts33.py",
+      "group": "rebuild-source",
+      "bytes": 693,
+      "sha256": "eb0ac86d06ebc4d6fec8eb0fad7c37e868868b24fdc1fb7f108b2edeee5d060a"
+    },
+    {
+      "path": "model/src/frontages.py",
+      "group": "rebuild-source",
+      "bytes": 3891,
+      "sha256": "d873c4a9fc8a00f7f1b8aec0102802d5dd407c27a7ee62e2d19c4732c6251a13"
+    },
+    {
+      "path": "model/src/fzu_device.py",
+      "group": "rebuild-source",
+      "bytes": 764,
+      "sha256": "c2f10203ed38920973c369600cfdd1b2a1281a5c160e8778b81200cf4b73538f"
+    },
+    {
+      "path": "model/src/gallery.py",
+      "group": "rebuild-source",
+      "bytes": 18571,
+      "sha256": "dc1d6e5e3e74bfd3e2027538ef6402dba81a4c9056d5f51b046b8090f0638dff"
+    },
+    {
+      "path": "model/src/gardens.py",
+      "group": "rebuild-source",
+      "bytes": 13228,
+      "sha256": "5bd92f9c0807adc4b1e5aafd8f0063cb88f4cd1bfa652b7dab96c7db13377562"
+    },
+    {
+      "path": "model/src/grove.py",
+      "group": "rebuild-source",
+      "bytes": 6029,
+      "sha256": "74c79de12cd02dee8b75e2151d5fc8d9a8f242026d5cec23e0dd39c870258aef"
+    },
+    {
+      "path": "model/src/landmarks.py",
+      "group": "rebuild-source",
+      "bytes": 11573,
+      "sha256": "9012ce813b2772043f6f7af836a2d2cb9762101757d3364a7085d235006ac79d"
+    },
+    {
+      "path": "model/src/layout.py",
+      "group": "rebuild-source",
+      "bytes": 16771,
+      "sha256": "ff3b3cfd29242dcb8626aae28b18f9a7e8442135dbce2906f6a669405ad69f67"
+    },
+    {
+      "path": "model/src/lecture.py",
+      "group": "rebuild-source",
+      "bytes": 8875,
+      "sha256": "f90d3bbe4b410c061a2312cf59d23048019241883cb185abda8c389d127b40a9"
+    },
+    {
+      "path": "model/src/letters.py",
+      "group": "rebuild-source",
+      "bytes": 2095,
+      "sha256": "4b395dddf58129caab443c97996ecb4934c604d51521cdd856e41607a5d6b88f"
+    },
+    {
+      "path": "model/src/library.py",
+      "group": "rebuild-source",
+      "bytes": 17666,
+      "sha256": "a7a4f745dd74d682d2f8a37ccd7bf34e62d905cf6002533f8cc853871560f31b"
+    },
+    {
+      "path": "model/src/navigation.py",
+      "group": "rebuild-source",
+      "bytes": 17361,
+      "sha256": "303b7a26c54ed33878ce90de6f3cf0f9f00db0135ce4c4d8008018fdd46d5841"
+    },
+    {
+      "path": "model/src/network.py",
+      "group": "rebuild-source",
+      "bytes": 7832,
+      "sha256": "cea43cbb728d638b6447b2e48b846e482080f13666a3c660c160ae5ba96229b3"
+    },
+    {
+      "path": "model/src/osm.py",
+      "group": "rebuild-source",
+      "bytes": 1324,
+      "sha256": "4a9129c10cf9c74b2f551cdadaa99cccbdee7f6af4a5701de2a27b6cac3f7be6"
+    },
+    {
+      "path": "model/src/pack_preview.py",
+      "group": "rebuild-source",
+      "bytes": 1748,
+      "sha256": "957102f6791d57ed1becbc882dfee09f2d2311c0d7f00822f5134a02ce89483c"
+    },
+    {
+      "path": "model/src/plaza_furniture.py",
+      "group": "rebuild-source",
+      "bytes": 3721,
+      "sha256": "fbcd7cfcfa63368ff212c4b4b31f820fed054160905df23656d11a86b218dd1e"
+    },
+    {
+      "path": "model/src/precincts.py",
+      "group": "rebuild-source",
+      "bytes": 3491,
+      "sha256": "60fb7e101f1998bc27f0cabda6b58f75925bd3377efbbcfc7bbe97285b17f006"
+    },
+    {
+      "path": "model/src/preview.py",
+      "group": "rebuild-source",
+      "bytes": 2533,
+      "sha256": "42ac7fb090f63f4ccb02d4cb9963562aa0aec9cf47f2bd5cc6a185a6f782241d"
+    },
+    {
+      "path": "model/src/quads.py",
+      "group": "rebuild-source",
+      "bytes": 2589,
+      "sha256": "eedd4a92a2d7499171ff37a28f96168f38cf1609b22ab178764c11c3d0183767"
+    },
+    {
+      "path": "model/src/render.py",
+      "group": "rebuild-source",
+      "bytes": 1838,
+      "sha256": "5a3c0687e6f6079840e20699c569fde407be5ece0b06eecf5b3ff9940e22ea71"
+    },
+    {
+      "path": "model/src/residence64.py",
+      "group": "rebuild-source",
+      "bytes": 10412,
+      "sha256": "b5000128f20a41965fcd28b649b29833455d6104c8755342e7f61334eb6f6af0"
+    },
+    {
+      "path": "model/src/residential.py",
+      "group": "rebuild-source",
+      "bytes": 7661,
+      "sha256": "3925557b435f340a2c7e61d699a309547e3a0644ac3f7ec9350814e07c0b9fbc"
+    },
+    {
+      "path": "model/src/shaowu.py",
+      "group": "rebuild-source",
+      "bytes": 6866,
+      "sha256": "c4ea0b8870a2609976e311cce1e61530afedfa595009f7061e31f92eeb44da51"
+    },
+    {
+      "path": "model/src/site64.py",
+      "group": "rebuild-source",
+      "bytes": 574,
+      "sha256": "66a91d0e7cb6930604aacf8b81cdc33938342e33724acd39faca6f17e14889a8"
+    },
+    {
+      "path": "model/src/site65.py",
+      "group": "rebuild-source",
+      "bytes": 2858,
+      "sha256": "43e5d8548ea2fa289db8c1e8c7c8701926f97e8273bfff7ebd87886adebaddf4"
+    },
+    {
+      "path": "model/src/skyline.py",
+      "group": "rebuild-source",
+      "bytes": 1326,
+      "sha256": "55ce9700d739dcf5ab854a5ec38bc21ba6366a7bb95386b3cd30ec11c2c0cd58"
+    },
+    {
+      "path": "model/src/sports.py",
+      "group": "rebuild-source",
+      "bytes": 7174,
+      "sha256": "5e895b73bda18be91f2f4deeeefa3289b7ce4086d0bb67d4c0983f1a7c10d635"
+    },
+    {
+      "path": "model/src/streets.py",
+      "group": "rebuild-source",
+      "bytes": 5637,
+      "sha256": "e7616931587748677aefe9bbcf88c5ee827531a958734504630684322c200153"
+    },
+    {
+      "path": "model/src/sundial.py",
+      "group": "rebuild-source",
+      "bytes": 10955,
+      "sha256": "e14c53576ae7a64ff8f27f8a6785e38f588caa435571c5bb27fee4136db0c03f"
+    },
+    {
+      "path": "model/src/surfaces.py",
+      "group": "rebuild-source",
+      "bytes": 8458,
+      "sha256": "7df6d71f2099babb84f58e3cc46f966ca75f1906190b5ddb57c37e6241c2bfea"
+    },
+    {
+      "path": "model/src/tour.js",
+      "group": "rebuild-source",
+      "bytes": 10257,
+      "sha256": "7f06a69bcf35210355024c7842ced68243c67e8b9818668e9b783648f9d7e93b"
+    },
+    {
+      "path": "model/src/underpass.py",
+      "group": "rebuild-source",
+      "bytes": 3535,
+      "sha256": "b1bb844a6c855a8e59a3d9c2f604e2f3c5767ef3141697d8c49fdef901866541"
+    },
+    {
+      "path": "model/src/verify_routes.py",
+      "group": "rebuild-source",
+      "bytes": 4210,
+      "sha256": "2d40fb70cc23869a187678b1efbfddd275bb3745c516866efd08f678658e61bd"
+    },
+    {
+      "path": "model/src/viewer.html",
+      "group": "rebuild-source",
+      "bytes": 12212,
+      "sha256": "6bc0a4187d15f1f2c83e8ef932972f0d4b6cb66307abd5a79ae2d107e36a798e"
+    },
+    {
+      "path": "model/src/views.py",
+      "group": "rebuild-source",
+      "bytes": 4261,
+      "sha256": "e7cccf575c29b49eae84ea20740bdab8457af799dcdcb48df5409febb4600288"
+    },
+    {
+      "path": "public/assets/avenue.jpg",
+      "group": "game-assets",
+      "bytes": 38298,
+      "sha256": "5d12d4c36ad27bd3abf86fce84ac815471b85331532fd5e1f2f10617689df819"
+    },
+    {
+      "path": "public/assets/campus.png",
+      "group": "game-assets",
+      "bytes": 2493447,
+      "sha256": "97bac340ece57462c4e84f5f91f9a5de0f40f4d4fb20fa9411488fd2818cf039"
+    },
+    {
+      "path": "public/assets/daylight33.bin",
+      "group": "game-assets",
+      "bytes": 107811,
+      "sha256": "11b558166f6d8db78ec7037032ba6d9453f33aefdb69bffac78aa8a53efe3f4c"
+    },
+    {
+      "path": "public/assets/facade.bin",
+      "group": "game-assets",
+      "bytes": 548714,
+      "sha256": "d5535da81e406fce9b693cca1c2d4d2c8512a15ae84a76139fce29c541dda671"
+    },
+    {
+      "path": "public/assets/gate.jpg",
+      "group": "game-assets",
+      "bytes": 21727,
+      "sha256": "a1eb5eed16517ae6db5ba0f9a594aed133c45c8128bed0bc9eea676f1f1f8ea5"
+    },
+    {
+      "path": "public/assets/jinjiang.jpg",
+      "group": "game-assets",
+      "bytes": 35461,
+      "sha256": "7576877b000db019821ef8758a955ae469f454baa17024fb815415b501f72f97"
+    },
+    {
+      "path": "public/assets/landscape.bin",
+      "group": "game-assets",
+      "bytes": 11875474,
+      "sha256": "06dd825ea4de229911330891c932904efa5530a413c112617350e105ed5b9d82"
+    },
+    {
+      "path": "public/assets/library.jpg",
+      "group": "game-assets",
+      "bytes": 43363,
+      "sha256": "1ae43fe76d247e8dfd5ec22d3b3bf6d23e39b169700489556076853c31e95edc"
+    },
+    {
+      "path": "public/assets/map.svg",
+      "group": "game-assets",
+      "bytes": 633662,
+      "sha256": "976a247bc7bace9bf51e9796a4bf11ed69427cb69181986bc824e929b40c9db0"
+    },
+    {
+      "path": "public/assets/nav.bin",
+      "group": "game-assets",
+      "bytes": 2487331,
+      "sha256": "41dde25787747708718b7046a7d14a569f7165c99f9e813ba218d840d2378cff"
+    },
+    {
+      "path": "public/assets/students25.glb",
+      "group": "CC-BY-4.0-original",
+      "bytes": 273716,
+      "sha256": "ddcf532fcb4aa50e1157a33c09cf0afa0ef28de5d2f3d47db623609a599a679a"
+    },
+    {
+      "path": "public/assets/world.bin",
+      "group": "game-assets",
+      "bytes": 10939474,
+      "sha256": "3664a4d71f6c00d1708512ea420ce92d48b294c3cffd54dc8f96adc739f31736"
+    },
+    {
+      "path": "public/bakes29/hd.webp",
+      "group": "game-assets",
+      "bytes": 1732328,
+      "sha256": "e777c83d850d32a88ec0655aac754417767aa068f7a04e669d69a9a4271b117a"
+    },
+    {
+      "path": "public/bakes29/ultra.webp",
+      "group": "game-assets",
+      "bytes": 3972078,
+      "sha256": "be4d1190eaee876df9cf46e77a17f545d5fbdc4025a885847c2a41940508c9f7"
+    },
+    {
+      "path": "public/bakes29/uv.bin",
+      "group": "game-assets",
+      "bytes": 335660,
+      "sha256": "652c49024795d934fe3fa39e8df0a7391e594fa7baf3542965fba7918aa7624b"
+    },
+    {
+      "path": "public/bakes30/east/hd.webp",
+      "group": "game-assets",
+      "bytes": 2319872,
+      "sha256": "3854ff208a141da8a19b85ccc959830457e2030059a26de3ee6bc624844641a9"
+    },
+    {
+      "path": "public/bakes30/east/ultra.webp",
+      "group": "game-assets",
+      "bytes": 5118412,
+      "sha256": "681231a621085e27c5c28bfdd8889d35035f335bf9da0ff6c7ea3b2fbfc66e00"
+    },
+    {
+      "path": "public/bakes30/east/uv.bin",
+      "group": "game-assets",
+      "bytes": 518806,
+      "sha256": "19d3f8ff592a4c7747112679151baf4790cf2a67cf56d8c940fa2e2ccdb50ecc"
+    },
+    {
+      "path": "public/bakes30/ground.webp",
+      "group": "game-assets",
+      "bytes": 799438,
+      "sha256": "1f7c392a80a4ea9c4c90562e9279e90eb08c6e5384177050b81385ec9da85838"
+    },
+    {
+      "path": "public/bakes30/west/hd.webp",
+      "group": "game-assets",
+      "bytes": 2424038,
+      "sha256": "e02e2e86b06e432d9be96154cb6d6a05e02022c3963f19003216fc7df2abc803"
+    },
+    {
+      "path": "public/bakes30/west/ultra.webp",
+      "group": "game-assets",
+      "bytes": 5453376,
+      "sha256": "f9e1bae386b59f351dda4a2d1c95fb6caccb7d16194f23ad176015e7df3eab5b"
+    },
+    {
+      "path": "public/bakes30/west/uv.bin",
+      "group": "game-assets",
+      "bytes": 509741,
+      "sha256": "706bf5d64b723af0f81fd15715b376ac35ea1378d4dd3db192e9b11f16f57e01"
+    },
+    {
+      "path": "public/bakes33/canteen/light.webp",
+      "group": "game-assets",
+      "bytes": 1436578,
+      "sha256": "d6f1a565b0ba85b75a53cfb60b0ca7c398fafc46dba4d1ec089c00cf9a21e5a9"
+    },
+    {
+      "path": "public/bakes33/canteen/uv.bin",
+      "group": "game-assets",
+      "bytes": 15705,
+      "sha256": "cf8655ca5e09f7b62116ff3390395f164122fe05b685fb817cff0055ce3c602f"
+    },
+    {
+      "path": "public/bakes33/dial/light.webp",
+      "group": "game-assets",
+      "bytes": 1238860,
+      "sha256": "d7d7c7ca19d9d649679666eb4fd17a93ebeba5facbd7f7e191ecf49e2c8c701f"
+    },
+    {
+      "path": "public/bakes33/dial/uv.bin",
+      "group": "game-assets",
+      "bytes": 41110,
+      "sha256": "dd5f979f30bee3b549147dfe89682512ffc39f8b53571bf87cfd267b3889013d"
+    },
+    {
+      "path": "public/bakes33/dorm/light.webp",
+      "group": "game-assets",
+      "bytes": 1426838,
+      "sha256": "af787afcbda7dffdbc6dc671bf68661cb8f02f5947e377ced7ae95d074d1b2ef"
+    },
+    {
+      "path": "public/bakes33/dorm/uv.bin",
+      "group": "game-assets",
+      "bytes": 74464,
+      "sha256": "d2e46942889074f8cd46173e183e19fd6a4d36b29a2624edea1fb1ab1f031872"
+    },
+    {
+      "path": "public/bakes33/library/light.webp",
+      "group": "game-assets",
+      "bytes": 1841484,
+      "sha256": "28058dff388917d6bc33077a3f28b42c3e8e2769ab0b81f9841cfd9754816f27"
+    },
+    {
+      "path": "public/bakes33/library/uv.bin",
+      "group": "game-assets",
+      "bytes": 83262,
+      "sha256": "6f6244b7f30da5b820aa2c89238557a943dfd6ec4fdd3585dd700cfb7ccaf40b"
+    },
+    {
+      "path": "public/community33.mjs",
+      "group": "routes-and-manifests",
+      "bytes": 845,
+      "sha256": "d8627bbb04c742fbaa3245e7e9d07f7416ce63c1a447bbf5a1abffb31c7306b5"
+    },
+    {
+      "path": "public/fields26.mjs",
+      "group": "routes-and-manifests",
+      "bytes": 12277,
+      "sha256": "b291528a550cf95dc99ec508ce27f8fa33165db720b137d46a651cf5c1eed928"
+    },
+    {
+      "path": "public/manifest29.mjs",
+      "group": "routes-and-manifests",
+      "bytes": 945,
+      "sha256": "fa8ab6db856c8b69fbb6d65e36074b097eb143449370f3bdba865b774f794300"
+    },
+    {
+      "path": "public/manifest30.mjs",
+      "group": "routes-and-manifests",
+      "bytes": 5987,
+      "sha256": "5a420c02b3066a068119e03c8b1d0793d96e52c830de5a5b98573996976bf218"
+    },
+    {
+      "path": "public/manifest33.mjs",
+      "group": "routes-and-manifests",
+      "bytes": 2481,
+      "sha256": "131370842c15deb0b78d34b969fe9250f36495e46bae97a3e866e04d8db40f56"
+    },
+    {
+      "path": "public/packs28/hd/actor.webp",
+      "group": "CC-BY-4.0-original",
+      "bytes": 1413534,
+      "sha256": "a324cff65b9875a28314c1b7dee6be5c08fa4acae0b1276649dedce4da992183"
+    },
+    {
+      "path": "public/packs28/hd/students.glb",
+      "group": "CC-BY-4.0-original",
+      "bytes": 4425140,
+      "sha256": "9508626a985b849bec4a90ee393b77d8f4ca6d657e3671ecdff740196d62c4f8"
+    },
+    {
+      "path": "public/packs28/hd/terrain.webp",
+      "group": "CC-BY-4.0-original",
+      "bytes": 3401638,
+      "sha256": "637d1c2d13d81d3ed02e5b1b74a2bb9a614819253cb0f6c794166aa9ad234da6"
+    },
+    {
+      "path": "public/packs28/manifest.mjs",
+      "group": "routes-and-manifests",
+      "bytes": 1608,
+      "sha256": "116aa82fd4ec7f0e390a60fa011518ea1448c677507d2f467868021e4261f4be"
+    },
+    {
+      "path": "public/packs28/standard/actor.webp",
+      "group": "CC-BY-4.0-original",
+      "bytes": 484578,
+      "sha256": "e65a8a6e60611295ef720e053b734002aa7835f852747dbd84af4bed8e16c1c6"
+    },
+    {
+      "path": "public/packs28/standard/students.glb",
+      "group": "CC-BY-4.0-original",
+      "bytes": 2293180,
+      "sha256": "cd32ea6692ecacd287060c4f16508f5060ebdda0630102633b272df5a818738a"
+    },
+    {
+      "path": "public/packs28/ultra/actor.webp",
+      "group": "CC-BY-4.0-original",
+      "bytes": 3563160,
+      "sha256": "aaa417435e7eda29c4fbc066664eef56659f3d297783dd9e7371f04908e7438d"
+    },
+    {
+      "path": "public/packs28/ultra/students.glb",
+      "group": "CC-BY-4.0-original",
+      "bytes": 6598252,
+      "sha256": "70fc89ade53820026d7ca57f96a4776a27ee6700a79965d781668cb17833f0cc"
+    },
+    {
+      "path": "public/packs28/ultra/terrain.webp",
+      "group": "CC-BY-4.0-original",
+      "bytes": 8725196,
+      "sha256": "869210038fe3855e335862784bee86c241319b00dc002ae54f9cbd3f42fc3b7c"
+    },
+    {
+      "path": "public/rooms30/class.bin",
+      "group": "CC-BY-4.0-original",
+      "bytes": 281004,
+      "sha256": "3b83e0ad15a5aab4d4825fe9e69fc0769d49a8614afe6b732befd0fd57ea07dd"
+    },
+    {
+      "path": "public/rooms30/dorm.bin",
+      "group": "CC-BY-4.0-original",
+      "bytes": 297011,
+      "sha256": "4fa69a9c6041897e13f3592e57876c40ea86f61e84414425ff8f7f1b6a5054cf"
+    },
+    {
+      "path": "public/rooms30/food.bin",
+      "group": "CC-BY-4.0-original",
+      "bytes": 282119,
+      "sha256": "6465d465521b9e9b144854432b8ad12bd6733dfd1213b46e60250784ae261cfb"
+    },
+    {
+      "path": "public/rooms30/foyer.bin",
+      "group": "CC-BY-4.0-original",
+      "bytes": 272408,
+      "sha256": "922bf968fa4eddf925cbddcec2f3310b804edd86074d21f96a213e3205ad052f"
+    },
+    {
+      "path": "public/rooms30/gallery.bin",
+      "group": "CC-BY-4.0-original",
+      "bytes": 260666,
+      "sha256": "1c50813ff56cf6566c61ba8affab46b67d200079fd210658aa39d36cdcea5fdb"
+    },
+    {
+      "path": "public/rooms30/mart.bin",
+      "group": "CC-BY-4.0-original",
+      "bytes": 323848,
+      "sha256": "caf0684af32396a007a050e35e0054cfe2c8f6028d14c1199f6238fa4c4ffda5"
+    },
+    {
+      "path": "public/rooms30/stacks.bin",
+      "group": "CC-BY-4.0-original",
+      "bytes": 356496,
+      "sha256": "c42ff5bae39f0e1d7e6aad6b6aebc5035e8adc6d822a15e722b1d1facdadeece"
+    },
+    {
+      "path": "public/rooms30/study.bin",
+      "group": "CC-BY-4.0-original",
+      "bytes": 376598,
+      "sha256": "038aadb40dd3d5ebbe54ac3a37e2035a378385b5cb5d0e6672c9d03721376d0a"
+    },
+    {
+      "path": "public/rooms30/tea.bin",
+      "group": "CC-BY-4.0-original",
+      "bytes": 284921,
+      "sha256": "4bb43a0ee34b6bb03c0264c8fa89ab3f6299f41e580929859d81010f35c71a66"
+    },
+    {
+      "path": "public/tracks.mjs",
+      "group": "routes-and-manifests",
+      "bytes": 22701,
+      "sha256": "69d3992c5674e8a3cfc282f51ab4ab9fd1ff4876907d6a4adb0f3d0e51a463de"
+    },
+    {
+      "path": "tools/bake29/旗山四地标-烘焙场景.blend",
+      "group": "game-assets",
+      "bytes": 26052104,
+      "sha256": "2ec4057180d8587108b4ac04e828d189459c9dfce6184399d8cb8d6bb12f9d7b"
+    },
+    {
+      "path": "tools/bake30/east.blend",
+      "group": "game-assets",
+      "bytes": 107294864,
+      "sha256": "1a029101f60df890cffbe57e2dadcea6fd25b7b85f32241419369357e8cd1482"
+    },
+    {
+      "path": "tools/bake30/west.blend",
+      "group": "game-assets",
+      "bytes": 68838320,
+      "sha256": "c77f9dddac84dd6ad270bef23b120155db14b2309e4a39654bffff5624c1fad9"
+    },
+    {
+      "path": "tools/bake33/scenes/canteen.blend",
+      "group": "game-assets",
+      "bytes": 2282456,
+      "sha256": "9f4713ad63aa7e86fd7990bbfb157edb903e102484694019b1ff4dc48f1737a0"
+    },
+    {
+      "path": "tools/bake33/scenes/dial.blend",
+      "group": "game-assets",
+      "bytes": 1897952,
+      "sha256": "561118b63cb4d22d5daee735fe37f53a4e779ad5b167552e38d8a53da184dbec"
+    },
+    {
+      "path": "tools/bake33/scenes/dorm.blend",
+      "group": "game-assets",
+      "bytes": 23525012,
+      "sha256": "4d34fd146dd26937e6e38545326dfd46e88ad942e276fc9befe38b657e30560c"
+    },
+    {
+      "path": "tools/bake33/scenes/library.blend",
+      "group": "game-assets",
+      "bytes": 6719564,
+      "sha256": "e4bd11e9fc6beb5d8f2baa6a25704fc15cb20b0f72ebf0c73d77fa55f3e2b725"
+    }
+  ]
+}

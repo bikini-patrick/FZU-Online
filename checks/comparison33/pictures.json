@@ -1,0 +1,1654 @@
+{
+  "started": "2026-12-17T09:33:27.424Z",
+  "versions": [
+    "V3.0-standard",
+    "V3.3-standard",
+    "V3.0-HD",
+    "V3.3-HD",
+    "V3.0-Ultra",
+    "V3.3-Ultra"
+  ],
+  "presets": [
+    1,
+    2
+  ],
+  "packageInfo": [
+    {
+      "tier": 0,
+      "name": "标准包",
+      "release": 0,
+      "files": {
+        "/packs28/standard/actor.webp": 484578,
+        "/packs28/standard/students.glb": 2293180
+      },
+      "bytes": 2777758,
+      "extra": 0,
+      "zone": 0
+    },
+    {
+      "tier": 0,
+      "name": "标准包",
+      "release": 1,
+      "files": {
+        "/packs28/standard/actor.webp": 484578,
+        "/packs28/standard/students.glb": 2293180
+      },
+      "bytes": 2777758,
+      "extra": 0,
+      "zone": 0
+    },
+    {
+      "tier": 1,
+      "name": "HD",
+      "release": 0,
+      "files": {
+        "/bakes29/hd.webp": 1732328,
+        "/bakes29/uv.bin": 335660,
+        "/bakes30/east/hd.webp": 2319872,
+        "/bakes30/east/uv.bin": 518806,
+        "/bakes30/ground.webp": 799438,
+        "/bakes30/west/hd.webp": 2424038,
+        "/bakes30/west/uv.bin": 509741,
+        "/packs28/hd/actor.webp": 1413534,
+        "/packs28/hd/students.glb": 4425140,
+        "/packs28/hd/terrain.webp": 3401638
+      },
+      "bytes": 17880195,
+      "extra": 8639883,
+      "zone": 6571895
+    },
+    {
+      "tier": 1,
+      "name": "HD",
+      "release": 1,
+      "files": {
+        "/bakes29/hd.webp": 1732328,
+        "/bakes29/uv.bin": 335660,
+        "/bakes30/east/hd.webp": 2319872,
+        "/bakes30/east/uv.bin": 518806,
+        "/bakes30/ground.webp": 799438,
+        "/bakes30/west/hd.webp": 2424038,
+        "/bakes30/west/uv.bin": 509741,
+        "/packs28/hd/actor.webp": 1413534,
+        "/packs28/hd/students.glb": 4425140,
+        "/packs28/hd/terrain.webp": 3401638
+      },
+      "bytes": 17880195,
+      "extra": 8639883,
+      "zone": 6571895
+    },
+    {
+      "tier": 2,
+      "name": "Ultra",
+      "release": 0,
+      "files": {
+        "/bakes29/ultra.webp": 3972078,
+        "/bakes29/uv.bin": 335660,
+        "/bakes30/east/ultra.webp": 5118412,
+        "/bakes30/east/uv.bin": 518806,
+        "/bakes30/ground.webp": 799438,
+        "/bakes30/west/ultra.webp": 5453376,
+        "/bakes30/west/uv.bin": 509741,
+        "/packs28/ultra/actor.webp": 3563160,
+        "/packs28/ultra/students.glb": 6598252,
+        "/packs28/ultra/terrain.webp": 8725196
+      },
+      "bytes": 35594119,
+      "extra": 16707511,
+      "zone": 12399773
+    },
+    {
+      "tier": 2,
+      "name": "Ultra",
+      "release": 1,
+      "files": {
+        "/bakes29/ultra.webp": 3972078,
+        "/bakes29/uv.bin": 335660,
+        "/bakes30/east/ultra.webp": 5118412,
+        "/bakes30/east/uv.bin": 518806,
+        "/bakes30/ground.webp": 799438,
+        "/bakes30/west/ultra.webp": 5453376,
+        "/bakes30/west/uv.bin": 509741,
+        "/packs28/ultra/actor.webp": 3563160,
+        "/packs28/ultra/students.glb": 6598252,
+        "/packs28/ultra/terrain.webp": 8725196
+      },
+      "bytes": 35594119,
+      "extra": 16707511,
+      "zone": 12399773
+    }
+  ],
+  "common": [
+    {
+      "/assets/agx.bin": 107811,
+      "/assets/facade.bin": 548714,
+      "/assets/landscape.bin": 11875474,
+      "/assets/nav.bin": 2487331,
+      "/assets/students25.glb": 273716,
+      "/assets/world.bin": 10946551
+    },
+    {
+      "/assets/agx.bin": 107811,
+      "/assets/facade.bin": 548714,
+      "/assets/landscape.bin": 11875474,
+      "/assets/nav.bin": 2487331,
+      "/assets/students25.glb": 273716,
+      "/assets/world.bin": 10946551
+    }
+  ],
+  "hashes": [
+    "e25b1b0bf6275da0429d944cc48409388696815a31885e3ec61ff74fe4881cf4",
+    "a37b48fc58be9fc83be248948c1b55f94a16f38e1b980f699c7653f896de5a2b"
+  ],
+  "chrome": "159.0.8154.59",
+  "cpu": "Hygon C86-3G",
+  "gpu": {
+    "name": "ANGLE (0x00006766, Glenfly Arise1020 (0x00003D02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "vendor": "Google Inc. (0x00006766)",
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "antialias": true,
+    "concurrency": 16
+  },
+  "flags": [
+    "--disable-background-timer-throttling",
+    "--disable-renderer-backgrounding",
+    "--disable-backgrounding-occluded-windows",
+    "--enable-unsafe-swiftshader"
+  ],
+  "contexts": [
+    {
+      "name": "ANGLE (0x00006766, Glenfly Arise1020 (0x00003D02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "vendor": "Google Inc. (0x00006766)",
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "antialias": true,
+      "concurrency": 16
+    },
+    {
+      "name": "ANGLE (0x00006766, Glenfly Arise1020 (0x00003D02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "vendor": "Google Inc. (0x00006766)",
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "antialias": true,
+      "concurrency": 16
+    }
+  ],
+  "ended": "2026-12-17T09:37:17.233Z",
+  "still": [
+    1440,
+    810
+  ],
+  "cameras": [
+    {
+      "id": "library",
+      "label": "图书馆 · 台阶与廊檐",
+      "eye": [
+        253.04,
+        134.42,
+        2.5,
+        -2.82,
+        0.292
+      ],
+      "hour": 8.5,
+      "weather": "sunny",
+      "q": 3
+    },
+    {
+      "id": "dial",
+      "label": "日晷 · 石阶近看",
+      "eye": [
+        291.13,
+        137.04,
+        3.16,
+        2.986,
+        -0.263
+      ],
+      "hour": 14.5,
+      "weather": "sunny",
+      "q": 3
+    },
+    {
+      "id": "gate",
+      "label": "东门 · 题名石",
+      "eye": [
+        636.21,
+        244.25,
+        2.16,
+        -2.73,
+        0.017
+      ],
+      "hour": 9,
+      "weather": "sunny",
+      "q": 3
+    },
+    {
+      "id": "tower",
+      "label": "晋江楼 · 入口",
+      "eye": [
+        511,
+        285.8,
+        2.4,
+        1.5,
+        0.372
+      ],
+      "hour": 15,
+      "weather": "sunny",
+      "q": 3
+    },
+    {
+      "id": "library-close",
+      "label": "图书馆 · 台阶近看",
+      "eye": [
+        247.74,
+        132,
+        3.15,
+        -3.012,
+        0.145
+      ],
+      "hour": 11.25,
+      "weather": "sunny",
+      "q": 3
+    },
+    {
+      "id": "library-night",
+      "label": "图书馆 · 夜灯",
+      "eye": [
+        252.19,
+        134.96,
+        2.4,
+        -2.8501,
+        0.398
+      ],
+      "hour": 21,
+      "weather": "sunny",
+      "q": 3
+    },
+    {
+      "id": "dial-high",
+      "label": "日晷 · 俯视",
+      "eye": [
+        291.3562,
+        140.2565,
+        5.2,
+        -2.8523,
+        -0.42285
+      ],
+      "hour": 9,
+      "weather": "cloudy",
+      "q": 3
+    },
+    {
+      "id": "gate-dusk",
+      "label": "东门 · 斜照",
+      "eye": [
+        635.42,
+        247.68,
+        2.44,
+        -2.434,
+        -0.03
+      ],
+      "hour": 17.69,
+      "weather": "sunny",
+      "q": 3
+    },
+    {
+      "id": "tower-rain",
+      "label": "晋江楼 · 雨天",
+      "eye": [
+        521.41,
+        292.23,
+        2.14,
+        2.299,
+        0.275
+      ],
+      "hour": 13,
+      "weather": "rain",
+      "q": 3
+    },
+    {
+      "id": "lake",
+      "label": "湖面 · 水光与树影",
+      "eye": [
+        350,
+        86.5,
+        1.82,
+        2.368,
+        -0.26
+      ],
+      "hour": 17,
+      "weather": "sunny",
+      "q": 3
+    },
+    {
+      "id": "canopy",
+      "label": "树荫 · 午间透光",
+      "eye": [
+        -499,
+        -525,
+        1.73,
+        0.158,
+        -0.38
+      ],
+      "hour": 12,
+      "weather": "sunny",
+      "q": 3
+    },
+    {
+      "id": "canteen",
+      "label": "紫荆园 · 食堂入口",
+      "eye": [
+        -393,
+        -618,
+        3.7,
+        1.18,
+        0.246
+      ],
+      "hour": 9.5,
+      "weather": "sunny",
+      "q": 3
+    },
+    {
+      "id": "dorm",
+      "label": "64 号楼 · 宿舍",
+      "eye": [
+        -472,
+        -683,
+        7,
+        -2.83,
+        0.4
+      ],
+      "hour": 9,
+      "weather": "sunny",
+      "q": 3
+    },
+    {
+      "id": "lecture",
+      "label": "公共教学楼 · 门廊",
+      "eye": [
+        29,
+        196,
+        3,
+        2.583,
+        0.328
+      ],
+      "hour": 10.5,
+      "weather": "sunny",
+      "q": 3
+    },
+    {
+      "id": "sports",
+      "label": "运动场 · 看台",
+      "eye": [
+        -22,
+        -783,
+        5.25,
+        -3,
+        0.018
+      ],
+      "hour": 11.5,
+      "weather": "sunny",
+      "q": 3
+    },
+    {
+      "id": "rose",
+      "label": "玫瑰园 · 食堂",
+      "eye": [
+        -313,
+        -616,
+        2.6,
+        1.982,
+        0.265
+      ],
+      "hour": 16.5,
+      "weather": "cloudy",
+      "q": 3
+    },
+    {
+      "id": "ground",
+      "label": "宿舍区 · 路面与绿地",
+      "eye": [
+        -470,
+        -683,
+        12,
+        -2.84,
+        -0.64
+      ],
+      "hour": 11.5,
+      "weather": "sunny",
+      "q": 3
+    }
+  ],
+  "pics": [
+    {
+      "file": "library-V3.0-standard.png",
+      "id": "library",
+      "v": 0,
+      "bakeTier": 0,
+      "diff": null,
+      "zoneDiff": null,
+      "sha": "45411b8327846e156d7326388fa11b01c3ade3d5b32867e23d79ca443b0f2bb1"
+    },
+    {
+      "file": "dial-V3.0-standard.png",
+      "id": "dial",
+      "v": 0,
+      "bakeTier": 0,
+      "diff": null,
+      "zoneDiff": null,
+      "sha": "fe4075cfcc4fd0cca759be2e1c9bcc1fcb0120935445423aa383026df405bfac"
+    },
+    {
+      "file": "gate-V3.0-standard.png",
+      "id": "gate",
+      "v": 0,
+      "bakeTier": 0,
+      "diff": null,
+      "zoneDiff": null,
+      "sha": "24750197aac50c670383a04bf7deaf758dd785e70d6187e8758e288809f3fc5f"
+    },
+    {
+      "file": "tower-V3.0-standard.png",
+      "id": "tower",
+      "v": 0,
+      "bakeTier": 0,
+      "diff": null,
+      "zoneDiff": null,
+      "sha": "756ae3e8f586382f8cb5f8982a3a73673b58d1fa7b98ca4189edf78b26c5890c"
+    },
+    {
+      "file": "library-close-V3.0-standard.png",
+      "id": "library-close",
+      "v": 0,
+      "bakeTier": 0,
+      "diff": null,
+      "zoneDiff": null,
+      "sha": "1b0247c41a2394e08285d0918b06ba7691a81cfd776c3c626345ea48cc494691"
+    },
+    {
+      "file": "library-night-V3.0-standard.png",
+      "id": "library-night",
+      "v": 0,
+      "bakeTier": 0,
+      "diff": null,
+      "zoneDiff": null,
+      "sha": "e852e7c33db7c65a7b39fc69b6474e607589c252b3785962ab279805d0b6ead3"
+    },
+    {
+      "file": "dial-high-V3.0-standard.png",
+      "id": "dial-high",
+      "v": 0,
+      "bakeTier": 0,
+      "diff": null,
+      "zoneDiff": null,
+      "sha": "460c648ec4f6b42082aa9e4218d6ac835856b5e03dca3757a25aa8ba06d8d3cf"
+    },
+    {
+      "file": "gate-dusk-V3.0-standard.png",
+      "id": "gate-dusk",
+      "v": 0,
+      "bakeTier": 0,
+      "diff": null,
+      "zoneDiff": null,
+      "sha": "2d6e036ba820ec39bfd120a3f0c47e2dabbbb55a755ad39d2fea7b24cd1dbec5"
+    },
+    {
+      "file": "tower-rain-V3.0-standard.png",
+      "id": "tower-rain",
+      "v": 0,
+      "bakeTier": 0,
+      "diff": null,
+      "zoneDiff": null,
+      "sha": "28703e571c56f558d7d4e637de049efef7f895cf53b3d77b9280d21e26f020e2"
+    },
+    {
+      "file": "lake-V3.0-standard.png",
+      "id": "lake",
+      "v": 0,
+      "bakeTier": 0,
+      "diff": null,
+      "zoneDiff": null,
+      "sha": "90379745f467581ea72cbf84e01a1924055da287e570327c1553111656e5092f"
+    },
+    {
+      "file": "canopy-V3.0-standard.png",
+      "id": "canopy",
+      "v": 0,
+      "bakeTier": 0,
+      "diff": null,
+      "zoneDiff": null,
+      "sha": "0266fc8a54c4ae00051654ea40363c57fbce97f8656781279e480575e2151b86"
+    },
+    {
+      "file": "canteen-V3.0-standard.png",
+      "id": "canteen",
+      "v": 0,
+      "bakeTier": 0,
+      "diff": null,
+      "zoneDiff": null,
+      "sha": "091cfac78f7b7bb4b5bf02bb017e0a3eb1910f3cd1805bf42fbdc14d357fb6c7"
+    },
+    {
+      "file": "dorm-V3.0-standard.png",
+      "id": "dorm",
+      "v": 0,
+      "bakeTier": 0,
+      "diff": null,
+      "zoneDiff": null,
+      "sha": "c050809938403e5da1a2e1d975eb8c9b803bc26a8b4390029fc4df7294ed75a3"
+    },
+    {
+      "file": "lecture-V3.0-standard.png",
+      "id": "lecture",
+      "v": 0,
+      "bakeTier": 0,
+      "diff": null,
+      "zoneDiff": null,
+      "sha": "6f2dd6196d3b36a19f5b29f404cc02a77bbf1872fee7ceab0306bfd978c912d3"
+    },
+    {
+      "file": "sports-V3.0-standard.png",
+      "id": "sports",
+      "v": 0,
+      "bakeTier": 0,
+      "diff": null,
+      "zoneDiff": null,
+      "sha": "7529a537a60a8b799a978da3703e4caa52e23ffadcf4833a4e60f0d3e381ee7a"
+    },
+    {
+      "file": "rose-V3.0-standard.png",
+      "id": "rose",
+      "v": 0,
+      "bakeTier": 0,
+      "diff": null,
+      "zoneDiff": null,
+      "sha": "32a73e21329505b6340685f8b6261ec436748b9a7d7378295ea16c99b9d58211"
+    },
+    {
+      "file": "ground-V3.0-standard.png",
+      "id": "ground",
+      "v": 0,
+      "bakeTier": 0,
+      "diff": null,
+      "zoneDiff": null,
+      "sha": "be636e749c4272249c64aaedcb60e4d1730a218f27d7b0411e6e26dd3501f442"
+    },
+    {
+      "file": "library-V3.3-standard.png",
+      "id": "library",
+      "v": 1,
+      "bakeTier": 0,
+      "diff": {
+        "changed": 0,
+        "pixels": 1166400,
+        "mean": 0,
+        "max": 0
+      },
+      "zoneDiff": null,
+      "sha": "45411b8327846e156d7326388fa11b01c3ade3d5b32867e23d79ca443b0f2bb1"
+    },
+    {
+      "file": "dial-V3.3-standard.png",
+      "id": "dial",
+      "v": 1,
+      "bakeTier": 0,
+      "diff": {
+        "changed": 6838,
+        "pixels": 1166400,
+        "mean": 0.04639660493827161,
+        "max": 43
+      },
+      "zoneDiff": null,
+      "sha": "e19ca4dbbda235a91a9502a1893888a806afa6903eb0dc6ed96e3abab2d50326"
+    },
+    {
+      "file": "gate-V3.3-standard.png",
+      "id": "gate",
+      "v": 1,
+      "bakeTier": 0,
+      "diff": {
+        "changed": 23772,
+        "pixels": 1166400,
+        "mean": 0.16544838820301783,
+        "max": 50
+      },
+      "zoneDiff": null,
+      "sha": "5d9909d10fb9ee68314505891e6b649b3e8fd00b6db705b572438bffdfd61bc0"
+    },
+    {
+      "file": "tower-V3.3-standard.png",
+      "id": "tower",
+      "v": 1,
+      "bakeTier": 0,
+      "diff": {
+        "changed": 7243,
+        "pixels": 1166400,
+        "mean": 0.053179869684499316,
+        "max": 81
+      },
+      "zoneDiff": null,
+      "sha": "06fe24ddcc8e9f6f1aaa436568d3b0967b1dd61b539368afad1d191e065fc1d9"
+    },
+    {
+      "file": "library-close-V3.3-standard.png",
+      "id": "library-close",
+      "v": 1,
+      "bakeTier": 0,
+      "diff": {
+        "changed": 0,
+        "pixels": 1166400,
+        "mean": 0,
+        "max": 0
+      },
+      "zoneDiff": null,
+      "sha": "1b0247c41a2394e08285d0918b06ba7691a81cfd776c3c626345ea48cc494691"
+    },
+    {
+      "file": "library-night-V3.3-standard.png",
+      "id": "library-night",
+      "v": 1,
+      "bakeTier": 0,
+      "diff": {
+        "changed": 0,
+        "pixels": 1166400,
+        "mean": 0,
+        "max": 0
+      },
+      "zoneDiff": null,
+      "sha": "e852e7c33db7c65a7b39fc69b6474e607589c252b3785962ab279805d0b6ead3"
+    },
+    {
+      "file": "dial-high-V3.3-standard.png",
+      "id": "dial-high",
+      "v": 1,
+      "bakeTier": 0,
+      "diff": {
+        "changed": 3587,
+        "pixels": 1166400,
+        "mean": 0.02703446502057613,
+        "max": 131
+      },
+      "zoneDiff": null,
+      "sha": "3387d2a330021a1658532b2c9d8d3dbe6416fee23b0de682c2d3d329ea4d6388"
+    },
+    {
+      "file": "gate-dusk-V3.3-standard.png",
+      "id": "gate-dusk",
+      "v": 1,
+      "bakeTier": 0,
+      "diff": {
+        "changed": 22394,
+        "pixels": 1166400,
+        "mean": 0.12430041152263374,
+        "max": 30
+      },
+      "zoneDiff": null,
+      "sha": "bbd1c7cc1d09332768141f822a6b59f227f74219af80fddcf81a16bcfdc4ba39"
+    },
+    {
+      "file": "tower-rain-V3.3-standard.png",
+      "id": "tower-rain",
+      "v": 1,
+      "bakeTier": 0,
+      "diff": {
+        "changed": 15638,
+        "pixels": 1166400,
+        "mean": 0.09833504801097394,
+        "max": 99
+      },
+      "zoneDiff": null,
+      "sha": "23abc54b30e4dd27c15835555b98c8ec3ceaa9da5602757dd5a1debdbd7d3d2c"
+    },
+    {
+      "file": "lake-V3.3-standard.png",
+      "id": "lake",
+      "v": 1,
+      "bakeTier": 0,
+      "diff": {
+        "changed": 27505,
+        "pixels": 1166400,
+        "mean": 0.17498199588477367,
+        "max": 59
+      },
+      "zoneDiff": null,
+      "sha": "48834c18ef00d7206df46815da3f64f3eb253bdf012bef836ff2ea49312214a8"
+    },
+    {
+      "file": "canopy-V3.3-standard.png",
+      "id": "canopy",
+      "v": 1,
+      "bakeTier": 0,
+      "diff": {
+        "changed": 50598,
+        "pixels": 1166400,
+        "mean": 0.35530692729766805,
+        "max": 43
+      },
+      "zoneDiff": null,
+      "sha": "1bf1a3407ccf9897d41d4a9f2363df74e66f439f60984e42ce482138023d36e7"
+    },
+    {
+      "file": "canteen-V3.3-standard.png",
+      "id": "canteen",
+      "v": 1,
+      "bakeTier": 0,
+      "diff": {
+        "changed": 0,
+        "pixels": 1166400,
+        "mean": 0,
+        "max": 0
+      },
+      "zoneDiff": null,
+      "sha": "091cfac78f7b7bb4b5bf02bb017e0a3eb1910f3cd1805bf42fbdc14d357fb6c7"
+    },
+    {
+      "file": "dorm-V3.3-standard.png",
+      "id": "dorm",
+      "v": 1,
+      "bakeTier": 0,
+      "diff": {
+        "changed": 0,
+        "pixels": 1166400,
+        "mean": 0,
+        "max": 0
+      },
+      "zoneDiff": null,
+      "sha": "c050809938403e5da1a2e1d975eb8c9b803bc26a8b4390029fc4df7294ed75a3"
+    },
+    {
+      "file": "lecture-V3.3-standard.png",
+      "id": "lecture",
+      "v": 1,
+      "bakeTier": 0,
+      "diff": {
+        "changed": 3575,
+        "pixels": 1166400,
+        "mean": 0.024495027434842248,
+        "max": 42
+      },
+      "zoneDiff": null,
+      "sha": "9f64308a3b5b574e47966c0193d1101733b4b2406c8ce24ef06214e43c5690f8"
+    },
+    {
+      "file": "sports-V3.3-standard.png",
+      "id": "sports",
+      "v": 1,
+      "bakeTier": 0,
+      "diff": {
+        "changed": 51056,
+        "pixels": 1166400,
+        "mean": 0.3481189986282579,
+        "max": 56
+      },
+      "zoneDiff": null,
+      "sha": "82b834fbbad55d6dbca12062f7cf3e7e675c4c89e4aa5fdea84d56144efe4a87"
+    },
+    {
+      "file": "rose-V3.3-standard.png",
+      "id": "rose",
+      "v": 1,
+      "bakeTier": 0,
+      "diff": {
+        "changed": 0,
+        "pixels": 1166400,
+        "mean": 0,
+        "max": 0
+      },
+      "zoneDiff": null,
+      "sha": "32a73e21329505b6340685f8b6261ec436748b9a7d7378295ea16c99b9d58211"
+    },
+    {
+      "file": "ground-V3.3-standard.png",
+      "id": "ground",
+      "v": 1,
+      "bakeTier": 0,
+      "diff": {
+        "changed": 291,
+        "pixels": 1166400,
+        "mean": 0.004627914951989026,
+        "max": 151
+      },
+      "zoneDiff": null,
+      "sha": "7692fbfff86e4b1bcfbb62af4be0ef4648e6d0c94c8345b0d32190c8225243fb"
+    },
+    {
+      "file": "library-V3.0-HD.png",
+      "id": "library",
+      "v": 2,
+      "bakeTier": 1,
+      "diff": null,
+      "zoneDiff": null,
+      "sha": "cb7884bc9e9a1d5de098483acbb02b34e45299c02aca5b6a2b272b66a431d3db"
+    },
+    {
+      "file": "dial-V3.0-HD.png",
+      "id": "dial",
+      "v": 2,
+      "bakeTier": 1,
+      "diff": null,
+      "zoneDiff": null,
+      "sha": "e86e0cf4671595db8f882eb4fb3e0d3ab64c9ca7bbc6eafd04c2d6d8012ee9d3"
+    },
+    {
+      "file": "gate-V3.0-HD.png",
+      "id": "gate",
+      "v": 2,
+      "bakeTier": 1,
+      "diff": null,
+      "zoneDiff": null,
+      "sha": "30bcd4726bbccf30121a144a496fc2471b84445a052ab861c06d0d33e854152f"
+    },
+    {
+      "file": "tower-V3.0-HD.png",
+      "id": "tower",
+      "v": 2,
+      "bakeTier": 1,
+      "diff": null,
+      "zoneDiff": null,
+      "sha": "b8a78f0618eb638172cc7c537dcdcaed7206beac34bd5da581462a1d1143f88d"
+    },
+    {
+      "file": "library-close-V3.0-HD.png",
+      "id": "library-close",
+      "v": 2,
+      "bakeTier": 1,
+      "diff": null,
+      "zoneDiff": null,
+      "sha": "20f5ef28695cc8fccd928050c9be51c80c0c3d84d82d7bd887dd81c757d5e43e"
+    },
+    {
+      "file": "library-night-V3.0-HD.png",
+      "id": "library-night",
+      "v": 2,
+      "bakeTier": 1,
+      "diff": null,
+      "zoneDiff": null,
+      "sha": "643031d81153cfffb13ce9b0915bd6aa35d3f3d07d467f156b70fc2ebca18be2"
+    },
+    {
+      "file": "dial-high-V3.0-HD.png",
+      "id": "dial-high",
+      "v": 2,
+      "bakeTier": 1,
+      "diff": null,
+      "zoneDiff": null,
+      "sha": "ed8a8d6ec87e6c4d06f9697f0ad8b6a018cca710db28ee604e908ad6f72ae41c"
+    },
+    {
+      "file": "gate-dusk-V3.0-HD.png",
+      "id": "gate-dusk",
+      "v": 2,
+      "bakeTier": 1,
+      "diff": null,
+      "zoneDiff": null,
+      "sha": "40c3445a3759a715634fca02c78d0bbfb870be2cbf323b0cf4b3a00097879387"
+    },
+    {
+      "file": "tower-rain-V3.0-HD.png",
+      "id": "tower-rain",
+      "v": 2,
+      "bakeTier": 1,
+      "diff": null,
+      "zoneDiff": null,
+      "sha": "bbb2f9bb0dc4c1c241fca2d49f67273789537e6399603d15de3e1c111a5b5641"
+    },
+    {
+      "file": "lake-V3.0-HD.png",
+      "id": "lake",
+      "v": 2,
+      "bakeTier": 1,
+      "diff": null,
+      "zoneDiff": null,
+      "sha": "4488c245a7c7acb5e58ca416146ff8e68545526120d0d4bd23216b5303c936e2"
+    },
+    {
+      "file": "canopy-V3.0-HD.png",
+      "id": "canopy",
+      "v": 2,
+      "bakeTier": 1,
+      "diff": null,
+      "zoneDiff": null,
+      "sha": "266fcf18da9eee59d0ac603df799738d901cf34f63b27778ed3e36368168dd98"
+    },
+    {
+      "file": "canteen-V3.0-HD.png",
+      "id": "canteen",
+      "v": 2,
+      "bakeTier": 1,
+      "diff": null,
+      "zoneDiff": null,
+      "sha": "18a87ea3229d129182342f8d6d0cb5cd44235253d9298b5f39d6d8a1d640218e"
+    },
+    {
+      "file": "dorm-V3.0-HD.png",
+      "id": "dorm",
+      "v": 2,
+      "bakeTier": 1,
+      "diff": null,
+      "zoneDiff": null,
+      "sha": "e46885f8b07052d04fe3f4b57a9b523b9945da22e0aeebe16dc1ab8b0108bf81"
+    },
+    {
+      "file": "lecture-V3.0-HD.png",
+      "id": "lecture",
+      "v": 2,
+      "bakeTier": 1,
+      "diff": null,
+      "zoneDiff": null,
+      "sha": "ad549ea79a1ff9813f798d8f11e428d8083306abf173eab1be45f99e3fb82649"
+    },
+    {
+      "file": "sports-V3.0-HD.png",
+      "id": "sports",
+      "v": 2,
+      "bakeTier": 1,
+      "diff": null,
+      "zoneDiff": null,
+      "sha": "7da7851ba93f5dcf9a31b5db5fe52edabe1c275c539b69923a8e9a1ba240a407"
+    },
+    {
+      "file": "rose-V3.0-HD.png",
+      "id": "rose",
+      "v": 2,
+      "bakeTier": 1,
+      "diff": null,
+      "zoneDiff": null,
+      "sha": "a65fcedd11f8ca591fc56420c44c2d34db3d37ae9da7fa0107948d4b28192c7e"
+    },
+    {
+      "file": "ground-V3.0-HD.png",
+      "id": "ground",
+      "v": 2,
+      "bakeTier": 1,
+      "diff": null,
+      "zoneDiff": null,
+      "sha": "6388131e2a42159c80d6a17b833616b102988b64157e3c9f5114ba204d48800c"
+    },
+    {
+      "file": "library-V3.3-HD.png",
+      "id": "library",
+      "v": 3,
+      "bakeTier": 1,
+      "diff": {
+        "changed": 522546,
+        "pixels": 1166400,
+        "mean": 4.8488640260631,
+        "max": 96
+      },
+      "zoneDiff": null,
+      "sha": "4c861c8f224203b35f9b775c134955b8f820f7756e9ed9024b63bcc7c2b35743"
+    },
+    {
+      "file": "dial-V3.3-HD.png",
+      "id": "dial",
+      "v": 3,
+      "bakeTier": 1,
+      "diff": {
+        "changed": 115881,
+        "pixels": 1166400,
+        "mean": 0.8987594307270234,
+        "max": 77
+      },
+      "zoneDiff": null,
+      "sha": "c385cdd9fb7992fa4aa9f1917f2c13cd97c271f0fe16f6a75e6ebb7b27176b3d"
+    },
+    {
+      "file": "gate-V3.3-HD.png",
+      "id": "gate",
+      "v": 3,
+      "bakeTier": 1,
+      "diff": {
+        "changed": 300331,
+        "pixels": 1166400,
+        "mean": 4.4480229766803845,
+        "max": 69
+      },
+      "zoneDiff": null,
+      "sha": "58ea01fe236b743382dd473beea381fb5cd49d786792efe96fe8e443ac9550c9"
+    },
+    {
+      "file": "tower-V3.3-HD.png",
+      "id": "tower",
+      "v": 3,
+      "bakeTier": 1,
+      "diff": {
+        "changed": 237920,
+        "pixels": 1166400,
+        "mean": 2.462782064471879,
+        "max": 81
+      },
+      "zoneDiff": null,
+      "sha": "c087fe52945573cc450431b1694d939649ef65a7adb5dddd37263a976af9118b"
+    },
+    {
+      "file": "library-close-V3.3-HD.png",
+      "id": "library-close",
+      "v": 3,
+      "bakeTier": 1,
+      "diff": {
+        "changed": 482729,
+        "pixels": 1166400,
+        "mean": 6.1038631687242795,
+        "max": 110
+      },
+      "zoneDiff": null,
+      "sha": "a3506dd7953735ef7dd8873efb29f63ef5c05f14d26ce76f69cc93533f519a2c"
+    },
+    {
+      "file": "library-night-V3.3-HD.png",
+      "id": "library-night",
+      "v": 3,
+      "bakeTier": 1,
+      "diff": {
+        "changed": 334067,
+        "pixels": 1166400,
+        "mean": 3.2671999314128946,
+        "max": 98
+      },
+      "zoneDiff": null,
+      "sha": "84148b354a9b6c803f3d9bcbd1342abd8d1a551856edf6e0aca5229d6e9ac26b"
+    },
+    {
+      "file": "dial-high-V3.3-HD.png",
+      "id": "dial-high",
+      "v": 3,
+      "bakeTier": 1,
+      "diff": {
+        "changed": 257289,
+        "pixels": 1166400,
+        "mean": 2.031468621399177,
+        "max": 131
+      },
+      "zoneDiff": null,
+      "sha": "0727c006da261ea9c630327f42a75efdf8ca6f78d08fcd5124213ea165251563"
+    },
+    {
+      "file": "gate-dusk-V3.3-HD.png",
+      "id": "gate-dusk",
+      "v": 3,
+      "bakeTier": 1,
+      "diff": {
+        "changed": 240719,
+        "pixels": 1166400,
+        "mean": 1.7993595679012346,
+        "max": 46
+      },
+      "zoneDiff": null,
+      "sha": "45349541e0aa5afbe70cb8f4d5ede70c599510f24d809dda39d8e6bd7b8d27e3"
+    },
+    {
+      "file": "tower-rain-V3.3-HD.png",
+      "id": "tower-rain",
+      "v": 3,
+      "bakeTier": 1,
+      "diff": {
+        "changed": 456580,
+        "pixels": 1166400,
+        "mean": 3.7397325102880656,
+        "max": 99
+      },
+      "zoneDiff": null,
+      "sha": "86a4d770807d74e9adfd9a42664526713cb26d0f5e3493c4261255d0b52fe705"
+    },
+    {
+      "file": "lake-V3.3-HD.png",
+      "id": "lake",
+      "v": 3,
+      "bakeTier": 1,
+      "diff": {
+        "changed": 621018,
+        "pixels": 1166400,
+        "mean": 15.836442043895747,
+        "max": 138
+      },
+      "zoneDiff": null,
+      "sha": "aa7209ffed6223f1c4299a8dfce5f9954eae9a835e9b63c1b7a6544916745e96"
+    },
+    {
+      "file": "canopy-V3.3-HD.png",
+      "id": "canopy",
+      "v": 3,
+      "bakeTier": 1,
+      "diff": {
+        "changed": 560278,
+        "pixels": 1166400,
+        "mean": 17.582706618655692,
+        "max": 161
+      },
+      "zoneDiff": null,
+      "sha": "7d4f38acaca6eb85382eb686034f21dc3303eaba16f7f55b0302881fcacbdb98"
+    },
+    {
+      "file": "canteen-V3.3-HD.png",
+      "id": "canteen",
+      "v": 3,
+      "bakeTier": 1,
+      "diff": {
+        "changed": 380362,
+        "pixels": 1166400,
+        "mean": 5.32167781207133,
+        "max": 98
+      },
+      "zoneDiff": {
+        "changed": 374847,
+        "pixels": 1166400,
+        "mean": 5.352815500685871,
+        "max": 114
+      },
+      "sha": "90b5210498c837eabeb3e453860db590fc82cd3dbbb08658c1dd8f00bc4b8b3c"
+    },
+    {
+      "file": "dorm-V3.3-HD.png",
+      "id": "dorm",
+      "v": 3,
+      "bakeTier": 1,
+      "diff": {
+        "changed": 202918,
+        "pixels": 1166400,
+        "mean": 1.7451783264746228,
+        "max": 89
+      },
+      "zoneDiff": {
+        "changed": 203887,
+        "pixels": 1166400,
+        "mean": 3.1756207133058987,
+        "max": 92
+      },
+      "sha": "a2e5ebc9f9e46135be33a4cf035814bbcea73f1bd92e817030b985f506dd0f90"
+    },
+    {
+      "file": "lecture-V3.3-HD.png",
+      "id": "lecture",
+      "v": 3,
+      "bakeTier": 1,
+      "diff": {
+        "changed": 344630,
+        "pixels": 1166400,
+        "mean": 5.229645919067216,
+        "max": 76
+      },
+      "zoneDiff": {
+        "changed": 338421,
+        "pixels": 1166400,
+        "mean": 3.8492249657064472,
+        "max": 77
+      },
+      "sha": "31f4e329122b01bbef7ffded807c5c3113af43754ff359cf2ba868cd75c83dc2"
+    },
+    {
+      "file": "sports-V3.3-HD.png",
+      "id": "sports",
+      "v": 3,
+      "bakeTier": 1,
+      "diff": {
+        "changed": 102835,
+        "pixels": 1166400,
+        "mean": 0.6566435185185185,
+        "max": 56
+      },
+      "zoneDiff": {
+        "changed": 131050,
+        "pixels": 1166400,
+        "mean": 2.996418038408779,
+        "max": 91
+      },
+      "sha": "9281ebb3504798b889384908a68e188d58c39a536d74574e341c1e1987c187a2"
+    },
+    {
+      "file": "rose-V3.3-HD.png",
+      "id": "rose",
+      "v": 3,
+      "bakeTier": 1,
+      "diff": {
+        "changed": 539874,
+        "pixels": 1166400,
+        "mean": 6.0598662551440325,
+        "max": 103
+      },
+      "zoneDiff": {
+        "changed": 414465,
+        "pixels": 1166400,
+        "mean": 6.384240397805213,
+        "max": 87
+      },
+      "sha": "49bedaff35754a96bb1db56caff3b55854e606945fc5b67dca1370e22665b2df"
+    },
+    {
+      "file": "ground-V3.3-HD.png",
+      "id": "ground",
+      "v": 3,
+      "bakeTier": 1,
+      "diff": {
+        "changed": 638324,
+        "pixels": 1166400,
+        "mean": 6.78048353909465,
+        "max": 128
+      },
+      "zoneDiff": {
+        "changed": 37596,
+        "pixels": 1166400,
+        "mean": 0.45595764746227707,
+        "max": 35
+      },
+      "sha": "98d72149551d8b8cf77c6cb50d6e27d2dc17b1e53ecbecdc91810d346663daf6"
+    },
+    {
+      "file": "library-V3.0-Ultra.png",
+      "id": "library",
+      "v": 4,
+      "bakeTier": 2,
+      "diff": null,
+      "zoneDiff": null,
+      "sha": "3833ac4721d0130fc41c00b225091112887b5449d46fcb5b7b84a42991f62d45"
+    },
+    {
+      "file": "dial-V3.0-Ultra.png",
+      "id": "dial",
+      "v": 4,
+      "bakeTier": 2,
+      "diff": null,
+      "zoneDiff": null,
+      "sha": "bf5bd4d077081a6219236cdb57d5f75ea72446b5d6b7c044031c795873217f56"
+    },
+    {
+      "file": "gate-V3.0-Ultra.png",
+      "id": "gate",
+      "v": 4,
+      "bakeTier": 2,
+      "diff": null,
+      "zoneDiff": null,
+      "sha": "2df5186685979a02e829f006c1a7ef4c2e23e2861210ab50d91560504c526903"
+    },
+    {
+      "file": "tower-V3.0-Ultra.png",
+      "id": "tower",
+      "v": 4,
+      "bakeTier": 2,
+      "diff": null,
+      "zoneDiff": null,
+      "sha": "91816ca99f37306d52c2c077320efcb90fd57e86e9bb83a4833b93c3c9826fbc"
+    },
+    {
+      "file": "library-close-V3.0-Ultra.png",
+      "id": "library-close",
+      "v": 4,
+      "bakeTier": 2,
+      "diff": null,
+      "zoneDiff": null,
+      "sha": "7ebc6c8d72eb4d9fd0764c12eb19ab9f77a236b6be4f5cff8e55da686cd08868"
+    },
+    {
+      "file": "library-night-V3.0-Ultra.png",
+      "id": "library-night",
+      "v": 4,
+      "bakeTier": 2,
+      "diff": null,
+      "zoneDiff": null,
+      "sha": "9dc6042b705c3b60d2dca63305be749ce741b243a8f5b4fc524e06c0473d1c8c"
+    },
+    {
+      "file": "dial-high-V3.0-Ultra.png",
+      "id": "dial-high",
+      "v": 4,
+      "bakeTier": 2,
+      "diff": null,
+      "zoneDiff": null,
+      "sha": "d7846441e68c4eb82ef63a75ea48174be9f1570b5669092045156a2879f67096"
+    },
+    {
+      "file": "gate-dusk-V3.0-Ultra.png",
+      "id": "gate-dusk",
+      "v": 4,
+      "bakeTier": 2,
+      "diff": null,
+      "zoneDiff": null,
+      "sha": "c1fd3b68d50ba0f91ba28526003672e626938c02f4898cf9615189a0be564ed6"
+    },
+    {
+      "file": "tower-rain-V3.0-Ultra.png",
+      "id": "tower-rain",
+      "v": 4,
+      "bakeTier": 2,
+      "diff": null,
+      "zoneDiff": null,
+      "sha": "8f8b4e40429db9080aa313332ff598696673f19329c3eac5753a2bfc095c9ee3"
+    },
+    {
+      "file": "lake-V3.0-Ultra.png",
+      "id": "lake",
+      "v": 4,
+      "bakeTier": 2,
+      "diff": null,
+      "zoneDiff": null,
+      "sha": "a1e4f5fd5f407847bb7596a0269ad3a83fb7f94112bad5182afeb88b4a922613"
+    },
+    {
+      "file": "canopy-V3.0-Ultra.png",
+      "id": "canopy",
+      "v": 4,
+      "bakeTier": 2,
+      "diff": null,
+      "zoneDiff": null,
+      "sha": "a21a45f5a49d8bd8f781588b24af061970f1f0d19ef38ce9b8a657a1aebcee18"
+    },
+    {
+      "file": "canteen-V3.0-Ultra.png",
+      "id": "canteen",
+      "v": 4,
+      "bakeTier": 2,
+      "diff": null,
+      "zoneDiff": null,
+      "sha": "848bae6ec3c9d99f2073692f5b567846eeeb66ae9a9c33f6481196c2d374b5f5"
+    },
+    {
+      "file": "dorm-V3.0-Ultra.png",
+      "id": "dorm",
+      "v": 4,
+      "bakeTier": 2,
+      "diff": null,
+      "zoneDiff": null,
+      "sha": "8ed25db69bd1fcb4efa1f7d9a3ccfa0776cfddf015cb2f42e8dd26b72ab056b5"
+    },
+    {
+      "file": "lecture-V3.0-Ultra.png",
+      "id": "lecture",
+      "v": 4,
+      "bakeTier": 2,
+      "diff": null,
+      "zoneDiff": null,
+      "sha": "49bb3bd1727b7dff100a2ad8db63304514e7b3bad2ae0af9c673d8413753fed7"
+    },
+    {
+      "file": "sports-V3.0-Ultra.png",
+      "id": "sports",
+      "v": 4,
+      "bakeTier": 2,
+      "diff": null,
+      "zoneDiff": null,
+      "sha": "ba9d87a270ed2d33de777bb33336ed2fa9802ca6a54518b87d95def7e68473f8"
+    },
+    {
+      "file": "rose-V3.0-Ultra.png",
+      "id": "rose",
+      "v": 4,
+      "bakeTier": 2,
+      "diff": null,
+      "zoneDiff": null,
+      "sha": "b0af560062cc43ed64b52751def64214a19f841765d7fa4d7cdd44ac64dfba2e"
+    },
+    {
+      "file": "ground-V3.0-Ultra.png",
+      "id": "ground",
+      "v": 4,
+      "bakeTier": 2,
+      "diff": null,
+      "zoneDiff": null,
+      "sha": "556b89b8a76f990b13bfd5a2ea490cee6e60098f077b8a5fd1d5b0746db7ba0d"
+    },
+    {
+      "file": "library-V3.3-Ultra.png",
+      "id": "library",
+      "v": 5,
+      "bakeTier": 2,
+      "diff": {
+        "changed": 522265,
+        "pixels": 1166400,
+        "mean": 4.8476757544581615,
+        "max": 96
+      },
+      "zoneDiff": null,
+      "sha": "5b75044563895596a6c8b8138f7e6e7acdd0a465102d698f0f26eaca2b1bee3c"
+    },
+    {
+      "file": "dial-V3.3-Ultra.png",
+      "id": "dial",
+      "v": 5,
+      "bakeTier": 2,
+      "diff": {
+        "changed": 115942,
+        "pixels": 1166400,
+        "mean": 0.8987517146776406,
+        "max": 75
+      },
+      "zoneDiff": null,
+      "sha": "f1516d9c3a30c640249a2a44db0777200fdbf4fb083f73a44f72d18174c9a1cd"
+    },
+    {
+      "file": "gate-V3.3-Ultra.png",
+      "id": "gate",
+      "v": 5,
+      "bakeTier": 2,
+      "diff": {
+        "changed": 300340,
+        "pixels": 1166400,
+        "mean": 4.447223936899863,
+        "max": 70
+      },
+      "zoneDiff": null,
+      "sha": "08e65e906f850ffd8de67d2843be9ab2bf5bbcfb8b873873d58eb7437fcc7e1d"
+    },
+    {
+      "file": "tower-V3.3-Ultra.png",
+      "id": "tower",
+      "v": 5,
+      "bakeTier": 2,
+      "diff": {
+        "changed": 235260,
+        "pixels": 1166400,
+        "mean": 2.4557570301783267,
+        "max": 81
+      },
+      "zoneDiff": null,
+      "sha": "088737a46a506820db7c91642148541f868f653d9311e877bc862bede2e73c94"
+    },
+    {
+      "file": "library-close-V3.3-Ultra.png",
+      "id": "library-close",
+      "v": 5,
+      "bakeTier": 2,
+      "diff": {
+        "changed": 482379,
+        "pixels": 1166400,
+        "mean": 6.103844307270233,
+        "max": 110
+      },
+      "zoneDiff": null,
+      "sha": "da34de869a2b27b91855661cce38ead88276e0d10e4c76688d92f79a463f034a"
+    },
+    {
+      "file": "library-night-V3.3-Ultra.png",
+      "id": "library-night",
+      "v": 5,
+      "bakeTier": 2,
+      "diff": {
+        "changed": 334371,
+        "pixels": 1166400,
+        "mean": 3.267006172839506,
+        "max": 98
+      },
+      "zoneDiff": null,
+      "sha": "29347c8272433fc0d23ea906aed3d2105e0e91739cbee5b5dac0aec42875427a"
+    },
+    {
+      "file": "dial-high-V3.3-Ultra.png",
+      "id": "dial-high",
+      "v": 5,
+      "bakeTier": 2,
+      "diff": {
+        "changed": 255876,
+        "pixels": 1166400,
+        "mean": 2.0240903635116596,
+        "max": 131
+      },
+      "zoneDiff": null,
+      "sha": "848c0ad4fe0fd0c951e6e03d67d4218173477660efd8c6423a22ecc8e78feb57"
+    },
+    {
+      "file": "gate-dusk-V3.3-Ultra.png",
+      "id": "gate-dusk",
+      "v": 5,
+      "bakeTier": 2,
+      "diff": {
+        "changed": 240578,
+        "pixels": 1166400,
+        "mean": 1.7984585048010975,
+        "max": 47
+      },
+      "zoneDiff": null,
+      "sha": "bcc84948ace1b78c1bb028a9ed16dd0a35f0cbe80f8bc16e1a9684f30e2aeaf7"
+    },
+    {
+      "file": "tower-rain-V3.3-Ultra.png",
+      "id": "tower-rain",
+      "v": 5,
+      "bakeTier": 2,
+      "diff": {
+        "changed": 454903,
+        "pixels": 1166400,
+        "mean": 3.735383230452675,
+        "max": 99
+      },
+      "zoneDiff": null,
+      "sha": "3323fe9697467f855090ba95f31c6e83c903add38b5535ede8bd9d879c0484a0"
+    },
+    {
+      "file": "lake-V3.3-Ultra.png",
+      "id": "lake",
+      "v": 5,
+      "bakeTier": 2,
+      "diff": {
+        "changed": 621023,
+        "pixels": 1166400,
+        "mean": 15.836358882030177,
+        "max": 138
+      },
+      "zoneDiff": null,
+      "sha": "d98b3d58bf84e613087e6042d0f318125de4911eaf372467ac217ff4c4492f25"
+    },
+    {
+      "file": "canopy-V3.3-Ultra.png",
+      "id": "canopy",
+      "v": 5,
+      "bakeTier": 2,
+      "diff": {
+        "changed": 560299,
+        "pixels": 1166400,
+        "mean": 17.582706618655692,
+        "max": 161
+      },
+      "zoneDiff": null,
+      "sha": "342199db620fe17342ecaa8786fc70f9412fe5d0d032d302aa6c6eba6a3a3d8e"
+    },
+    {
+      "file": "canteen-V3.3-Ultra.png",
+      "id": "canteen",
+      "v": 5,
+      "bakeTier": 2,
+      "diff": {
+        "changed": 381088,
+        "pixels": 1166400,
+        "mean": 5.321358882030179,
+        "max": 98
+      },
+      "zoneDiff": {
+        "changed": 372112,
+        "pixels": 1166400,
+        "mean": 5.405557270233196,
+        "max": 114
+      },
+      "sha": "0405d7dfc9aaeb1d4f13e1d1dbee2e777b6ab4ad838d3d58225dc31bb66d5874"
+    },
+    {
+      "file": "dorm-V3.3-Ultra.png",
+      "id": "dorm",
+      "v": 5,
+      "bakeTier": 2,
+      "diff": {
+        "changed": 201648,
+        "pixels": 1166400,
+        "mean": 1.7415637860082305,
+        "max": 89
+      },
+      "zoneDiff": {
+        "changed": 204246,
+        "pixels": 1166400,
+        "mean": 3.168525377229081,
+        "max": 92
+      },
+      "sha": "bac44b709eb4bc111bf8a0e6b67bc7897ec6f981a66047197a57dac8bdd66b8c"
+    },
+    {
+      "file": "lecture-V3.3-Ultra.png",
+      "id": "lecture",
+      "v": 5,
+      "bakeTier": 2,
+      "diff": {
+        "changed": 344549,
+        "pixels": 1166400,
+        "mean": 5.229350137174211,
+        "max": 76
+      },
+      "zoneDiff": {
+        "changed": 338146,
+        "pixels": 1166400,
+        "mean": 3.8527400548696846,
+        "max": 75
+      },
+      "sha": "4f68edbf2699165fe72f6a626e4098db8e612c8aa3362e4719578b494464df69"
+    },
+    {
+      "file": "sports-V3.3-Ultra.png",
+      "id": "sports",
+      "v": 5,
+      "bakeTier": 2,
+      "diff": {
+        "changed": 102759,
+        "pixels": 1166400,
+        "mean": 0.6558959190672153,
+        "max": 56
+      },
+      "zoneDiff": {
+        "changed": 131187,
+        "pixels": 1166400,
+        "mean": 3.003112997256516,
+        "max": 91
+      },
+      "sha": "9d39fd12cec2d4cd31dfede0d6515af14002104f27f0c7f1d8fae09382dea062"
+    },
+    {
+      "file": "rose-V3.3-Ultra.png",
+      "id": "rose",
+      "v": 5,
+      "bakeTier": 2,
+      "diff": {
+        "changed": 539587,
+        "pixels": 1166400,
+        "mean": 6.058905178326475,
+        "max": 103
+      },
+      "zoneDiff": {
+        "changed": 414247,
+        "pixels": 1166400,
+        "mean": 6.389774519890261,
+        "max": 90
+      },
+      "sha": "d2f7d00631add1343ddc67d0244a2b1026b02f3c2469d4929035e9a3fa8dc21a"
+    },
+    {
+      "file": "ground-V3.3-Ultra.png",
+      "id": "ground",
+      "v": 5,
+      "bakeTier": 2,
+      "diff": {
+        "changed": 637984,
+        "pixels": 1166400,
+        "mean": 6.7754406721536355,
+        "max": 127
+      },
+      "zoneDiff": {
+        "changed": 37018,
+        "pixels": 1166400,
+        "mean": 0.45375,
+        "max": 36
+      },
+      "sha": "ce6eb80f8319234fc65add41d185a58402a091f52c4bcc136deeb5efec938fde"
+    }
+  ]
+}

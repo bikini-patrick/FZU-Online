@@ -1,0 +1,17 @@
+{
+  "model/data/letters.json.gz": "93801cf870289f5252096fc13c3c103702bc0170f10624a1ebaf61caf4e310c2",
+  "model/data/dial.gz": "be833f998aa51133d808a0754be119578cf2e86dbeb9e5d346c782ee67e9c99e",
+  "model/data/fascia.gz": "59bc323d0b64e52d9ad8319d41ba91a29a6bc5499f68bcd3c72d2aad040a603f",
+  "model/data/gate.json.gz": "586fdaa5ceeb6d2004bc24a4d3ccc3afbb4662233ea25a24edb73bde6b065755",
+  "model/data/baseline.gz": "1155ab7272585b7e148065cc5b09bec10464192e12515c12cfb190de8eaa0637",
+  "model/data/campus.json.gz": "8ae2b27dcd826b56cc7f0799e915bed2df1122a1fcf6fa5691d52dfcf5b21df3",
+  "model/data/quads.gz": "9d22542e654a3e0e37858b565a616ba787c9d79bfa467c60428211eb83aabc35",
+  "public/lettering23.mjs": "91de40a10e0d464d80ca7c241a04c9b66a63745f2f305121f50af84e28a51320",
+  "public/assets/world.bin": "3664a4d71f6c00d1708512ea420ce92d48b294c3cffd54dc8f96adc739f31736",
+  "public/sky.mjs": "6708d4dda868ef5bde27d7f8c330c2e16c7e8059587123a850038301b4693538",
+  "public/landscape.mjs": "4030cf7b9c5b11807cbbbdfe55162e91645f1920291567f46f97218b3e04eebb",
+  "public/indoors.mjs": "f42d2f37190f754714a45806bb581eca1c9ad548c3eac480f5c44edadfcb82c2",
+  "public/assets/daylight33.bin": "11b558166f6d8db78ec7037032ba6d9453f33aefdb69bffac78aa8a53efe3f4c",
+  "public/world.mjs": "ffb8ebec2094ca64bca9f610d5c4b84f7ab477fe6850dad5c15fe51e6da982c7",
+  "public/client.mjs": "55fb42dfddb771591e5128f6fc7697e486fa2362b4c986533c6f7f6ac2c6667b"
+}

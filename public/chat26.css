@@ -1,0 +1,31 @@
+#chat{position:relative}
+#chat.unread26:after{content:"";position:absolute;top:-1px;right:-2px;border:2px solid #193752;background:#ffa35c;border-radius:50%;width:7px;height:7px}
+#modal.roomChat26{width:min(460px,94vw);max-height:90dvh;scroll-padding:18px}
+#modal.roomChat26 small{font-size:12px;line-height:1.45;color:#537089;display:block}
+#modal.roomChat26 #messages{min-height:clamp(54px,14dvh,132px);max-height:clamp(106px,30dvh,322px);margin:12px 0;overscroll-behavior:contain;scrollbar-width:thin;padding:0 4px}
+#messages p{display:flex;flex-direction:column;align-items:flex-start;gap:3px;margin:8px 0}
+#messages p.mine26{align-items:flex-end}
+#messages p.empty26{color:#647e94;align-items:center;margin-top:4dvh}
+#messages p span{display:block;padding:7px 12px;border-radius:3px 14px 14px;background:#e9f0f4;color:#17384f;max-width:90%;white-space:pre-wrap;font-size:15px;line-height:1.48}
+#messages p.mine26 span{background:#186e80;color:white;border-radius:14px 3px 14px 14px}
+#messages p b{color:#4c697f;font-size:12px}
+#content #talk .primary,#content #talk .url{margin:0;height:44px}
+#talk{margin-bottom:8px}
+#content .switch26{display:flex;gap:7px}
+#content .switch26 button{flex:1}
+#content .switch26 .selected{background:#174f68;color:white}
+@media(max-width:420px){#hud .team:has(#mic26:not([hidden])){gap:5px;padding-inline:6px}}
+@media(max-height:480px){#modal.roomChat26 #messages{min-height:42px;max-height:85px;margin:6px 0}}
+#modal.roomChat26 #feedback:empty{display:none}
+@media(max-height:480px){
+ #modal.roomChat26{padding:10px 18px;max-height:96dvh}
+ #modal.roomChat26 .modalTop{margin-bottom:7px}
+ #modal.roomChat26 #messages p{margin:3px 0;gap:1px}
+ #modal.roomChat26 #messages p span{padding:5px 10px}
+ #modal.roomChat26 #messages p b{line-height:1.2}
+ #modal.roomChat26 #messages{max-height:clamp(70px,25dvh,116px)}
+ #modal.roomChat26 #talk{margin-bottom:5px}
+}
+.framing #hud>.hudLeft:has(#mic26:not([hidden])){display:flex}
+.framing #hud>.hudLeft>:not(.team:first-child),.framing #hud>.hudLeft>.team:first-child>:not(#mic26){display:none}
+.framing #hud #mic26:not([hidden]){min-height:28px;min-width:28px}

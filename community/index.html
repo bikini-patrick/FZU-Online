@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'">
+  <title>旗山共创任务板 · 福大 Online V3.3</title>
+  <link rel="stylesheet" href="board.css">
+  <script defer src="data.js"></script>
+  <script defer src="board.js"></script>
+</head>
+<body>
+<header>
+  <div class="row wrap">
+    <strong><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 28h28M5 24V11l11-7 11 7v13M11 24v-8a5 5 0 1 1 10 0v8"/></svg>福大 Online <small>V3.3</small></strong>
+    <button id="help">如何参与 <span aria-hidden="true">↗</span></button>
+  </div>
+</header>
+<main class="wrap">
+  <section class="intro">
+    <div>
+      <p class="kicker">福州大学 · 旗山校区</p>
+      <h1>校园共创任务板</h1>
+      <p>选一处地标，在游戏里走一走，记下你看到的细节。</p>
+    </div>
+    <div class="summary" aria-label="任务统计"><b id="total"></b> 个地点 <b id="types"></b> 类任务</div>
+  </section>
+  <div class="row toolbar">
+    <div id="filters" role="group" aria-label="任务分类"></div>
+    <label class="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
+      <input type="search" placeholder="搜索地点、任务或源码" aria-label="搜索地点、任务或源码">
+    </label>
+  </div>
+  <p id="count" role="status"></p>
+  <noscript>请启用 JavaScript 后重新打开本地任务板。</noscript>
+  <section id="cards" aria-label="地点任务"></section>
+  <div id="empty" hidden>没找到符合条件的地点。<button id="reset">清除筛选</button></div>
+  <footer>福大 Online · 本地共创工具　页面不上传反馈，关闭前请自行保存。</footer>
+</main>
+<template id="card">
+  <article>
+    <div class="view">
+      <img hidden alt="">
+      <span class="caption"></span>
+    </div>
+    <div class="body">
+      <div class="row"><h2></h2><span class="tag"></span></div>
+      <p class="guide"></p>
+      <button class="open"><span></span><b aria-hidden="true">→</b></button>
+    </div>
+  </article>
+</template>
+<dialog id="task" aria-labelledby="place">
+  <div class="row head"><h2 id="place"></h2><button class="close" aria-label="关闭任务">×</button></div>
+  <div class="pane">
+    <p class="meta"></p>
+    <h3 id="subject"></h3>
+    <p id="steps"></p>
+    <h4>反馈时请附上</h4>
+    <p id="report"></p>
+    <p id="files"></p>
+    <label for="note">试玩记录 <small>可选 · 随任务一起导出</small></label>
+    <textarea id="note" rows="3" maxlength="1500" placeholder="记录设备、时间、实际表现和改进建议。请勿填写个人信息。"></textarea>
+    <p id="status" role="status"></p>
+    <textarea id="manual" aria-label="手动复制任务" readonly rows="6" hidden></textarea>
+    <div class="actions">
+      <button id="copy">复制任务</button>
+      <button id="save">导出反馈 .md</button>
+    </div>
+  </div>
+</dialog>
+<dialog id="how" aria-labelledby="how-title">
+  <div class="row head"><h2 id="how-title">如何参与</h2><button class="close" aria-label="关闭说明">×</button></div>
+  <ol>
+    <li>选择一张地点卡片下方的问题，查看试玩步骤。可以先复制任务到笔记里。</li>
+    <li>在福大 Online 进入「校园生活」，打开地图（电脑按 M），选择同名地点。坐标是游戏集合点。截图来自本机 V3.3 Ultra，缺图时显示相对位置示意。</li>
+    <li>回到任务板填写记录，导出 Markdown 文件。反馈只保留在当前页面，刷新或关闭后清空。图片请另外保存并遮挡昵称、聊天与房间号。</li>
+    <li>想直接改导览？在项目的 community/places 下编辑对应 JSON，再按 community/README.md 的步骤生成并检查。</li>
+  </ol>
+</dialog>
+</body>
+</html>

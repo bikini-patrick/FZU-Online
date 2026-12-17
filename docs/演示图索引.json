@@ -1,0 +1,4320 @@
+{
+ "date": "2026-12-17",
+ "status": "screened-maintainer-confirmed-v3.3.0",
+ "method": "Windows.Media.Ocr zh-Hans-CN, PIL EXIF, local thumbnails, test scripts and archived reports",
+ "description": "docs/演示图复核.md",
+ "files": [
+  {
+   "path": "checks/actions-touch24.jpg",
+   "sha256": "2369aee1e7cc2acadf3b30d0d7712944c86695e02a29696a2231b503dbcbeddb",
+   "evidence": "filename",
+   "script": [
+    "checks/social24.mjs:106"
+   ],
+   "review": [
+    "ui-photo"
+   ],
+   "ocrLines": 6
+  },
+  {
+   "path": "checks/actions24.jpg",
+   "sha256": "20a71b06666b48108f542ba6f5ad36baa52c7aadbba29d8a3e9e86d082cd6425",
+   "evidence": "filename",
+   "script": [
+    "checks/social24.mjs:81"
+   ],
+   "review": [
+    "ui-photo"
+   ],
+   "ocrLines": 13
+  },
+  {
+   "path": "checks/actions25.jpg",
+   "sha256": "cebcf6099056af00da37e3dd34d010710e04bb9d9e820463917da930f1a1bccb",
+   "evidence": "filename",
+   "script": [
+    "checks/together25.mjs:81"
+   ],
+   "review": [
+    "ui-photo"
+   ],
+   "ocrLines": 13
+  },
+  {
+   "path": "checks/avatars24/approach.jpg",
+   "sha256": "d04e64cdbc1ecc869acf8b8c75d1df054e50ace1e33ea8fc1801f8ad7c75832d",
+   "evidence": "directory-pattern",
+   "script": [
+    "checks/avatars24.mjs:77"
+   ],
+   "review": [
+    "character-prop"
+   ],
+   "ocrLines": 0
+  },
+  {
+   "path": "checks/avatars24/back.jpg",
+   "sha256": "ce64a857eefc3501473f3da745d57b96d3001d39d74b47a3b5be92eba2a827ed",
+   "evidence": "directory-pattern",
+   "script": [
+    "checks/avatars24.mjs:77"
+   ],
+   "review": [
+    "character-prop"
+   ],
+   "ocrLines": 0
+  },
+  {
+   "path": "checks/avatars24/close.jpg",
+   "sha256": "49bb5146700eb5a1de871dd9464141b6cd969ee093e82a5b0e6dab1e5cb35328",
+   "evidence": "directory-pattern",
+   "script": [
+    "checks/avatars24.mjs:77"
+   ],
+   "review": [
+    "character-prop"
+   ],
+   "ocrLines": 0
+  },
+  {
+   "path": "checks/avatars24/front.jpg",
+   "sha256": "c3622cf4f18546dac1657ee83eebcd8f3d64c79ceffe16a17d7395ed9e07cbdd",
+   "evidence": "directory-pattern",
+   "script": [
+    "checks/avatars24.mjs:77"
+   ],
+   "review": [
+    "character-prop"
+   ],
+   "ocrLines": 0
+  },
+  {
+   "path": "checks/avatars24/hands.jpg",
+   "sha256": "6a623be6e383061485d6acbba38a3297e64f56492d643bbb84cafa4fe38d6a38",
+   "evidence": "directory-pattern",
+   "script": [
+    "checks/avatars24.mjs:77"
+   ],
+   "review": [
+    "character-prop"
+   ],
+   "ocrLines": 0
+  },
+  {
+   "path": "checks/avatars24/heart.jpg",
+   "sha256": "ab8d83755d921ac826ae31824550b5b07693b1294989385c96d2500b6757225a",
+   "evidence": "directory-pattern",
+   "script": [
+    "checks/avatars24.mjs:77"
+   ],
+   "review": [
+    "character-prop"
+   ],
+   "ocrLines": 0
+  },
+  {
+   "path": "checks/avatars24/ride.jpg",
+   "sha256": "0dd7fdaef04152e2892305dae1871b1ab7ea1c90a3c54d48b938a661b33e24f5",
+   "evidence": "directory-pattern",
+   "script": [
+    "checks/avatars24.mjs:77"
+   ],
+   "review": [
+    "character-prop"
+   ],
+   "ocrLines": 0
+  },
+  {
+   "path": "checks/avatars24/salute.jpg",
+   "sha256": "1668fd4ff51f2f6627aeefa2eeddbe289ab8755d7d0ec5b78b380e55d85aedda",
+   "evidence": "directory-pattern",
+   "script": [
+    "checks/avatars24.mjs:77"
+   ],
+   "review": [
+    "character-prop"
+   ],
+   "ocrLines": 0
+  },
+  {
+   "path": "checks/avatars24/side.jpg",
+   "sha256": "4d6d6ee0b8e5cdd2d20a9d5404ef932a0442f7ef9389ade54cb8a7ca33ad8143",
+   "evidence": "directory-pattern",
+   "script": [
+    "checks/avatars24.mjs:77"
+   ],
+   "review": [
+    "character-prop"
+   ],
+   "ocrLines": 0
+  },
+  {
+   "path": "checks/avatars24/stretch.jpg",
+   "sha256": "634da6aec8a9d2779bf086a74027f6a147c60cd8865764430a62d91138e6bd16",
+   "evidence": "directory-pattern",
+   "script": [
+    "checks/avatars24.mjs:77"
+   ],
+   "review": [
+    "character-prop"
+   ],
+   "ocrLines": 0
+  },
+  {
+   "path": "checks/avatars24/swapped.jpg",
+   "sha256": "5131f437bf682b0b0b1ed244bc1ce4e1a02a003136f2d5d235b6197c07900c39",
+   "evidence": "directory-pattern",
+   "script": [
+    "checks/avatars24.mjs:77"
+   ],
+   "review": [
+    "character-prop"
+   ],
+   "ocrLines": 0
+  },
+  {
+   "path": "checks/avatars24/turn.jpg",
+   "sha256": "e5173d7045e71cb85ed711b0a29863f98936ef221f488a06024279c6d78e8d63",
+   "evidence": "directory-pattern",
+   "script": [
+    "checks/avatars24.mjs:77"
+   ],
+   "review": [
+    "character-prop"
+   ],
+   "ocrLines": 0
+  },
+  {
+   "path": "checks/avatars24/umbrella.jpg",
+   "sha256": "2e97b00dde02a2e29ef7504bda91d32cd0598d6e52fd03aa4a754883c9daccbf",
+   "evidence": "directory-pattern",
+   "script": [
+    "checks/avatars24.mjs:77"
+   ],
+   "review": [
+    "character-prop"
+   ],
+   "ocrLines": 0
+  },
+  {
+   "path": "checks/avatars24/walking.jpg",
+   "sha256": "1d0bfa5e0dcddf9fb22241aa8d152c526092e422fbf101d603709c6154095f15",
+   "evidence": "directory-pattern",
+   "script": [
+    "checks/avatars24.mjs:77"
+   ],
+   "review": [
+    "character-prop"
+   ],
+   "ocrLines": 0
+  },
+  {
+   "path": "checks/avatars24/wave.jpg",
+   "sha256": "25e194a4d49013503f664a978831cef10243ae6e4b936f1360092369a263c71b",
+   "evidence": "directory-pattern",
+   "script": [
+    "checks/avatars24.mjs:77"
+   ],
+   "review": [
+    "character-prop"
+   ],
+   "ocrLines": 0
+  },
+  {
+   "path": "checks/award.jpg",
+   "sha256": "7e1ea4cbff13ff1973c209005856f1b4c04c2241d39ca2ee72e2dd1757431510",
+   "evidence": "filename",
+   "script": [
+    "checks/browser.mjs:127"
+   ],
+   "review": [
+    "ui-photo"
+   ],
+   "ocrLines": 27
+  },
+  {
+   "path": "checks/bed22.jpg",
+   "sha256": "72dc019fcce4b664d2008547d8a78f09f5909970457131497e3767aa6ed58c54",
+   "evidence": "filename",
+   "script": [
+    "checks/campus22.mjs:128"
+   ],
+   "review": [
+    "ui-photo"
+   ],
+   "ocrLines": 7
+  },
+  {
+   "path": "checks/bench25.jpg",
+   "sha256": "efde926e4a1863399586a5bbbc1121b01e1bfbc8e924b6368ff5ff65e4467194",
+   "evidence": "parameter",
+   "script": [
+    "checks/together25.mjs:112"
+   ],
+   "review": [
+    "ui-photo"
+   ],
+   "ocrLines": 7
+  },
+  {
+   "path": "checks/bike-grid.jpg",
+   "sha256": "13ab329c638b7e1a265a486b1adf663e8d4c6433bd1d856ecbfe03512c54765d",
+   "evidence": "parameter",
+   "script": [
+    "checks/bike-test.mjs:78"
+   ],
+   "review": [
+    "ui-photo"
+   ],
+   "ocrLines": 8
+  },
+  {
+   "path": "checks/bike-mobile.jpg",
+   "sha256": "303edf646a89c46841ed03ba43728fda43318f7ebbdcc20425b2189920b8f384",
+   "evidence": "parameter",
+   "script": [
+    "checks/bike-test.mjs:131"
+   ],
+   "review": [
+    "ui-photo"
+   ],
+   "ocrLines": 8
+  },
+  {
+   "path": "checks/bike-result.jpg",
+   "sha256": "6c5561356e387085c7afddc98772cfb1d45794c0482fbaa50008a37e03d9b798",
+   "evidence": "parameter",
+   "script": [
+    "checks/bike-test.mjs:102"
+   ],
+   "review": [
+    "ui-photo"
+   ],
+   "ocrLines": 6
+  },
+  {
+   "path": "checks/bike-sprint.jpg",
+   "sha256": "0a0b934144a55c721d94a66bfe54de8a6cefb27c85f3036210762b0701cf45a4",
+   "evidence": "parameter",
+   "script": [
+    "checks/bike-test.mjs:86"
+   ],
+   "review": [
+    "ui-photo"
+   ],
+   "ocrLines": 9
+  },
+  {
+   "path": "checks/blind.jpg",
+   "sha256": "3bfbac6fecbfb0addbb4d4dfb7975a10e53011617c518e13f35ff4748693838c",
+   "evidence": "filename",
+   "script": [
+    "checks/browser.mjs:103"
+   ],
+   "review": [
+    "ui-photo"
+   ],
+   "ocrLines": 13
+  },
+  {
+   "path": "checks/body28/back.jpg",
+   "sha256": "ccedaf14ee338b33333ee398f8dcaca0109b6d06b781e358758b70b2a462c0ed",
+   "evidence": "directory-pattern",
+   "script": [
+    "checks/body28.mjs:72"
+   ],
+   "review": [
+    "character-prop"
+   ],
+   "ocrLines": 0
+  },
+  {
+   "path": "checks/body28/crew.jpg",
+   "sha256": "32b6ad4eca779c0149e7c2e9af8c282e8229dd3017f0123582f827589889eb3c",
+   "evidence": "directory-pattern",
+   "script": [
+    "checks/body28.mjs:72"
+   ],
+   "review": [
+    "character-prop"
+   ],
+   "ocrLines": 0
+  },
+  {
+   "path": "checks/body28/fingers.jpg",
+   "sha256": "7db2da4aa3b2b7b741c5adfd0afa720a7ae0654c6329b1f6b61df9075b7410d7",
+   "evidence": "directory-pattern",
+   "script": [
+    "checks/body28.mjs:72"
+   ],
+   "review": [
+    "character-prop"
+   ],
+   "ocrLines": 0
+  },
+  {
+   "path": "checks/body28/hands.jpg",
+   "sha256": "d70a288a384d2e43044c678f33125f2402c27368fd71ad940991a1b778e51a0c",
+   "evidence": "directory-pattern",
+   "script": [
+    "checks/body28.mjs:72"
+   ],
+   "review": [
+    "character-prop"
+   ],
+   "ocrLines": 0
+  },
+  {
+   "path": "checks/body28/jacket.jpg",
+   "sha256": "9b1b7267e446f4b15ada2ffe1305d61451fa92c68fb7009c6992217586f2b4a9",
+   "evidence": "directory-pattern",
+   "script": [
+    "checks/body28.mjs:72"
+   ],
+   "review": [
+    "character-prop"
+   ],
+   "ocrLines": 0
+  },
+  {
+   "path": "checks/body28/quality0.jpg",
+   "sha256": "25bd74b9b373bba7612ce5f825f208f73e9abb2acf79c6185cb30ba1f32f7a15",
+   "evidence": "directory-pattern",
+   "script": [
+    "checks/body28.mjs:72"
+   ],
+   "review": [
+    "character-prop"
+   ],
+   "ocrLines": 0
+  },
+  {
+   "path": "checks/body28/quality1.jpg",
+   "sha256": "0fb44688a036c9eca33287138e97c31f1e16a6eb3cb04f824880f9a04bc6f883",
+   "evidence": "directory-pattern",
+   "script": [
+    "checks/body28.mjs:72"
+   ],
+   "review": [
+    "character-prop"
+   ],
+   "ocrLines": 0
+  },
+  {
+   "path": "checks/body28/quality2.jpg",
+   "sha256": "1983ee9688dae2a638e07c827ddebf3e8289aa81fd6e6fef451a733a2aa02d5d",
+   "evidence": "directory-pattern",
+   "script": [
+    "checks/body28.mjs:72"
+   ],
+   "review": [
+    "character-prop"
+   ],
+   "ocrLines": 0
+  },
+  {
+   "path": "checks/body28/riding.jpg",
+   "sha256": "f38e230d9b7bb41ad22adb3e8f4a428c4badb067dc651a89fd07cf1424246dae",
+   "evidence": "directory-pattern",
+   "script": [
+    "checks/body28.mjs:72"
+   ],
+   "review": [
+    "character-prop"
+   ],
+   "ocrLines": 0
+  },
+  {
+   "path": "checks/body28/running.jpg",
+   "sha256": "5f43f976af5cbd40acc5ea8f3d7e870432c25796f6e67adcd568b7fb7ef2313a",
+   "evidence": "directory-pattern",
+   "script": [
+    "checks/body28.mjs:72"
+   ],
+   "review": [
+    "character-prop"
+   ],
+   "ocrLines": 0
+  },
+  {
+   "path": "checks/body28/salute.jpg",
+   "sha256": "e7e73ccb95c15555111945bf77ed2f277388285ac6fc612cef5a49afd42c527a",
+   "evidence": "directory-pattern",
+   "script": [
+    "checks/body28.mjs:72"
+   ],
+   "review": [
+    "character-prop"
+   ],
+   "ocrLines": 0
+  },
+  {
+   "path": "checks/body28/stairs.jpg",
+   "sha256": "e78c7c1bff0ebebb5ff0cbadcbd68ee1d46aeec0dfe5fe6c24f135b08999279a",
+   "evidence": "directory-pattern",
+   "script": [
+    "checks/body28.mjs:72"
+   ],
+   "review": [
+    "character-prop"
+   ],
+   "ocrLines": 0
+  },
+  {
+   "path": "checks/body28/stretch.jpg",
+   "sha256": "1358e3e3df228bc439e352d386f7b8fb4dbd28205de9ee6c1351cd0249839eb5",
+   "evidence": "directory-pattern",
+   "script": [
+    "checks/body28.mjs:72"
+   ],
+   "review": [
+    "character-prop"
+   ],
+   "ocrLines": 0
+  },
+  {
+   "path": "checks/body28/walking.jpg",
+   "sha256": "eb86ee84a9fe7510cc38fb4221c2916b7d051970f81d97909af2961b7df5715e",
+   "evidence": "directory-pattern",
+   "script": [
+    "checks/body28.mjs:72"
+   ],
+   "review": [
+    "character-prop"
+   ],
+   "ocrLines": 0
+  },
+  {
+   "path": "checks/brake25.jpg",
+   "sha256": "33d2261b3241b60b20b62ad7e99fb5dca57bd1aa097fb58d64e7dc8f8fe7b06c",
+   "evidence": "filename",
+   "script": [
+    "checks/brake25.mjs:90",
+    "checks/living26.mjs:90"
+   ],
+   "review": [
+    "ui-photo",
+    "library-sign"
+   ],
+   "ocrLines": 7
+  },
+  {
+   "path": "checks/campus-shot.jpg",
+   "sha256": "b1fac56834d084034647550abe886d05d50411af617dfbec54241f5f961f36b2",
+   "evidence": "filename",
+   "script": [
+    "checks/browser.mjs:81"
+   ],
+   "review": [
+    "ui-photo",
+    "library-sign"
+   ],
+   "ocrLines": 2
+  },
+  {
+   "path": "checks/cards22.jpg",
+   "sha256": "7fdf9234eb965b1b69070f4ed3617b117c13c1c1dcbae5b0d69695261ae41ef3",
+   "evidence": "filename",
+   "script": [
+    "checks/campus22.mjs:87"
+   ],
+   "review": [
+    "ui-photo"
+   ],
+   "ocrLines": 22
+  },
+  {
+   "path": "checks/cat-book.jpg",
+   "sha256": "6c628ab059f6a1138de2d16c0f52f1be759ee7ae24498ddec3fd474d7aeef977",
+   "evidence": "filename",
+   "script": [
+    "checks/day22.mjs:90"
+   ],
+   "review": [
+    "ui-photo"
+   ],
+   "ocrLines": 18
+  },
+  {
+   "path": "checks/cat-feeding.jpg",
+   "sha256": "5b01180825ec180e85309e27db4eb1f2e09b86b1141eb4ac5764ff582a5256f9",
+   "evidence": "filename",
+   "script": [
+    "checks/day22.mjs:85"
+   ],
+   "review": [
+    "ui-photo"
+   ],
+   "ocrLines": 15
+  },
+  {
+   "path": "checks/cat-portrait.jpg",
+   "sha256": "6555c99a19019dac5c10105bd0cdeb2dcdbfa06a1b85736dace66ecbe8c9666a",
+   "evidence": "filename",
+   "script": [
+    "checks/day22.mjs:114"
+   ],
+   "review": [
+    "ui-photo"
+   ],
+   "ocrLines": 3
+  },
+  {
+   "path": "checks/cat-touch.jpg",
+   "sha256": "1f303907f4d297da65883e3fd643e09b415a99f3a061c21b943b0379d350f092",
+   "evidence": "filename",
+   "script": [
+    "checks/day22.mjs:86"
+   ],
+   "review": [
+    "ui-photo"
+   ],
+   "ocrLines": 3
+  },
+  {
+   "path": "checks/catch-touch.jpg",
+   "sha256": "9935dbabee3fbcee3a4540f1d9ac014e8174a4133525148ea17fa597f3aa00f9",
+   "evidence": "filename",
+   "script": [
+    "checks/day22.mjs:101"
+   ],
+   "review": [
+    "ui-photo"
+   ],
+   "ocrLines": 5
+  },
+  {
+   "path": "checks/catch.jpg",
+   "sha256": "3e084560a6b803f5bd7366454688bbf9db27d2668674f43c554cf2d4564e1e97",
+   "evidence": "filename",
+   "script": [
+    "checks/day22.mjs:97"
+   ],
+   "review": [
+    "ui-photo"
+   ],
+   "ocrLines": 7
+  },
+  {
+   "path": "checks/chat26-touch.jpg",
+   "sha256": "d9f4b86f80f599357738bdf73d82b0d16fc99b936a814c165911e264258b28bf",
+   "evidence": "filename",
+   "script": [
+    "checks/comms26.mjs:188"
+   ],
+   "review": [
+    "ui-photo",
+    "scripted-chat"
+   ],
+   "ocrLines": 11
+  },
+  {
+   "path": "checks/chat26.jpg",
+   "sha256": "5b63419920852f03a5fbd407d4685fbf8c8a0dfc3d54c7cdf955d8541e6985ad",
+   "evidence": "filename",
+   "script": [
+    "checks/comms26.mjs:188"
+   ],
+   "review": [
+    "ui-photo",
+    "scripted-chat"
+   ],
+   "ocrLines": 11
+  },
+  {
+   "path": "checks/closet26.jpg",
+   "sha256": "b85490ec2e1129ee841ec7845fa7ce48b7ce847921bad4d66bd9ab9d3a1c58a8",
+   "evidence": "filename",
+   "script": [
+    "checks/living26.mjs:153"
+   ],
+   "review": [
+    "ui-photo"
+   ],
+   "ocrLines": 12
+  },
+  {
+   "path": "checks/comparison33/canopy-V3.0-HD.png",
+   "sha256": "266fcf18da9eee59d0ac603df799738d901cf34f63b27778ed3e36368168dd98",
+   "evidence": "manifest-sha256",
+   "script": [
+    "checks/compare33.mjs:328"
+   ],
+   "review": [
+    "campus"
+   ],
+   "ocrLines": 1,
+   "report": "checks/comparison33/pictures.json"
+  },
+  {
+   "path": "checks/comparison33/canopy-V3.0-Ultra.png",
+   "sha256": "a21a45f5a49d8bd8f781588b24af061970f1f0d19ef38ce9b8a657a1aebcee18",
+   "evidence": "manifest-sha256",
+   "script": [
+    "checks/compare33.mjs:328"
+   ],
+   "review": [
+    "campus"
+   ],
+   "ocrLines": 1,
+   "report": "checks/comparison33/pictures.json"
+  },
+  {
+   "path": "checks/comparison33/canopy-V3.0-standard.png",
+   "sha256": "0266fc8a54c4ae00051654ea40363c57fbce97f8656781279e480575e2151b86",
+   "evidence": "manifest-sha256",
+   "script": [
+    "checks/compare33.mjs:328"
+   ],
+   "review": [
+    "campus"
+   ],
+   "ocrLines": 2,
+   "report": "checks/comparison33/pictures.json"
+  },
+  {
+   "path": "checks/comparison33/canopy-V3.3-HD.png",
+   "sha256": "7d4f38acaca6eb85382eb686034f21dc3303eaba16f7f55b0302881fcacbdb98",
+   "evidence": "manifest-sha256",
+   "script": [
+    "checks/compare33.mjs:328"
+   ],
+   "review": [
+    "campus"
+   ],
+   "ocrLines": 0,
+   "report": "checks/comparison33/pictures.json"
+  },
+  {
+   "path": "checks/comparison33/canopy-V3.3-Ultra.png",
+   "sha256": "342199db620fe17342ecaa8786fc70f9412fe5d0d032d302aa6c6eba6a3a3d8e",
+   "evidence": "manifest-sha256",
+   "script": [
+    "checks/compare33.mjs:328"
+   ],
+   "review": [
+    "campus"
+   ],
+   "ocrLines": 0,
+   "report": "checks/comparison33/pictures.json"
+  },
+  {
+   "path": "checks/comparison33/canopy-V3.3-standard.png",
+   "sha256": "1bf1a3407ccf9897d41d4a9f2363df74e66f439f60984e42ce482138023d36e7",
+   "evidence": "manifest-sha256",
+   "script": [
+    "checks/compare33.mjs:328"
+   ],
+   "review": [
+    "campus"
+   ],
+   "ocrLines": 1,
+   "report": "checks/comparison33/pictures.json"
+  },
+  {
+   "path": "checks/comparison33/canteen-V3.0-HD.png",
+   "sha256": "18a87ea3229d129182342f8d6d0cb5cd44235253d9298b5f39d6d8a1d640218e",
+   "evidence": "manifest-sha256",
+   "script": [
+    "checks/compare33.mjs:328"
+   ],
+   "review": [
+    "interior-facade",
+    "campus"
+   ],
+   "ocrLines": 1,
+   "report": "checks/comparison33/pictures.json"
+  },
+  {
+   "path": "checks/comparison33/canteen-V3.0-Ultra.png",
+   "sha256": "848bae6ec3c9d99f2073692f5b567846eeeb66ae9a9c33f6481196c2d374b5f5",
+   "evidence": "manifest-sha256",
+   "script": [
+    "checks/compare33.mjs:328"
+   ],
+   "review": [
+    "interior-facade",
+    "campus"
+   ],
+   "ocrLines": 1,
+   "report": "checks/comparison33/pictures.json"
+  },
+  {
+   "path": "checks/comparison33/canteen-V3.0-standard.png",
+   "sha256": "091cfac78f7b7bb4b5bf02bb017e0a3eb1910f3cd1805bf42fbdc14d357fb6c7",
+   "evidence": "manifest-sha256",
+   "script": [
+    "checks/compare33.mjs:328"
+   ],
+   "review": [
+    "interior-facade",
+    "campus"
+   ],
+   "ocrLines": 1,
+   "report": "checks/comparison33/pictures.json"
+  },
+  {
+   "path": "checks/comparison33/canteen-V3.3-HD.png",
+   "sha256": "90b5210498c837eabeb3e453860db590fc82cd3dbbb08658c1dd8f00bc4b8b3c",
+   "evidence": "manifest-sha256",
+   "script": [
+    "checks/compare33.mjs:328"
+   ],
+   "review": [
+    "interior-facade",
+    "campus"
+   ],
+   "ocrLines": 1,
+   "report": "checks/comparison33/pictures.json"
+  },
+  {
+   "path": "checks/comparison33/canteen-V3.3-Ultra.png",
+   "sha256": "0405d7dfc9aaeb1d4f13e1d1dbee2e777b6ab4ad838d3d58225dc31bb66d5874",
+   "evidence": "manifest-sha256",
+   "script": [
+    "checks/compare33.mjs:328"
+   ],
+   "review": [
+    "interior-facade",
+    "campus"
+   ],
+   "ocrLines": 1,
+   "report": "checks/comparison33/pictures.json"
+  },
+  {
+   "path": "checks/comparison33/canteen-V3.3-standard.png",
+   "sha256": "091cfac78f7b7bb4b5bf02bb017e0a3eb1910f3cd1805bf42fbdc14d357fb6c7",
+   "evidence": "manifest-sha256",
+   "script": [
+    "checks/compare33.mjs:328"
+   ],
+   "review": [
+    "interior-facade",
+    "campus"
+   ],
+   "ocrLines": 1,
+   "report": "checks/comparison33/pictures.json"
+  },
+  {
+   "path": "checks/comparison33/dial-V3.0-HD.png",
+   "sha256": "e86e0cf4671595db8f882eb4fb3e0d3ab64c9ca7bbc6eafd04c2d6d8012ee9d3",
+   "evidence": "manifest-sha256",
+   "script": [
+    "checks/compare33.mjs:328"
+   ],
+   "review": [
+    "dial",
+    "campus"
+   ],
+   "ocrLines": 1,
+   "report": "checks/comparison33/pictures.json"
+  },
+  {
+   "path": "checks/comparison33/dial-V3.0-Ultra.png",
+   "sha256": "bf5bd4d077081a6219236cdb57d5f75ea72446b5d6b7c044031c795873217f56",
+   "evidence": "manifest-sha256",
+   "script": [
+    "checks/compare33.mjs:328"
+   ],
+   "review": [
+    "dial",
+    "campus"
+   ],
+   "ocrLines": 1,
+   "report": "checks/comparison33/pictures.json"
+  },
+  {
+   "path": "checks/comparison33/dial-V3.0-standard.png",
+   "sha256": "fe4075cfcc4fd0cca759be2e1c9bcc1fcb0120935445423aa383026df405bfac",
+   "evidence": "manifest-sha256",
+   "script": [
+    "checks/compare33.mjs:328"
+   ],
+   "review": [
+    "dial",
+    "campus"
+   ],
+   "ocrLines": 1,
+   "report": "checks/comparison33/pictures.json"
+  },
+  {
+   "path": "checks/comparison33/dial-V3.3-HD.png",
+   "sha256": "c385cdd9fb7992fa4aa9f1917f2c13cd97c271f0fe16f6a75e6ebb7b27176b3d",
+   "evidence": "manifest-sha256",
+   "script": [
+    "checks/compare33.mjs:328"
+   ],
+   "review": [
+    "dial",
+    "campus"
+   ],
+   "ocrLines": 0,
+   "report": "checks/comparison33/pictures.json"
+  },
+  {
+   "path": "checks/comparison33/dial-V3.3-Ultra.png",
+   "sha256": "f1516d9c3a30c640249a2a44db0777200fdbf4fb083f73a44f72d18174c9a1cd",
+   "evidence": "manifest-sha256",
+   "script": [
+    "checks/compare33.mjs:328"
+   ],
+   "review": [
+    "dial",
+    "campus"
+   ],
+   "ocrLines": 0,
+   "report": "checks/comparison33/pictures.json"
+  },
+  {
+   "path": "checks/comparison33/dial-V3.3-standard.png",
+   "sha256": "e19ca4dbbda235a91a9502a1893888a806afa6903eb0dc6ed96e3abab2d50326",
+   "evidence": "manifest-sha256",
+   "script": [
+    "checks/compare33.mjs:328"
+   ],
+   "review": [
+    "dial",
+    "campus"
+   ],
+   "ocrLines": 1,
+   "report": "checks/comparison33/pictures.json"
+  },
+  {
+   "path": "checks/comparison33/dial-high-V3.0-HD.png",
+   "sha256": "ed8a8d6ec87e6c4d06f9697f0ad8b6a018cca710db28ee604e908ad6f72ae41c",
+   "evidence": "manifest-sha256",
+   "script": [
+    "checks/compare33.mjs:328"
+   ],
+   "review": [
+    "dial",
+    "campus"
+   ],
+   "ocrLines": 1,
+   "report": "checks/comparison33/pictures.json"
+  },
+  {
+   "path": "checks/comparison33/dial-high-V3.0-Ultra.png",
+   "sha256": "d7846441e68c4eb82ef63a75ea48174be9f1570b5669092045156a2879f67096",
+   "evidence": "manifest-sha256",
+   "script": [
+    "checks/compare33.mjs:328"
+   ],
+   "review": [
+    "dial",
+    "campus"
+   ],
+   "ocrLines": 1,
+   "report": "checks/comparison33/pictures.json"
+  },
+  {
+   "path": "checks/comparison33/dial-high-V3.0-standard.png",
+   "sha256": "460c648ec4f6b42082aa9e4218d6ac835856b5e03dca3757a25aa8ba06d8d3cf",
+   "evidence": "manifest-sha256",
+   "script": [
+    "checks/compare33.mjs:328"
+   ],
+   "review": [
+    "dial",
+    "campus"
+   ],
+   "ocrLines": 1,
+   "report": "checks/comparison33/pictures.json"
+  },
+  {
+   "path": "checks/comparison33/dial-high-V3.3-HD.png",
+   "sha256": "0727c006da261ea9c630327f42a75efdf8ca6f78d08fcd5124213ea165251563",
+   "evidence": "manifest-sha256",
+   "script": [
+    "checks/compare33.mjs:328"
+   ],
+   "review": [
+    "dial",
+    "campus"
+   ],
+   "ocrLines": 1,
+   "report": "checks/comparison33/pictures.json"
+  },
+  {
+   "path": "checks/comparison33/dial-high-V3.3-Ultra.png",
+   "sha256": "848c0ad4fe0fd0c951e6e03d67d4218173477660efd8c6423a22ecc8e78feb57",
+   "evidence": "manifest-sha256",
+   "script": [
+    "checks/compare33.mjs:328"
+   ],
+   "review": [
+    "dial",
+    "campus"
+   ],
+   "ocrLines": 1,
+   "report": "checks/comparison33/pictures.json"
+  },
+  {
+   "path": "checks/comparison33/dial-high-V3.3-standard.png",
+   "sha256": "3387d2a330021a1658532b2c9d8d3dbe6416fee23b0de682c2d3d329ea4d6388",
+   "evidence": "manifest-sha256",
+   "script": [
+    "checks/compare33.mjs:328"
+   ],
+   "review": [
+    "dial",
+    "campus"
+   ],
+   "ocrLines": 1,
+   "report": "checks/comparison33/pictures.json"
+  },
+  {
+   "path": "checks/comparison33/dorm-V3.0-HD.png",
+   "sha256": "e46885f8b07052d04fe3f4b57a9b523b9945da22e0aeebe16dc1ab8b0108bf81",
+   "evidence": "manifest-sha256",
+   "script": [
+    "checks/compare33.mjs:328"
+   ],
+   "review": [
+    "campus"
+   ],
+   "ocrLines": 0,
+   "report": "checks/comparison33/pictures.json"
+  },
+  {
+   "path": "checks/comparison33/dorm-V3.0-Ultra.png",
+   "sha256": "8ed25db69bd1fcb4efa1f7d9a3ccfa0776cfddf015cb2f42e8dd26b72ab056b5",
+   "evidence": "manifest-sha256",
+   "script": [
+    "checks/compare33.mjs:328"
+   ],
+   "review": [
+    "campus"
+   ],
+   "ocrLines": 0,
+   "report": "checks/comparison33/pictures.json"
+  },
+  {
+   "path": "checks/comparison33/dorm-V3.0-standard.png",
+   "sha256": "c050809938403e5da1a2e1d975eb8c9b803bc26a8b4390029fc4df7294ed75a3",
+   "evidence": "manifest-sha256",
+   "script": [
+    "checks/compare33.mjs:328"
+   ],
+   "review": [
+    "campus"
+   ],
+   "ocrLines": 0,
+   "report": "checks/comparison33/pictures.json"
+  },
+  {
+   "path": "checks/comparison33/dorm-V3.3-HD.png",
+   "sha256": "a2e5ebc9f9e46135be33a4cf035814bbcea73f1bd92e817030b985f506dd0f90",
+   "evidence": "manifest-sha256",
+   "script": [
+    "checks/compare33.mjs:328"
+   ],
+   "review": [
+    "campus"
+   ],
+   "ocrLines": 1,
+   "report": "checks/comparison33/pictures.json"
+  },
+  {
+   "path": "checks/comparison33/dorm-V3.3-Ultra.png",
+   "sha256": "bac44b709eb4bc111bf8a0e6b67bc7897ec6f981a66047197a57dac8bdd66b8c",
+   "evidence": "manifest-sha256",
+   "script": [
+    "checks/compare33.mjs:328"
+   ],
+   "review": [
+    "campus"
+   ],
+   "ocrLines": 2,
+   "report": "checks/comparison33/pictures.json"
+  },
+  {
+   "path": "checks/comparison33/dorm-V3.3-standard.png",
+   "sha256": "c050809938403e5da1a2e1d975eb8c9b803bc26a8b4390029fc4df7294ed75a3",
+   "evidence": "manifest-sha256",
+   "script": [
+    "checks/compare33.mjs:328"
+   ],
+   "review": [
+    "campus"
+   ],
+   "ocrLines": 0,
+   "report": "checks/comparison33/pictures.json"
+  },
+  {
+   "path": "checks/comparison33/gate-V3.0-HD.png",
+   "sha256": "30bcd4726bbccf30121a144a496fc2471b84445a052ab861c06d0d33e854152f",
+   "evidence": "manifest-sha256",
+   "script": [
+    "checks/compare33.mjs:328"
+   ],
+   "review": [
+    "gate-inscription",
+    "campus"
+   ],
+   "ocrLines": 1,
+   "report": "checks/comparison33/pictures.json"
+  },
+  {
+   "path": "checks/comparison33/gate-V3.0-Ultra.png",
+   "sha256": "2df5186685979a02e829f006c1a7ef4c2e23e2861210ab50d91560504c526903",
+   "evidence": "manifest-sha256",
+   "script": [
+    "checks/compare33.mjs:328"
+   ],
+   "review": [
+    "gate-inscription",
+    "campus"
+   ],
+   "ocrLines": 1,
+   "report": "checks/comparison33/pictures.json"
+  },
+  {
+   "path": "checks/comparison33/gate-V3.0-standard.png",
+   "sha256": "24750197aac50c670383a04bf7deaf758dd785e70d6187e8758e288809f3fc5f",
+   "evidence": "manifest-sha256",
+   "script": [
+    "checks/compare33.mjs:328"
+   ],
+   "review": [
+    "gate-inscription",
+    "campus"
+   ],
+   "ocrLines": 1,
+   "report": "checks/comparison33/pictures.json"
+  },
+  {
+   "path": "checks/comparison33/gate-V3.3-HD.png",
+   "sha256": "58ea01fe236b743382dd473beea381fb5cd49d786792efe96fe8e443ac9550c9",
+   "evidence": "manifest-sha256",
+   "script": [
+    "checks/compare33.mjs:328"
+   ],
+   "review": [
+    "gate-inscription",
+    "campus"
+   ],
+   "ocrLines": 1,
+   "report": "checks/comparison33/pictures.json"
+  },
+  {
+   "path": "checks/comparison33/gate-V3.3-Ultra.png",
+   "sha256": "08e65e906f850ffd8de67d2843be9ab2bf5bbcfb8b873873d58eb7437fcc7e1d",
+   "evidence": "manifest-sha256",
+   "script": [
+    "checks/compare33.mjs:328"
+   ],
+   "review": [
+    "gate-inscription",
+    "campus"
+   ],
+   "ocrLines": 1,
+   "report": "checks/comparison33/pictures.json"
+  },
+  {
+   "path": "checks/comparison33/gate-V3.3-standard.png",
+   "sha256": "5d9909d10fb9ee68314505891e6b649b3e8fd00b6db705b572438bffdfd61bc0",
+   "evidence": "manifest-sha256",
+   "script": [
+    "checks/compare33.mjs:328"
+   ],
+   "review": [
+    "gate-inscription",
+    "campus"
+   ],
+   "ocrLines": 1,
+   "report": "checks/comparison33/pictures.json"
+  },
+  {
+   "path": "checks/comparison33/gate-dusk-V3.0-HD.png",
+   "sha256": "40c3445a3759a715634fca02c78d0bbfb870be2cbf323b0cf4b3a00097879387",
+   "evidence": "manifest-sha256",
+   "script": [
+    "checks/compare33.mjs:328"
+   ],
+   "review": [
+    "gate-inscription",
+    "campus"
+   ],
+   "ocrLines": 0,
+   "report": "checks/comparison33/pictures.json"
+  },
+  {
+   "path": "checks/comparison33/gate-dusk-V3.0-Ultra.png",
+   "sha256": "c1fd3b68d50ba0f91ba28526003672e626938c02f4898cf9615189a0be564ed6",
+   "evidence": "manifest-sha256",
+   "script": [
+    "checks/compare33.mjs:328"
+   ],
+   "review": [
+    "gate-inscription",
+    "campus"
+   ],
+   "ocrLines": 0,
+   "report": "checks/comparison33/pictures.json"
+  },
+  {
+   "path": "checks/comparison33/gate-dusk-V3.0-standard.png",
+   "sha256": "2d6e036ba820ec39bfd120a3f0c47e2dabbbb55a755ad39d2fea7b24cd1dbec5",
+   "evidence": "manifest-sha256",
+   "script": [
+    "checks/compare33.mjs:328"
+   ],
+   "review": [
+    "gate-inscription",
+    "campus"
+   ],
+   "ocrLines": 0,
+   "report": "checks/comparison33/pictures.json"
+  },
+  {
+   "path": "checks/comparison33/gate-dusk-V3.3-HD.png",
+   "sha256": "45349541e0aa5afbe70cb8f4d5ede70c599510f24d809dda39d8e6bd7b8d27e3",
+   "evidence": "manifest-sha256",
+   "script": [
+    "checks/compare33.mjs:328"
+   ],
+   "review": [
+    "gate-inscription",
+    "campus"
+   ],
+   "ocrLines": 0,
+   "report": "checks/comparison33/pictures.json"
+  },
+  {
+   "path": "checks/comparison33/gate-dusk-V3.3-Ultra.png",
+   "sha256": "bcc84948ace1b78c1bb028a9ed16dd0a35f0cbe80f8bc16e1a9684f30e2aeaf7",
+   "evidence": "manifest-sha256",
+   "script": [
+    "checks/compare33.mjs:328"
+   ],
+   "review": [
+    "gate-inscription",
+    "campus"
+   ],
+   "ocrLines": 0,
+   "report": "checks/comparison33/pictures.json"
+  },
+  {
+   "path": "checks/comparison33/gate-dusk-V3.3-standard.png",
+   "sha256": "bbd1c7cc1d09332768141f822a6b59f227f74219af80fddcf81a16bcfdc4ba39",
+   "evidence": "manifest-sha256",
+   "script": [
+    "checks/compare33.mjs:328"
+   ],
+   "review": [
+    "gate-inscription",
+    "campus"
+   ],
+   "ocrLines": 0,
+   "report": "checks/comparison33/pictures.json"
+  },
+  {
+   "path": "checks/comparison33/ground-V3.0-HD.png",
+   "sha256": "6388131e2a42159c80d6a17b833616b102988b64157e3c9f5114ba204d48800c",
+   "evidence": "manifest-sha256",
+   "script": [
+    "checks/compare33.mjs:328"
+   ],
+   "review": [
+    "campus"
+   ],
+   "ocrLines": 0,
+   "report": "checks/comparison33/pictures.json"
+  },
+  {
+   "path": "checks/comparison33/ground-V3.0-Ultra.png",
+   "sha256": "556b89b8a76f990b13bfd5a2ea490cee6e60098f077b8a5fd1d5b0746db7ba0d",
+   "evidence": "manifest-sha256",
+   "script": [
+    "checks/compare33.mjs:328"
+   ],
+   "review": [
+    "campus"
+   ],
+   "ocrLines": 0,
+   "report": "checks/comparison33/pictures.json"
+  },
+  {
+   "path": "checks/comparison33/ground-V3.0-standard.png",
+   "sha256": "be636e749c4272249c64aaedcb60e4d1730a218f27d7b0411e6e26dd3501f442",
+   "evidence": "manifest-sha256",
+   "script": [
+    "checks/compare33.mjs:328"
+   ],
+   "review": [
+    "campus"
+   ],
+   "ocrLines": 0,
+   "report": "checks/comparison33/pictures.json"
+  },
+  {
+   "path": "checks/comparison33/ground-V3.3-HD.png",
+   "sha256": "98d72149551d8b8cf77c6cb50d6e27d2dc17b1e53ecbecdc91810d346663daf6",
+   "evidence": "manifest-sha256",
+   "script": [
+    "checks/compare33.mjs:328"
+   ],
+   "review": [
+    "campus"
+   ],
+   "ocrLines": 0,
+   "report": "checks/comparison33/pictures.json"
+  },
+  {
+   "path": "checks/comparison33/ground-V3.3-Ultra.png",
+   "sha256": "ce6eb80f8319234fc65add41d185a58402a091f52c4bcc136deeb5efec938fde",
+   "evidence": "manifest-sha256",
+   "script": [
+    "checks/compare33.mjs:328"
+   ],
+   "review": [
+    "campus"
+   ],
+   "ocrLines": 0,
+   "report": "checks/comparison33/pictures.json"
+  },
+  {
+   "path": "checks/comparison33/ground-V3.3-standard.png",
+   "sha256": "7692fbfff86e4b1bcfbb62af4be0ef4648e6d0c94c8345b0d32190c8225243fb",
+   "evidence": "manifest-sha256",
+   "script": [
+    "checks/compare33.mjs:328"
+   ],
+   "review": [
+    "campus"
+   ],
+   "ocrLines": 0,
+   "report": "checks/comparison33/pictures.json"
+  },
+  {
+   "path": "checks/comparison33/lake-V3.0-HD.png",
+   "sha256": "4488c245a7c7acb5e58ca416146ff8e68545526120d0d4bd23216b5303c936e2",
+   "evidence": "manifest-sha256",
+   "script": [
+    "checks/compare33.mjs:328"
+   ],
+   "review": [
+    "campus"
+   ],
+   "ocrLines": 0,
+   "report": "checks/comparison33/pictures.json"
+  },
+  {
+   "path": "checks/comparison33/lake-V3.0-Ultra.png",
+   "sha256": "a1e4f5fd5f407847bb7596a0269ad3a83fb7f94112bad5182afeb88b4a922613",
+   "evidence": "manifest-sha256",
+   "script": [
+    "checks/compare33.mjs:328"
+   ],
+   "review": [
+    "campus"
+   ],
+   "ocrLines": 0,
+   "report": "checks/comparison33/pictures.json"
+  },
+  {
+   "path": "checks/comparison33/lake-V3.0-standard.png",
+   "sha256": "90379745f467581ea72cbf84e01a1924055da287e570327c1553111656e5092f",
+   "evidence": "manifest-sha256",
+   "script": [
+    "checks/compare33.mjs:328"
+   ],
+   "review": [
+    "campus"
+   ],
+   "ocrLines": 0,
+   "report": "checks/comparison33/pictures.json"
+  },
+  {
+   "path": "checks/comparison33/lake-V3.3-HD.png",
+   "sha256": "aa7209ffed6223f1c4299a8dfce5f9954eae9a835e9b63c1b7a6544916745e96",
+   "evidence": "manifest-sha256",
+   "script": [
+    "checks/compare33.mjs:328"
+   ],
+   "review": [
+    "campus"
+   ],
+   "ocrLines": 0,
+   "report": "checks/comparison33/pictures.json"
+  },
+  {
+   "path": "checks/comparison33/lake-V3.3-Ultra.png",
+   "sha256": "d98b3d58bf84e613087e6042d0f318125de4911eaf372467ac217ff4c4492f25",
+   "evidence": "manifest-sha256",
+   "script": [
+    "checks/compare33.mjs:328"
+   ],
+   "review": [
+    "campus"
+   ],
+   "ocrLines": 0,
+   "report": "checks/comparison33/pictures.json"
+  },
+  {
+   "path": "checks/comparison33/lake-V3.3-standard.png",
+   "sha256": "48834c18ef00d7206df46815da3f64f3eb253bdf012bef836ff2ea49312214a8",
+   "evidence": "manifest-sha256",
+   "script": [
+    "checks/compare33.mjs:328"
+   ],
+   "review": [
+    "campus"
+   ],
+   "ocrLines": 0,
+   "report": "checks/comparison33/pictures.json"
+  },
+  {
+   "path": "checks/comparison33/lecture-V3.0-HD.png",
+   "sha256": "ad549ea79a1ff9813f798d8f11e428d8083306abf173eab1be45f99e3fb82649",
+   "evidence": "manifest-sha256",
+   "script": [
+    "checks/compare33.mjs:328"
+   ],
+   "review": [
+    "campus"
+   ],
+   "ocrLines": 0,
+   "report": "checks/comparison33/pictures.json"
+  },
+  {
+   "path": "checks/comparison33/lecture-V3.0-Ultra.png",
+   "sha256": "49bb3bd1727b7dff100a2ad8db63304514e7b3bad2ae0af9c673d8413753fed7",
+   "evidence": "manifest-sha256",
+   "script": [
+    "checks/compare33.mjs:328"
+   ],
+   "review": [
+    "campus"
+   ],
+   "ocrLines": 0,
+   "report": "checks/comparison33/pictures.json"
+  },
+  {
+   "path": "checks/comparison33/lecture-V3.0-standard.png",
+   "sha256": "6f2dd6196d3b36a19f5b29f404cc02a77bbf1872fee7ceab0306bfd978c912d3",
+   "evidence": "manifest-sha256",
+   "script": [
+    "checks/compare33.mjs:328"
+   ],
+   "review": [
+    "campus"
+   ],
+   "ocrLines": 0,
+   "report": "checks/comparison33/pictures.json"
+  },
+  {
+   "path": "checks/comparison33/lecture-V3.3-HD.png",
+   "sha256": "31f4e329122b01bbef7ffded807c5c3113af43754ff359cf2ba868cd75c83dc2",
+   "evidence": "manifest-sha256",
+   "script": [
+    "checks/compare33.mjs:328"
+   ],
+   "review": [
+    "campus"
+   ],
+   "ocrLines": 0,
+   "report": "checks/comparison33/pictures.json"
+  },
+  {
+   "path": "checks/comparison33/lecture-V3.3-Ultra.png",
+   "sha256": "4f68edbf2699165fe72f6a626e4098db8e612c8aa3362e4719578b494464df69",
+   "evidence": "manifest-sha256",
+   "script": [
+    "checks/compare33.mjs:328"
+   ],
+   "review": [
+    "campus"
+   ],
+   "ocrLines": 0,
+   "report": "checks/comparison33/pictures.json"
+  },
+  {
+   "path": "checks/comparison33/lecture-V3.3-standard.png",
+   "sha256": "9f64308a3b5b574e47966c0193d1101733b4b2406c8ce24ef06214e43c5690f8",
+   "evidence": "manifest-sha256",
+   "script": [
+    "checks/compare33.mjs:328"
+   ],
+   "review": [
+    "campus"
+   ],
+   "ocrLines": 0,
+   "report": "checks/comparison33/pictures.json"
+  },
+  {
+   "path": "checks/comparison33/library-V3.0-HD.png",
+   "sha256": "cb7884bc9e9a1d5de098483acbb02b34e45299c02aca5b6a2b272b66a431d3db",
+   "evidence": "manifest-sha256",
+   "script": [
+    "checks/compare33.mjs:328"
+   ],
+   "review": [
+    "library-sign",
+    "campus"
+   ],
+   "ocrLines": 1,
+   "report": "checks/comparison33/pictures.json"
+  },
+  {
+   "path": "checks/comparison33/library-V3.0-Ultra.png",
+   "sha256": "3833ac4721d0130fc41c00b225091112887b5449d46fcb5b7b84a42991f62d45",
+   "evidence": "manifest-sha256",
+   "script": [
+    "checks/compare33.mjs:328"
+   ],
+   "review": [
+    "library-sign",
+    "campus"
+   ],
+   "ocrLines": 1,
+   "report": "checks/comparison33/pictures.json"
+  },
+  {
+   "path": "checks/comparison33/library-V3.0-standard.png",
+   "sha256": "45411b8327846e156d7326388fa11b01c3ade3d5b32867e23d79ca443b0f2bb1",
+   "evidence": "manifest-sha256",
+   "script": [
+    "checks/compare33.mjs:328"
+   ],
+   "review": [
+    "library-sign",
+    "campus"
+   ],
+   "ocrLines": 1,
+   "report": "checks/comparison33/pictures.json"
+  },
+  {
+   "path": "checks/comparison33/library-V3.3-HD.png",
+   "sha256": "4c861c8f224203b35f9b775c134955b8f820f7756e9ed9024b63bcc7c2b35743",
+   "evidence": "manifest-sha256",
+   "script": [
+    "checks/compare33.mjs:328"
+   ],
+   "review": [
+    "library-sign",
+    "campus"
+   ],
+   "ocrLines": 1,
+   "report": "checks/comparison33/pictures.json"
+  },
+  {
+   "path": "checks/comparison33/library-V3.3-Ultra.png",
+   "sha256": "5b75044563895596a6c8b8138f7e6e7acdd0a465102d698f0f26eaca2b1bee3c",
+   "evidence": "manifest-sha256",
+   "script": [
+    "checks/compare33.mjs:328"
+   ],
+   "review": [
+    "library-sign",
+    "campus"
+   ],
+   "ocrLines": 1,
+   "report": "checks/comparison33/pictures.json"
+  },
+  {
+   "path": "checks/comparison33/library-V3.3-standard.png",
+   "sha256": "45411b8327846e156d7326388fa11b01c3ade3d5b32867e23d79ca443b0f2bb1",
+   "evidence": "manifest-sha256",
+   "script": [
+    "checks/compare33.mjs:328"
+   ],
+   "review": [
+    "library-sign",
+    "campus"
+   ],
+   "ocrLines": 1,
+   "report": "checks/comparison33/pictures.json"
+  },
+  {
+   "path": "checks/comparison33/library-close-V3.0-HD.png",
+   "sha256": "20f5ef28695cc8fccd928050c9be51c80c0c3d84d82d7bd887dd81c757d5e43e",
+   "evidence": "manifest-sha256",
+   "script": [
+    "checks/compare33.mjs:328"
+   ],
+   "review": [
+    "library-sign",
+    "campus"
+   ],
+   "ocrLines": 1,
+   "report": "checks/comparison33/pictures.json"
+  },
+  {
+   "path": "checks/comparison33/library-close-V3.0-Ultra.png",
+   "sha256": "7ebc6c8d72eb4d9fd0764c12eb19ab9f77a236b6be4f5cff8e55da686cd08868",
+   "evidence": "manifest-sha256",
+   "script": [
+    "checks/compare33.mjs:328"
+   ],
+   "review": [
+    "library-sign",
+    "campus"
+   ],
+   "ocrLines": 1,
+   "report": "checks/comparison33/pictures.json"
+  },
+  {
+   "path": "checks/comparison33/library-close-V3.0-standard.png",
+   "sha256": "1b0247c41a2394e08285d0918b06ba7691a81cfd776c3c626345ea48cc494691",
+   "evidence": "manifest-sha256",
+   "script": [
+    "checks/compare33.mjs:328"
+   ],
+   "review": [
+    "library-sign",
+    "campus"
+   ],
+   "ocrLines": 1,
+   "report": "checks/comparison33/pictures.json"
+  },
+  {
+   "path": "checks/comparison33/library-close-V3.3-HD.png",
+   "sha256": "a3506dd7953735ef7dd8873efb29f63ef5c05f14d26ce76f69cc93533f519a2c",
+   "evidence": "manifest-sha256",
+   "script": [
+    "checks/compare33.mjs:328"
+   ],
+   "review": [
+    "library-sign",
+    "campus"
+   ],
+   "ocrLines": 1,
+   "report": "checks/comparison33/pictures.json"
+  },
+  {
+   "path": "checks/comparison33/library-close-V3.3-Ultra.png",
+   "sha256": "da34de869a2b27b91855661cce38ead88276e0d10e4c76688d92f79a463f034a",
+   "evidence": "manifest-sha256",
+   "script": [
+    "checks/compare33.mjs:328"
+   ],
+   "review": [
+    "library-sign",
+    "campus"
+   ],
+   "ocrLines": 1,
+   "report": "checks/comparison33/pictures.json"
+  },
+  {
+   "path": "checks/comparison33/library-close-V3.3-standard.png",
+   "sha256": "1b0247c41a2394e08285d0918b06ba7691a81cfd776c3c626345ea48cc494691",
+   "evidence": "manifest-sha256",
+   "script": [
+    "checks/compare33.mjs:328"
+   ],
+   "review": [
+    "library-sign",
+    "campus"
+   ],
+   "ocrLines": 1,
+   "report": "checks/comparison33/pictures.json"
+  },
+  {
+   "path": "checks/comparison33/library-night-V3.0-HD.png",
+   "sha256": "643031d81153cfffb13ce9b0915bd6aa35d3f3d07d467f156b70fc2ebca18be2",
+   "evidence": "manifest-sha256",
+   "script": [
+    "checks/compare33.mjs:328"
+   ],
+   "review": [
+    "library-sign",
+    "campus"
+   ],
+   "ocrLines": 1,
+   "report": "checks/comparison33/pictures.json"
+  },
+  {
+   "path": "checks/comparison33/library-night-V3.0-Ultra.png",
+   "sha256": "9dc6042b705c3b60d2dca63305be749ce741b243a8f5b4fc524e06c0473d1c8c",
+   "evidence": "manifest-sha256",
+   "script": [
+    "checks/compare33.mjs:328"
+   ],
+   "review": [
+    "library-sign",
+    "campus"
+   ],
+   "ocrLines": 1,
+   "report": "checks/comparison33/pictures.json"
+  },
+  {
+   "path": "checks/comparison33/library-night-V3.0-standard.png",
+   "sha256": "e852e7c33db7c65a7b39fc69b6474e607589c252b3785962ab279805d0b6ead3",
+   "evidence": "manifest-sha256",
+   "script": [
+    "checks/compare33.mjs:328"
+   ],
+   "review": [
+    "library-sign",
+    "campus"
+   ],
+   "ocrLines": 1,
+   "report": "checks/comparison33/pictures.json"
+  },
+  {
+   "path": "checks/comparison33/library-night-V3.3-HD.png",
+   "sha256": "84148b354a9b6c803f3d9bcbd1342abd8d1a551856edf6e0aca5229d6e9ac26b",
+   "evidence": "manifest-sha256",
+   "script": [
+    "checks/compare33.mjs:328"
+   ],
+   "review": [
+    "library-sign",
+    "campus"
+   ],
+   "ocrLines": 2,
+   "report": "checks/comparison33/pictures.json"
+  },
+  {
+   "path": "checks/comparison33/library-night-V3.3-Ultra.png",
+   "sha256": "29347c8272433fc0d23ea906aed3d2105e0e91739cbee5b5dac0aec42875427a",
+   "evidence": "manifest-sha256",
+   "script": [
+    "checks/compare33.mjs:328"
+   ],
+   "review": [
+    "library-sign",
+    "campus"
+   ],
+   "ocrLines": 2,
+   "report": "checks/comparison33/pictures.json"
+  },
+  {
+   "path": "checks/comparison33/library-night-V3.3-standard.png",
+   "sha256": "e852e7c33db7c65a7b39fc69b6474e607589c252b3785962ab279805d0b6ead3",
+   "evidence": "manifest-sha256",
+   "script": [
+    "checks/compare33.mjs:328"
+   ],
+   "review": [
+    "library-sign",
+    "campus"
+   ],
+   "ocrLines": 1,
+   "report": "checks/comparison33/pictures.json"
+  },
+  {
+   "path": "checks/comparison33/rose-V3.0-HD.png",
+   "sha256": "a65fcedd11f8ca591fc56420c44c2d34db3d37ae9da7fa0107948d4b28192c7e",
+   "evidence": "manifest-sha256",
+   "script": [
+    "checks/compare33.mjs:328"
+   ],
+   "review": [
+    "interior-facade",
+    "campus"
+   ],
+   "ocrLines": 0,
+   "report": "checks/comparison33/pictures.json"
+  },
+  {
+   "path": "checks/comparison33/rose-V3.0-Ultra.png",
+   "sha256": "b0af560062cc43ed64b52751def64214a19f841765d7fa4d7cdd44ac64dfba2e",
+   "evidence": "manifest-sha256",
+   "script": [
+    "checks/compare33.mjs:328"
+   ],
+   "review": [
+    "interior-facade",
+    "campus"
+   ],
+   "ocrLines": 0,
+   "report": "checks/comparison33/pictures.json"
+  },
+  {
+   "path": "checks/comparison33/rose-V3.0-standard.png",
+   "sha256": "32a73e21329505b6340685f8b6261ec436748b9a7d7378295ea16c99b9d58211",
+   "evidence": "manifest-sha256",
+   "script": [
+    "checks/compare33.mjs:328"
+   ],
+   "review": [
+    "interior-facade",
+    "campus"
+   ],
+   "ocrLines": 0,
+   "report": "checks/comparison33/pictures.json"
+  },
+  {
+   "path": "checks/comparison33/rose-V3.3-HD.png",
+   "sha256": "49bedaff35754a96bb1db56caff3b55854e606945fc5b67dca1370e22665b2df",
+   "evidence": "manifest-sha256",
+   "script": [
+    "checks/compare33.mjs:328"
+   ],
+   "review": [
+    "interior-facade",
+    "campus"
+   ],
+   "ocrLines": 0,
+   "report": "checks/comparison33/pictures.json"
+  },
+  {
+   "path": "checks/comparison33/rose-V3.3-Ultra.png",
+   "sha256": "d2f7d00631add1343ddc67d0244a2b1026b02f3c2469d4929035e9a3fa8dc21a",
+   "evidence": "manifest-sha256",
+   "script": [
+    "checks/compare33.mjs:328"
+   ],
+   "review": [
+    "interior-facade",
+    "campus"
+   ],
+   "ocrLines": 1,
+   "report": "checks/comparison33/pictures.json"
+  },
+  {
+   "path": "checks/comparison33/rose-V3.3-standard.png",
+   "sha256": "32a73e21329505b6340685f8b6261ec436748b9a7d7378295ea16c99b9d58211",
+   "evidence": "manifest-sha256",
+   "script": [
+    "checks/compare33.mjs:328"
+   ],
+   "review": [
+    "interior-facade",
+    "campus"
+   ],
+   "ocrLines": 0,
+   "report": "checks/comparison33/pictures.json"
+  },
+  {
+   "path": "checks/comparison33/sports-V3.0-HD.png",
+   "sha256": "7da7851ba93f5dcf9a31b5db5fe52edabe1c275c539b69923a8e9a1ba240a407",
+   "evidence": "manifest-sha256",
+   "script": [
+    "checks/compare33.mjs:328"
+   ],
+   "review": [
+    "campus"
+   ],
+   "ocrLines": 0,
+   "report": "checks/comparison33/pictures.json"
+  },
+  {
+   "path": "checks/comparison33/sports-V3.0-Ultra.png",
+   "sha256": "ba9d87a270ed2d33de777bb33336ed2fa9802ca6a54518b87d95def7e68473f8",
+   "evidence": "manifest-sha256",
+   "script": [
+    "checks/compare33.mjs:328"
+   ],
+   "review": [
+    "campus"
+   ],
+   "ocrLines": 0,
+   "report": "checks/comparison33/pictures.json"
+  },
+  {
+   "path": "checks/comparison33/sports-V3.0-standard.png",
+   "sha256": "7529a537a60a8b799a978da3703e4caa52e23ffadcf4833a4e60f0d3e381ee7a",
+   "evidence": "manifest-sha256",
+   "script": [
+    "checks/compare33.mjs:328"
+   ],
+   "review": [
+    "campus"
+   ],
+   "ocrLines": 0,
+   "report": "checks/comparison33/pictures.json"
+  },
+  {
+   "path": "checks/comparison33/sports-V3.3-HD.png",
+   "sha256": "9281ebb3504798b889384908a68e188d58c39a536d74574e341c1e1987c187a2",
+   "evidence": "manifest-sha256",
+   "script": [
+    "checks/compare33.mjs:328"
+   ],
+   "review": [
+    "campus"
+   ],
+   "ocrLines": 1,
+   "report": "checks/comparison33/pictures.json"
+  },
+  {
+   "path": "checks/comparison33/sports-V3.3-Ultra.png",
+   "sha256": "9d39fd12cec2d4cd31dfede0d6515af14002104f27f0c7f1d8fae09382dea062",
+   "evidence": "manifest-sha256",
+   "script": [
+    "checks/compare33.mjs:328"
+   ],
+   "review": [
+    "campus"
+   ],
+   "ocrLines": 1,
+   "report": "checks/comparison33/pictures.json"
+  },
+  {
+   "path": "checks/comparison33/sports-V3.3-standard.png",
+   "sha256": "82b834fbbad55d6dbca12062f7cf3e7e675c4c89e4aa5fdea84d56144efe4a87",
+   "evidence": "manifest-sha256",
+   "script": [
+    "checks/compare33.mjs:328"
+   ],
+   "review": [
+    "campus"
+   ],
+   "ocrLines": 0,
+   "report": "checks/comparison33/pictures.json"
+  },
+  {
+   "path": "checks/comparison33/tower-V3.0-HD.png",
+   "sha256": "b8a78f0618eb638172cc7c537dcdcaed7206beac34bd5da581462a1d1143f88d",
+   "evidence": "manifest-sha256",
+   "script": [
+    "checks/compare33.mjs:328"
+   ],
+   "review": [
+    "tower-inscription",
+    "campus"
+   ],
+   "ocrLines": 0,
+   "report": "checks/comparison33/pictures.json"
+  },
+  {
+   "path": "checks/comparison33/tower-V3.0-Ultra.png",
+   "sha256": "91816ca99f37306d52c2c077320efcb90fd57e86e9bb83a4833b93c3c9826fbc",
+   "evidence": "manifest-sha256",
+   "script": [
+    "checks/compare33.mjs:328"
+   ],
+   "review": [
+    "tower-inscription",
+    "campus"
+   ],
+   "ocrLines": 0,
+   "report": "checks/comparison33/pictures.json"
+  },
+  {
+   "path": "checks/comparison33/tower-V3.0-standard.png",
+   "sha256": "756ae3e8f586382f8cb5f8982a3a73673b58d1fa7b98ca4189edf78b26c5890c",
+   "evidence": "manifest-sha256",
+   "script": [
+    "checks/compare33.mjs:328"
+   ],
+   "review": [
+    "tower-inscription",
+    "campus"
+   ],
+   "ocrLines": 0,
+   "report": "checks/comparison33/pictures.json"
+  },
+  {
+   "path": "checks/comparison33/tower-V3.3-HD.png",
+   "sha256": "c087fe52945573cc450431b1694d939649ef65a7adb5dddd37263a976af9118b",
+   "evidence": "manifest-sha256",
+   "script": [
+    "checks/compare33.mjs:328"
+   ],
+   "review": [
+    "tower-inscription",
+    "campus"
+   ],
+   "ocrLines": 1,
+   "report": "checks/comparison33/pictures.json"
+  },
+  {
+   "path": "checks/comparison33/tower-V3.3-Ultra.png",
+   "sha256": "088737a46a506820db7c91642148541f868f653d9311e877bc862bede2e73c94",
+   "evidence": "manifest-sha256",
+   "script": [
+    "checks/compare33.mjs:328"
+   ],
+   "review": [
+    "tower-inscription",
+    "campus"
+   ],
+   "ocrLines": 2,
+   "report": "checks/comparison33/pictures.json"
+  },
+  {
+   "path": "checks/comparison33/tower-V3.3-standard.png",
+   "sha256": "06fe24ddcc8e9f6f1aaa436568d3b0967b1dd61b539368afad1d191e065fc1d9",
+   "evidence": "manifest-sha256",
+   "script": [
+    "checks/compare33.mjs:328"
+   ],
+   "review": [
+    "tower-inscription",
+    "campus"
+   ],
+   "ocrLines": 0,
+   "report": "checks/comparison33/pictures.json"
+  },
+  {
+   "path": "checks/comparison33/tower-rain-V3.0-HD.png",
+   "sha256": "bbb2f9bb0dc4c1c241fca2d49f67273789537e6399603d15de3e1c111a5b5641",
+   "evidence": "manifest-sha256",
+   "script": [
+    "checks/compare33.mjs:328"
+   ],
+   "review": [
+    "tower-inscription",
+    "campus"
+   ],
+   "ocrLines": 0,
+   "report": "checks/comparison33/pictures.json"
+  },
+  {
+   "path": "checks/comparison33/tower-rain-V3.0-Ultra.png",
+   "sha256": "8f8b4e40429db9080aa313332ff598696673f19329c3eac5753a2bfc095c9ee3",
+   "evidence": "manifest-sha256",
+   "script": [
+    "checks/compare33.mjs:328"
+   ],
+   "review": [
+    "tower-inscription",
+    "campus"
+   ],
+   "ocrLines": 0,
+   "report": "checks/comparison33/pictures.json"
+  },
+  {
+   "path": "checks/comparison33/tower-rain-V3.0-standard.png",
+   "sha256": "28703e571c56f558d7d4e637de049efef7f895cf53b3d77b9280d21e26f020e2",
+   "evidence": "manifest-sha256",
+   "script": [
+    "checks/compare33.mjs:328"
+   ],
+   "review": [
+    "tower-inscription",
+    "campus"
+   ],
+   "ocrLines": 0,
+   "report": "checks/comparison33/pictures.json"
+  },
+  {
+   "path": "checks/comparison33/tower-rain-V3.3-HD.png",
+   "sha256": "86a4d770807d74e9adfd9a42664526713cb26d0f5e3493c4261255d0b52fe705",
+   "evidence": "manifest-sha256",
+   "script": [
+    "checks/compare33.mjs:328"
+   ],
+   "review": [
+    "tower-inscription",
+    "campus"
+   ],
+   "ocrLines": 0,
+   "report": "checks/comparison33/pictures.json"
+  },
+  {
+   "path": "checks/comparison33/tower-rain-V3.3-Ultra.png",
+   "sha256": "3323fe9697467f855090ba95f31c6e83c903add38b5535ede8bd9d879c0484a0",
+   "evidence": "manifest-sha256",
+   "script": [
+    "checks/compare33.mjs:328"
+   ],
+   "review": [
+    "tower-inscription",
+    "campus"
+   ],
+   "ocrLines": 0,
+   "report": "checks/comparison33/pictures.json"
+  },
+  {
+   "path": "checks/comparison33/tower-rain-V3.3-standard.png",
+   "sha256": "23abc54b30e4dd27c15835555b98c8ec3ceaa9da5602757dd5a1debdbd7d3d2c",
+   "evidence": "manifest-sha256",
+   "script": [
+    "checks/compare33.mjs:328"
+   ],
+   "review": [
+    "tower-inscription",
+    "campus"
+   ],
+   "ocrLines": 0,
+   "report": "checks/comparison33/pictures.json"
+  },
+  {
+   "path": "checks/dine22.jpg",
+   "sha256": "4cdbd09e4a13ff8af986a34e7a5dfff8151a20802f166e8aca4b23b4e9b1bcb7",
+   "evidence": "filename",
+   "script": [
+    "checks/campus22.mjs:113"
+   ],
+   "review": [
+    "ui-photo",
+    "interior-facade"
+   ],
+   "ocrLines": 0
+  },
+  {
+   "path": "checks/eastgate.jpg",
+   "sha256": "4c275909d10221290a3a205436543501ca9803d0e48c9e7a8ce370aff78ea8b0",
+   "evidence": "filename",
+   "script": [
+    "checks/browser.mjs:123"
+   ],
+   "review": [
+    "ui-photo",
+    "gate-inscription"
+   ],
+   "ocrLines": 15
+  },
+  {
+   "path": "checks/emotes22.jpg",
+   "sha256": "0c456734e671e0922a02d16d6e2e77c99edba706ea4277d1b914bf6d87e2ffab",
+   "evidence": "filename",
+   "script": [
+    "checks/campus22.mjs:98"
+   ],
+   "review": [
+    "ui-photo"
+   ],
+   "ocrLines": 15
+  },
+  {
+   "path": "checks/entrance-bauhinia.jpg",
+   "sha256": "43f23a5de3a013bfdfbe91a680c450fcbb1b1332995459f4acb59ac7bd1f4eda",
+   "evidence": "filename",
+   "script": [
+    "checks/entrance.mjs:87"
+   ],
+   "review": [
+    "ui-photo",
+    "interior-facade"
+   ],
+   "ocrLines": 12
+  },
+  {
+   "path": "checks/entrance-landing.jpg",
+   "sha256": "aa9e2cc6d9986cae560bf4f99c7149c5a4686e35ea11a85601fbf1e6f9c2700c",
+   "evidence": "filename",
+   "script": [
+    "checks/entrance.mjs:94"
+   ],
+   "review": [
+    "ui-photo",
+    "interior-facade"
+   ],
+   "ocrLines": 16
+  },
+  {
+   "path": "checks/entrance-resume.jpg",
+   "sha256": "2f61dff8f63d18385052d80b3aed8b0a4be1b31bb80a9359f344861814cb1242",
+   "evidence": "filename",
+   "script": [
+    "checks/entrance.mjs:158"
+   ],
+   "review": [
+    "ui-photo",
+    "interior-facade"
+   ],
+   "ocrLines": 13
+  },
+  {
+   "path": "checks/entrance-rose.jpg",
+   "sha256": "281da60ca5cf3440163fd4996cdf9c47d3baa4334b9684867f6855b2047fe6a4",
+   "evidence": "filename",
+   "script": [
+    "checks/entrance.mjs:110"
+   ],
+   "review": [
+    "ui-photo",
+    "interior-facade"
+   ],
+   "ocrLines": 5
+  },
+  {
+   "path": "checks/face28/angles.png",
+   "sha256": "a9ea795616e833944d86662ff8425907024f144ad7d7b83700c7b6d3be2cd57f",
+   "evidence": "directory-pattern",
+   "script": [
+    "checks/face28.mjs:68"
+   ],
+   "review": [
+    "character-prop"
+   ],
+   "ocrLines": 0
+  },
+  {
+   "path": "checks/face28/styles.png",
+   "sha256": "7f1aea6ab9eb637d08266033849286215888fc260624a04fcd10e206dff12760",
+   "evidence": "directory-pattern",
+   "script": [
+    "checks/face28.mjs:68"
+   ],
+   "review": [
+    "character-prop"
+   ],
+   "ocrLines": 0
+  },
+  {
+   "path": "checks/face28/tiers.png",
+   "sha256": "193e3ba017fba74b321aa27bc6c4d7a21476c315b256b26a582973f17d057538",
+   "evidence": "directory-pattern",
+   "script": [
+    "checks/face28.mjs:68"
+   ],
+   "review": [
+    "character-prop"
+   ],
+   "ocrLines": 0
+  },
+  {
+   "path": "checks/face28/voice.png",
+   "sha256": "c12620940d04239ce03c44e7ca69cb5d78aa37e09baca72b183edd3b3962e883",
+   "evidence": "directory-pattern",
+   "script": [
+    "checks/face28.mjs:68"
+   ],
+   "review": [
+    "character-prop"
+   ],
+   "ocrLines": 0
+  },
+  {
+   "path": "checks/fishing.jpg",
+   "sha256": "a976e3f46c2fca9c82f2190ebf49f1a15a6e0d876974024a64a4d41ccaab33d3",
+   "evidence": "filename",
+   "script": [
+    "checks/day22.mjs:95"
+   ],
+   "review": [
+    "ui-photo"
+   ],
+   "ocrLines": 6
+  },
+  {
+   "path": "checks/fitting28/desk.jpg",
+   "sha256": "53895a32b16fb80adce0ab594f5ee01dfc6d58fafea9e39fd90954a9cee43c14",
+   "evidence": "directory-pattern",
+   "script": [
+    "checks/fitting28.mjs:65"
+   ],
+   "review": [
+    "ui-photo"
+   ],
+   "ocrLines": 4
+  },
+  {
+   "path": "checks/fitting28/detail.jpg",
+   "sha256": "db9be7d5f4ed2f59df21a783e81edfd882c9cdec7a574e982a639bb36913881f",
+   "evidence": "directory-pattern",
+   "script": [
+    "checks/fitting28.mjs:65"
+   ],
+   "review": [
+    "ui-photo"
+   ],
+   "ocrLines": 4
+  },
+  {
+   "path": "checks/fitting28/horiz.jpg",
+   "sha256": "6aa47ff7424a5396ec385c027f54ae46eee8e2c0630db5fb5e20b053e172d9e7",
+   "evidence": "directory-pattern",
+   "script": [
+    "checks/fitting28.mjs:65"
+   ],
+   "review": [
+    "ui-photo"
+   ],
+   "ocrLines": 6
+  },
+  {
+   "path": "checks/fitting28/phone.jpg",
+   "sha256": "dd066494f6da7a07dadbe2a9d10fb85e5dac3d99982d19453509bb59f285ad8c",
+   "evidence": "directory-pattern",
+   "script": [
+    "checks/fitting28.mjs:65"
+   ],
+   "review": [
+    "ui-photo"
+   ],
+   "ocrLines": 8
+  },
+  {
+   "path": "checks/fitting28/small.jpg",
+   "sha256": "d27f23eae0ef312eeae178c4a607734214601a9fd2e165295ed11038d89a8f19",
+   "evidence": "directory-pattern",
+   "script": [
+    "checks/fitting28.mjs:65"
+   ],
+   "review": [
+    "ui-photo"
+   ],
+   "ocrLines": 11
+  },
+  {
+   "path": "checks/flag-approach.jpg",
+   "sha256": "5468d2169b87aecec7b211a25b9f968ebb6a77e802f8f849855cc3a3e7f18fcf",
+   "evidence": "filename",
+   "script": [
+    "checks/flag.mjs:89"
+   ],
+   "review": [
+    "ui-photo"
+   ],
+   "ocrLines": 13
+  },
+  {
+   "path": "checks/flag-class.jpg",
+   "sha256": "0d67fb0c9af1ec434cb2a44786b8fabe9e92ddc9779ebc0cfc59c5e3e0007901",
+   "evidence": "filename",
+   "script": [
+    "checks/flag.mjs:104"
+   ],
+   "review": [
+    "ui-photo"
+   ],
+   "ocrLines": 12
+  },
+  {
+   "path": "checks/flag-on-stage.jpg",
+   "sha256": "7dbbc24886fd91120cb5ed3f78fbdf073db92af94f63dfc1cd4cc8886aa3c2fc",
+   "evidence": "filename",
+   "script": [
+    "checks/flag.mjs:94"
+   ],
+   "review": [
+    "ui-photo"
+   ],
+   "ocrLines": 6
+  },
+  {
+   "path": "checks/flag-touch.jpg",
+   "sha256": "8b09ae2f02b0b6f039d6825fa3cce27aeacd7bad1be3e58372d41262486eb5fa",
+   "evidence": "filename",
+   "script": [
+    "checks/flag.mjs:134"
+   ],
+   "review": [
+    "ui-photo"
+   ],
+   "ocrLines": 8
+  },
+  {
+   "path": "checks/focus33/canteen-diff.png",
+   "sha256": "0c6dc964c3e69ef77fd6216cef9bcb61ed1b7d379a23c7262aea09e6ff83af34",
+   "evidence": "manifest-sha256",
+   "script": [
+    "checks/focus33.mjs:160"
+   ],
+   "review": [
+    "interior-facade",
+    "campus"
+   ],
+   "ocrLines": 0,
+   "report": "checks/focus33/measurements.json"
+  },
+  {
+   "path": "checks/focus33/canteen-plus.png",
+   "sha256": "c6c21489179f5f8a7e15efce0c828cc8bfef397161dbd8611b2021a0c0bfb624",
+   "evidence": "manifest-sha256",
+   "script": [
+    "checks/focus33.mjs:160"
+   ],
+   "review": [
+    "interior-facade",
+    "campus"
+   ],
+   "ocrLines": 0,
+   "report": "checks/focus33/measurements.json"
+  },
+  {
+   "path": "checks/focus33/canteen-ultra.png",
+   "sha256": "0405d7dfc9aaeb1d4f13e1d1dbee2e777b6ab4ad838d3d58225dc31bb66d5874",
+   "evidence": "manifest-sha256",
+   "script": [
+    "checks/focus33.mjs:160"
+   ],
+   "review": [
+    "interior-facade",
+    "campus"
+   ],
+   "ocrLines": 1,
+   "report": "checks/focus33/measurements.json"
+  },
+  {
+   "path": "checks/focus33/dial-diff.png",
+   "sha256": "1bc866866ba25369d72ac44ebeec32d60d67937901527992e4be8d73a1f8ac15",
+   "evidence": "manifest-sha256",
+   "script": [
+    "checks/focus33.mjs:160"
+   ],
+   "review": [
+    "campus"
+   ],
+   "ocrLines": 0,
+   "report": "checks/focus33/measurements.json"
+  },
+  {
+   "path": "checks/focus33/dial-plus.png",
+   "sha256": "1fde2e59f72f1cf1b39df61c189363d9b6c44cb84501de34651fe9288872fecc",
+   "evidence": "manifest-sha256",
+   "script": [
+    "checks/focus33.mjs:160"
+   ],
+   "review": [
+    "dial",
+    "campus"
+   ],
+   "ocrLines": 0,
+   "report": "checks/focus33/measurements.json"
+  },
+  {
+   "path": "checks/focus33/dial-ultra.png",
+   "sha256": "665ebc93b6e85016f784f415b0372419c0f54cbeb3aa10c089e31e3e0edce702",
+   "evidence": "manifest-sha256",
+   "script": [
+    "checks/focus33.mjs:160"
+   ],
+   "review": [
+    "dial",
+    "campus"
+   ],
+   "ocrLines": 0,
+   "report": "checks/focus33/measurements.json"
+  },
+  {
+   "path": "checks/focus33/dorm-diff.png",
+   "sha256": "e9f5bc78da798183d2bf61f4164533486b8b2a45ae2e68bfff55d0e5a0dc3c05",
+   "evidence": "manifest-sha256",
+   "script": [
+    "checks/focus33.mjs:160"
+   ],
+   "review": [
+    "campus"
+   ],
+   "ocrLines": 0,
+   "report": "checks/focus33/measurements.json"
+  },
+  {
+   "path": "checks/focus33/dorm-plus.png",
+   "sha256": "d36d18a9356a5329f89b84c9a8b61c42a632f19808ef46e89adfb5dd33004787",
+   "evidence": "manifest-sha256",
+   "script": [
+    "checks/focus33.mjs:160"
+   ],
+   "review": [
+    "campus"
+   ],
+   "ocrLines": 2,
+   "report": "checks/focus33/measurements.json"
+  },
+  {
+   "path": "checks/focus33/dorm-ultra.png",
+   "sha256": "57cb9f096296617603ac31062f149ce28d7f95892b5068c3c30253e482aa8dca",
+   "evidence": "manifest-sha256",
+   "script": [
+    "checks/focus33.mjs:160"
+   ],
+   "review": [
+    "campus"
+   ],
+   "ocrLines": 2,
+   "report": "checks/focus33/measurements.json"
+  },
+  {
+   "path": "checks/focus33/library-diff.png",
+   "sha256": "d16b13286ca78350d4cbd2833b23adbb1ab52bcca7fdfad6d121be5f1abfa055",
+   "evidence": "manifest-sha256",
+   "script": [
+    "checks/focus33.mjs:160"
+   ],
+   "review": [
+    "campus"
+   ],
+   "ocrLines": 0,
+   "report": "checks/focus33/measurements.json"
+  },
+  {
+   "path": "checks/focus33/library-plus.png",
+   "sha256": "fc942ed6cdad252b98544ee4b9a7c4e34eb98ebd744e2bd961abd11dd20bc3a3",
+   "evidence": "manifest-sha256",
+   "script": [
+    "checks/focus33.mjs:160"
+   ],
+   "review": [
+    "library-sign",
+    "campus"
+   ],
+   "ocrLines": 0,
+   "report": "checks/focus33/measurements.json"
+  },
+  {
+   "path": "checks/focus33/library-ultra.png",
+   "sha256": "da34de869a2b27b91855661cce38ead88276e0d10e4c76688d92f79a463f034a",
+   "evidence": "manifest-sha256",
+   "script": [
+    "checks/focus33.mjs:160"
+   ],
+   "review": [
+    "library-sign",
+    "campus"
+   ],
+   "ocrLines": 1,
+   "report": "checks/focus33/measurements.json"
+  },
+  {
+   "path": "checks/foyer.jpg",
+   "sha256": "c4f828e82f1b378ebe11f8d9b315cc9bfbc8fb9d86ea81ab361cfb37268f3095",
+   "evidence": "filename",
+   "script": [
+    "checks/day22.mjs:104"
+   ],
+   "review": [
+    "ui-photo",
+    "interior-facade"
+   ],
+   "ocrLines": 16
+  },
+  {
+   "path": "checks/gallery.jpg",
+   "sha256": "44576c1c68fa405da93f552f77a8b5d46a25179159826cf0bc0eed71fa4dd587",
+   "evidence": "filename",
+   "script": [
+    "checks/day22.mjs:105"
+   ],
+   "review": [
+    "ui-photo",
+    "interior-facade"
+   ],
+   "ocrLines": 16
+  },
+  {
+   "path": "checks/goal-ball26.jpg",
+   "sha256": "5c4bbf999a2169d9708721c7c0d210363fc0eb1f9803f41677b696c6a2c29d40",
+   "evidence": "parameter",
+   "script": [
+    "checks/living26.mjs:175"
+   ],
+   "review": [
+    "ui-photo"
+   ],
+   "ocrLines": 6
+  },
+  {
+   "path": "checks/goal26.jpg",
+   "sha256": "2a52e2133f8660972d148db07090434e5ace90f51459cf5ef78227528dff83a2",
+   "evidence": "parameter",
+   "script": [
+    "checks/living26.mjs:162"
+   ],
+   "review": [
+    "ui-photo"
+   ],
+   "ocrLines": 6
+  },
+  {
+   "path": "checks/guide1366.jpg",
+   "sha256": "223f653326c19ef6f704dee6d548d547f915ee06870a8fc04c54aaf21ed18ec5",
+   "evidence": "parameter",
+   "script": [
+    "checks/guide22.mjs:25"
+   ],
+   "review": [
+    "ui-photo",
+    "embedded-views"
+   ],
+   "ocrLines": 23
+  },
+  {
+   "path": "checks/guide390.jpg",
+   "sha256": "a848351e64f27aa6819e37b62e9852c0a1230fb3ae788d2fa52415488bf068d4",
+   "evidence": "parameter",
+   "script": [
+    "checks/guide22.mjs:25"
+   ],
+   "review": [
+    "ui-photo",
+    "embedded-views"
+   ],
+   "ocrLines": 17
+  },
+  {
+   "path": "checks/heart24.jpg",
+   "sha256": "a97c93501e153eacec140c717208dd31a54110379ce9125dcb90c8f7f408d18d",
+   "evidence": "filename",
+   "script": [
+    "checks/social24.mjs:84"
+   ],
+   "review": [
+    "ui-photo"
+   ],
+   "ocrLines": 14
+  },
+  {
+   "path": "checks/heart25.jpg",
+   "sha256": "e5cc310039f779ace75868ffd414fce04d9ce3315361d483977b9bd5cbaa0f35",
+   "evidence": "filename",
+   "script": [
+    "checks/together25.mjs:84"
+   ],
+   "review": [
+    "ui-photo"
+   ],
+   "ocrLines": 14
+  },
+  {
+   "path": "checks/hidden.jpg",
+   "sha256": "8ce3ca1417d8e34a88db76ffaffc7fce9244b6c07e65ea4b50af7a705c288ec2",
+   "evidence": "filename",
+   "script": [
+    "checks/browser.mjs:103"
+   ],
+   "review": [
+    "ui-photo",
+    "library-sign"
+   ],
+   "ocrLines": 6
+  },
+  {
+   "path": "checks/hoop-ball26.jpg",
+   "sha256": "99ff0043bd28b7f0b46a356f29f6727443d18fc3c47bd17f78b3a1d031fcf102",
+   "evidence": "parameter",
+   "script": [
+    "checks/living26.mjs:175"
+   ],
+   "review": [
+    "ui-photo"
+   ],
+   "ocrLines": 5
+  },
+  {
+   "path": "checks/hoop26.jpg",
+   "sha256": "03c6a90ee90e0dc70eba18540ae100b9f5ff8e5c9462c4d38e16a24f0c9a2c3a",
+   "evidence": "parameter",
+   "script": [
+    "checks/living26.mjs:162"
+   ],
+   "review": [
+    "ui-photo"
+   ],
+   "ocrLines": 7
+  },
+  {
+   "path": "checks/hug25.jpg",
+   "sha256": "afa94b6458f99d0efb6e1804f6d8c355e689dc4ba24b7beacd132da1d13bb892",
+   "evidence": "parameter",
+   "script": [
+    "checks/together25.mjs:112"
+   ],
+   "review": [
+    "ui-photo",
+    "library-sign"
+   ],
+   "ocrLines": 6
+  },
+  {
+   "path": "checks/hunt-touch22.jpg",
+   "sha256": "845422bbee1588ebe3825c2a192e5ab05a7dfe07424147564010b3af250647c6",
+   "evidence": "filename",
+   "script": [
+    "checks/campus22.mjs:132"
+   ],
+   "review": [
+    "ui-photo",
+    "library-sign"
+   ],
+   "ocrLines": 2
+  },
+  {
+   "path": "checks/hunt22.jpg",
+   "sha256": "6eedef2e977434b84ac66605306d76775cc24fddcf8d40164257025c48e8d867",
+   "evidence": "filename",
+   "script": [
+    "checks/campus22.mjs:132"
+   ],
+   "review": [
+    "ui-photo",
+    "library-sign"
+   ],
+   "ocrLines": 12
+  },
+  {
+   "path": "checks/indoor-class.jpg",
+   "sha256": "1018be36b2bbb9b81612df71c10ab58aaa0a993aaf7783c587f8f62b1619c7c5",
+   "evidence": "parameter",
+   "script": [
+    "checks/browser.mjs:113"
+   ],
+   "review": [
+    "ui-photo",
+    "interior-facade"
+   ],
+   "ocrLines": 15
+  },
+  {
+   "path": "checks/indoor-dorm.jpg",
+   "sha256": "d5e67ef212ffa0bc75b7409bcf8d0e2b3a869df41b3ce1b8f824d7321ea005a0",
+   "evidence": "parameter",
+   "script": [
+    "checks/browser.mjs:113"
+   ],
+   "review": [
+    "ui-photo",
+    "interior-facade"
+   ],
+   "ocrLines": 14
+  },
+  {
+   "path": "checks/indoor-food.jpg",
+   "sha256": "8cc22492a5ef8e245814e69a48166a6f8df911296bb6cd584207f4c3f67e6547",
+   "evidence": "parameter",
+   "script": [
+    "checks/browser.mjs:113"
+   ],
+   "review": [
+    "ui-photo",
+    "interior-facade"
+   ],
+   "ocrLines": 13
+  },
+  {
+   "path": "checks/indoor-study.jpg",
+   "sha256": "ba6d8637da29086e4bf632cd1e3c9519b1f8500fe78422ea4775517847285ded",
+   "evidence": "parameter",
+   "script": [
+    "checks/browser.mjs:113"
+   ],
+   "review": [
+    "ui-photo",
+    "interior-facade"
+   ],
+   "ocrLines": 15
+  },
+  {
+   "path": "checks/interiors26/dorm-0.jpg",
+   "sha256": "f4a29fd0fe16ab9f12c435dd7ed0726d06839b791d68f2e085e463729acad608",
+   "evidence": "directory-pattern",
+   "script": [
+    "checks/interiors26.mjs:71"
+   ],
+   "review": [
+    "interior-facade"
+   ],
+   "ocrLines": 1
+  },
+  {
+   "path": "checks/interiors26/dorm-1.jpg",
+   "sha256": "2859e3d6f2f1dd3ef80ca86f4853d3fb676a79ea24de3cee23f24eb712c38fbc",
+   "evidence": "directory-pattern",
+   "script": [
+    "checks/interiors26.mjs:71"
+   ],
+   "review": [
+    "interior-facade"
+   ],
+   "ocrLines": 1
+  },
+  {
+   "path": "checks/interiors26/dorm-2.jpg",
+   "sha256": "fbf76f908351bf7a5a367b7e0fca5122b20df5849aa86e3edde058a76ed40ea3",
+   "evidence": "directory-pattern",
+   "script": [
+    "checks/interiors26.mjs:71"
+   ],
+   "review": [
+    "interior-facade"
+   ],
+   "ocrLines": 1
+  },
+  {
+   "path": "checks/interiors26/dorm-3.jpg",
+   "sha256": "1122b6976c5539a9dfb4a26f6d229eec606a3f292c64a358bcb0c8e0d731d809",
+   "evidence": "directory-pattern",
+   "script": [
+    "checks/interiors26.mjs:71"
+   ],
+   "review": [
+    "interior-facade"
+   ],
+   "ocrLines": 1
+  },
+  {
+   "path": "checks/interiors26/food-food.jpg",
+   "sha256": "ebea2d1c63c415c9618a7415592a09a8c8f2c2ef6d823352ba3a8732ed214daa",
+   "evidence": "directory-pattern",
+   "script": [
+    "checks/interiors26.mjs:71"
+   ],
+   "review": [
+    "interior-facade"
+   ],
+   "ocrLines": 1
+  },
+  {
+   "path": "checks/interiors26/food-rose.jpg",
+   "sha256": "adaba5c18163fc09b502aae57e9bf5ddc254382246cdf43d4a35f19a6ce71800",
+   "evidence": "directory-pattern",
+   "script": [
+    "checks/interiors26.mjs:71"
+   ],
+   "review": [
+    "interior-facade"
+   ],
+   "ocrLines": 1
+  },
+  {
+   "path": "checks/interiors26/mart-close.jpg",
+   "sha256": "c0947e00eb0818456a9d86c8959e357a59dba3dfc2ee5809cbe61bc981fb243a",
+   "evidence": "directory-pattern",
+   "script": [
+    "checks/interiors26.mjs:71"
+   ],
+   "review": [
+    "interior-facade"
+   ],
+   "ocrLines": 6
+  },
+  {
+   "path": "checks/interiors26/mart-dark.jpg",
+   "sha256": "de612efb7e5a7d09acccf2f818510a40bedce815a9da6f4976d01c813e9176aa",
+   "evidence": "directory-pattern",
+   "script": [
+    "checks/interiors26.mjs:71"
+   ],
+   "review": [
+    "interior-facade"
+   ],
+   "ocrLines": 1
+  },
+  {
+   "path": "checks/interiors26/mart-touch.jpg",
+   "sha256": "3827ea1782069b5e4988cd1f9f7265d1ffa5613e4df55b377250291021f75dcd",
+   "evidence": "directory-pattern",
+   "script": [
+    "checks/interiors26.mjs:71"
+   ],
+   "review": [
+    "interior-facade"
+   ],
+   "ocrLines": 2
+  },
+  {
+   "path": "checks/interiors26/mart-wide.jpg",
+   "sha256": "15bd653b061323057cb8623781c1267212357e872be427b15e8678ace7d0f37b",
+   "evidence": "directory-pattern",
+   "script": [
+    "checks/interiors26.mjs:71"
+   ],
+   "review": [
+    "interior-facade"
+   ],
+   "ocrLines": 2
+  },
+  {
+   "path": "checks/interiors26/tea-close.jpg",
+   "sha256": "db7538da22e343fd5ae838baa7822afaa657bcf22411155fa671db90c3a14bc9",
+   "evidence": "directory-pattern",
+   "script": [
+    "checks/interiors26.mjs:71"
+   ],
+   "review": [
+    "interior-facade"
+   ],
+   "ocrLines": 5
+  },
+  {
+   "path": "checks/interiors26/tea-dark.jpg",
+   "sha256": "f85da3aaf6af9c630f8425aa2b2263c5b1fcbd4c5afdfd26226de006f1a905a1",
+   "evidence": "directory-pattern",
+   "script": [
+    "checks/interiors26.mjs:71"
+   ],
+   "review": [
+    "interior-facade"
+   ],
+   "ocrLines": 1
+  },
+  {
+   "path": "checks/interiors26/tea-touch.jpg",
+   "sha256": "100a403c347080d1fb6ced73ad3b6b0783240249fe1eec0698e6e41faa1bc1c1",
+   "evidence": "directory-pattern",
+   "script": [
+    "checks/interiors26.mjs:71"
+   ],
+   "review": [
+    "interior-facade"
+   ],
+   "ocrLines": 2
+  },
+  {
+   "path": "checks/interiors26/tea-wide.jpg",
+   "sha256": "74beb7a3fb7f677179f26bed50cbbbd8725f9c5b7224adc19d3e48a2b40e114d",
+   "evidence": "directory-pattern",
+   "script": [
+    "checks/interiors26.mjs:71"
+   ],
+   "review": [
+    "interior-facade"
+   ],
+   "ocrLines": 0
+  },
+  {
+   "path": "checks/join-touch24.jpg",
+   "sha256": "022513111e9966dc5a6ac1901383a80b2c2acede0eefa6f3da0d9e6e95e7faa3",
+   "evidence": "filename",
+   "script": [
+    "checks/social24.mjs:92"
+   ],
+   "review": [
+    "ui-photo",
+    "lobby-art"
+   ],
+   "ocrLines": 13
+  },
+  {
+   "path": "checks/journal-portrait.jpg",
+   "sha256": "a1bfa2aa04ceca38966dc3b1ca28bc50dc4fe1fad4e3ec8abe5ff154d1e7f2e9",
+   "evidence": "filename",
+   "script": [
+    "checks/day22.mjs:113"
+   ],
+   "review": [
+    "ui-photo"
+   ],
+   "ocrLines": 12
+  },
+  {
+   "path": "checks/life.jpg",
+   "sha256": "5d5181f5e3d142d6b6b39dbc0064cc6c5431006231f3074e40c2b0367e1218c6",
+   "evidence": "filename",
+   "script": [
+    "checks/browser.mjs:119"
+   ],
+   "review": [
+    "ui-photo"
+   ],
+   "ocrLines": 26
+  },
+  {
+   "path": "checks/lobby.jpg",
+   "sha256": "fa7845ee7dd2988e595231d5721b9693eef73b6657fb22a197afdffb450f29c4",
+   "evidence": "filename",
+   "script": [
+    "checks/browser.mjs:58"
+   ],
+   "review": [
+    "ui-photo",
+    "lobby-art"
+   ],
+   "ocrLines": 15
+  },
+  {
+   "path": "checks/lobby24.jpg",
+   "sha256": "08ce5904f1c1d0e2fd3682318059e87d1fefdda7d9c9e2ab3fb323fdae90f268",
+   "evidence": "filename",
+   "script": [
+    "checks/social24.mjs:76"
+   ],
+   "review": [
+    "ui-photo",
+    "lobby-art"
+   ],
+   "ocrLines": 19
+  },
+  {
+   "path": "checks/loop-course.jpg",
+   "sha256": "7a14c55a389ab793ee5b30bede28b66a176635fe6ed80b3d2b06ea016946d06a",
+   "evidence": "filename",
+   "script": [
+    "checks/looks.mjs:109"
+   ],
+   "review": [
+    "ui-photo",
+    "map-panel"
+   ],
+   "ocrLines": 3
+  },
+  {
+   "path": "checks/mart-store26.jpg",
+   "sha256": "ee0c0157de9dbef22780133b2e0c0fec8d5d4f59eb56bc65ce1a6ccdf22ddd14",
+   "evidence": "parameter",
+   "script": [
+    "checks/living26.mjs:137"
+   ],
+   "review": [
+    "ui-photo"
+   ],
+   "ocrLines": 13
+  },
+  {
+   "path": "checks/mart26.jpg",
+   "sha256": "925470bb24345de70dcc57c9698344d4fdc1ca325150dc2cea6f920e58d6c2c1",
+   "evidence": "parameter",
+   "script": [
+    "checks/living26.mjs:133"
+   ],
+   "review": [
+    "ui-photo",
+    "interior-facade"
+   ],
+   "ocrLines": 13
+  },
+  {
+   "path": "checks/menu22.jpg",
+   "sha256": "428dca6224294a08754d63233eef4a421e3b402b54afcb5aa65c76abb78d3d74",
+   "evidence": "filename",
+   "script": [
+    "checks/campus22.mjs:111"
+   ],
+   "review": [
+    "ui-photo"
+   ],
+   "ocrLines": 23
+  },
+  {
+   "path": "checks/meter23.jpg",
+   "sha256": "14eb7fca5a9dd62dd78408224f41e1f8e08ec8067ce12ee6eb290c947df5078f",
+   "evidence": "filename",
+   "script": [
+    "checks/lighting23.mjs:121"
+   ],
+   "review": [
+    "ui-photo",
+    "library-sign"
+   ],
+   "ocrLines": 16
+  },
+  {
+   "path": "checks/night.jpg",
+   "sha256": "47f47c72f0c8d837794a57bca40ad21f8b55ab5df0376e13e002e18153a03168",
+   "evidence": "filename",
+   "script": [
+    "checks/browser.mjs:99"
+   ],
+   "review": [
+    "ui-photo",
+    "library-sign"
+   ],
+   "ocrLines": 16
+  },
+  {
+   "path": "checks/options.jpg",
+   "sha256": "a3808171435937b208d25c67fcdd645aa9645a00dda223be99a9017d1e477f18",
+   "evidence": "filename",
+   "script": [
+    "checks/looks.mjs:71"
+   ],
+   "review": [
+    "ui-photo",
+    "lobby-art"
+   ],
+   "ocrLines": 18
+  },
+  {
+   "path": "checks/orders22.jpg",
+   "sha256": "37d2a61ac945bcace6cd4b238e98e30b425242f1fb007067eda48c87d0561502",
+   "evidence": "filename",
+   "script": [
+    "checks/campus22.mjs:84"
+   ],
+   "review": [
+    "ui-photo"
+   ],
+   "ocrLines": 19
+  },
+  {
+   "path": "checks/pack28.jpg",
+   "sha256": "172e2c62990110fc06a0367eaaf228977068f7c2b3de0b328c4479d40a9d113c",
+   "evidence": "filename",
+   "script": [
+    "checks/packs28.mjs:74"
+   ],
+   "review": [
+    "ui-photo"
+   ],
+   "ocrLines": 22
+  },
+  {
+   "path": "checks/pair-portrait24.jpg",
+   "sha256": "482726e05e9be576347517c8947a52a9e6dbad24638593672a0fd9acda14d195",
+   "evidence": "filename",
+   "script": [
+    "checks/social24.mjs:150"
+   ],
+   "review": [
+    "ui-photo",
+    "library-sign"
+   ],
+   "ocrLines": 8
+  },
+  {
+   "path": "checks/pair-touch24.jpg",
+   "sha256": "8bd14bbaecca93d795728b94e67a868033bd1cb2f7761d1e9556beac72317e23",
+   "evidence": "filename",
+   "script": [
+    "checks/social24.mjs:113"
+   ],
+   "review": [
+    "ui-photo",
+    "library-sign"
+   ],
+   "ocrLines": 6
+  },
+  {
+   "path": "checks/parcel22.jpg",
+   "sha256": "ad645ef8e31743e8ce31f8e78197ddaa9fd4bbca0bd23eeb35a401863d49fcbc",
+   "evidence": "filename",
+   "script": [
+    "checks/campus22.mjs:105"
+   ],
+   "review": [
+    "ui-photo",
+    "gate-inscription"
+   ],
+   "ocrLines": 13
+  },
+  {
+   "path": "checks/partners26.jpg",
+   "sha256": "45c637585d0c2d5db653f6b02b325d7a942668e1c6d70d822dd76c0c0fae81f9",
+   "evidence": "filename",
+   "script": [
+    "checks/living26.mjs:114"
+   ],
+   "review": [
+    "ui-photo"
+   ],
+   "ocrLines": 12
+  },
+  {
+   "path": "checks/pc22.jpg",
+   "sha256": "abd9d4892e42d76dc2d27d926aba70396c38a991b294dffe12882b4621421bb0",
+   "evidence": "filename",
+   "script": [
+    "checks/campus22.mjs:126"
+   ],
+   "review": [
+    "ui-photo"
+   ],
+   "ocrLines": 21
+  },
+  {
+   "path": "checks/pets-portrait.jpg",
+   "sha256": "04e163bf4783cbb91351ce7627a8f912fd920b7704aeac5b67c31325c77470e2",
+   "evidence": "filename",
+   "script": [
+    "checks/day22.mjs:113"
+   ],
+   "review": [
+    "ui-photo"
+   ],
+   "ocrLines": 15
+  },
+  {
+   "path": "checks/phone-landscape.jpg",
+   "sha256": "1506a3cf28c0a89e2bc433faa17d3008267d42ae112a1cf5e095de43028bcf65",
+   "evidence": "filename",
+   "script": [
+    "checks/browser.mjs:88"
+   ],
+   "review": [
+    "ui-photo",
+    "library-sign"
+   ],
+   "ocrLines": 12
+  },
+  {
+   "path": "checks/phone-world.jpg",
+   "sha256": "20e8815b95d5d24f694f20cc11c07c4f3407163ca7460314a5b85889e8dbdbfa",
+   "evidence": "filename",
+   "script": [
+    "checks/browser.mjs:76"
+   ],
+   "review": [
+    "ui-photo",
+    "library-sign"
+   ],
+   "ocrLines": 16
+  },
+  {
+   "path": "checks/phone.jpg",
+   "sha256": "52f819d96ae1252862e6712dd022341769fba39ae88d7d5e57760b7dabbe9dfe",
+   "evidence": "filename",
+   "script": [
+    "checks/browser.mjs:58"
+   ],
+   "review": [
+    "ui-photo",
+    "lobby-art"
+   ],
+   "ocrLines": 15
+  },
+  {
+   "path": "checks/photo-high.jpg",
+   "sha256": "133b94b1ca725c16e29e7c94e3e207b2fc11c057f62a360372e396e827f2e681",
+   "evidence": "filename",
+   "script": [
+    "checks/looks.mjs:88"
+   ],
+   "review": [
+    "ui-photo",
+    "library-sign"
+   ],
+   "ocrLines": 1
+  },
+  {
+   "path": "checks/pick22.jpg",
+   "sha256": "54a81eaa633fbabe91d6a28b61ba35cd7b7a281ad83026003bcd1ea8d74babcb",
+   "evidence": "filename",
+   "script": [
+    "checks/shuttle22.mjs:107"
+   ],
+   "review": [
+    "ui-photo"
+   ],
+   "ocrLines": 9
+  },
+  {
+   "path": "checks/picture25.jpg",
+   "sha256": "6579848917997501e2b67c79136a6da5af78a2de23a22f94753ffab9b2e541c7",
+   "evidence": "parameter",
+   "script": [
+    "checks/together25.mjs:112"
+   ],
+   "review": [
+    "ui-photo"
+   ],
+   "ocrLines": 6
+  },
+  {
+   "path": "checks/postmark22.jpg",
+   "sha256": "58616806d3d03bff5209c1393b89c902c761c63cc690ad5a7c2f114ef7bf7670",
+   "evidence": "filename",
+   "script": [
+    "checks/campus22.mjs:102"
+   ],
+   "review": [
+    "ui-photo",
+    "gate-inscription"
+   ],
+   "ocrLines": 13
+  },
+  {
+   "path": "checks/pulse22.jpg",
+   "sha256": "db49045091740383befa9473540ac36928de3a19bee02df620c111719192fe29",
+   "evidence": "filename",
+   "script": [
+    "checks/shuttle22.mjs:112"
+   ],
+   "review": [
+    "ui-photo",
+    "library-sign"
+   ],
+   "ocrLines": 2
+  },
+  {
+   "path": "checks/quiz22.jpg",
+   "sha256": "498ee92f03ba8cbf32af8192dc413584e640ee617816710ecaf5b5180a3ff80f",
+   "evidence": "filename",
+   "script": [
+    "checks/campus22.mjs:116"
+   ],
+   "review": [
+    "ui-photo"
+   ],
+   "ocrLines": 4
+  },
+  {
+   "path": "checks/race-duo.jpg",
+   "sha256": "fb7d8af61ce93352dba7e4594eb459d45826e4da6ca43675eb720089765eb7f4",
+   "evidence": "filename",
+   "script": [
+    "checks/looks.mjs:123"
+   ],
+   "review": [
+    "ui-photo"
+   ],
+   "ocrLines": 8
+  },
+  {
+   "path": "checks/race-end.jpg",
+   "sha256": "37bc4378757f6768a76ebcf4b287b46393dbc1f71683890a48f8ff0eb01e72b4",
+   "evidence": "filename",
+   "script": [
+    "checks/looks.mjs:133"
+   ],
+   "review": [
+    "ui-photo"
+   ],
+   "ocrLines": 0
+  },
+  {
+   "path": "checks/race-touch.jpg",
+   "sha256": "92d2ca73d7397e6c32c60942d9126562c0407b6e26527513609ca75176c8cec0",
+   "evidence": "filename",
+   "script": [
+    "checks/looks.mjs:122"
+   ],
+   "review": [
+    "ui-photo"
+   ],
+   "ocrLines": 4
+  },
+  {
+   "path": "checks/reading.jpg",
+   "sha256": "b4d6f3b9a5a73299624ec4e4945a664e1c2b9b7312def49cb12d3e5042e708d5",
+   "evidence": "filename",
+   "script": [
+    "checks/day22.mjs:111"
+   ],
+   "review": [
+    "ui-photo"
+   ],
+   "ocrLines": 17
+  },
+  {
+   "path": "checks/request-touch24.jpg",
+   "sha256": "36d7793fffdcd2cc750f88bf83fab0fceeeeeee038321b565c1d2e669f9a6f8f",
+   "evidence": "filename",
+   "script": [
+    "checks/social24.mjs:104"
+   ],
+   "review": [
+    "ui-photo",
+    "library-sign"
+   ],
+   "ocrLines": 10
+  },
+  {
+   "path": "checks/result.jpg",
+   "sha256": "19eecedf28b8c7ee6698a8594f1426d5b757fb8b366413f7f8f84387e6aaa790",
+   "evidence": "filename",
+   "script": [
+    "checks/browser.mjs:107"
+   ],
+   "review": [
+    "ui-photo"
+   ],
+   "ocrLines": 9
+  },
+  {
+   "path": "checks/ride25.jpg",
+   "sha256": "e4eb9b7e0a2e590126c6a078a3ab6a875ea4fd2d931fe46f567beb140dc9b660",
+   "evidence": "filename",
+   "script": [
+    "checks/together25.mjs:120"
+   ],
+   "review": [
+    "ui-photo"
+   ],
+   "ocrLines": 4
+  },
+  {
+   "path": "checks/rig25/bench.jpg",
+   "sha256": "d486eff40199ac95fa44e31b8b936e09139a7c7ea6f0a2c3fb9d6faf43ade7c9",
+   "evidence": "directory-pattern",
+   "script": [
+    "checks/rig25.mjs:76"
+   ],
+   "review": [
+    "character-prop"
+   ],
+   "ocrLines": 0
+  },
+  {
+   "path": "checks/rig25/ebike.jpg",
+   "sha256": "8fe07c0e82dd319b1a803cd8fbdc9f29308231b0c831c897a1a46b4fa00cbd2f",
+   "evidence": "directory-pattern",
+   "script": [
+    "checks/rig25.mjs:76"
+   ],
+   "review": [
+    "character-prop"
+   ],
+   "ocrLines": 0
+  },
+  {
+   "path": "checks/rig25/highfive.jpg",
+   "sha256": "e2ff8a36d2f760ada68fc19d80f028b5d61d67d50b417fe0a0d64e1d19e36ea2",
+   "evidence": "directory-pattern",
+   "script": [
+    "checks/rig25.mjs:76"
+   ],
+   "review": [
+    "character-prop"
+   ],
+   "ocrLines": 0
+  },
+  {
+   "path": "checks/rig25/hug.jpg",
+   "sha256": "35a00b84b09529dbcc6aab8af43999eaee2d1b53c01c2e8884e26a16b2bce10a",
+   "evidence": "directory-pattern",
+   "script": [
+    "checks/rig25.mjs:76"
+   ],
+   "review": [
+    "character-prop"
+   ],
+   "ocrLines": 0
+  },
+  {
+   "path": "checks/rig25/picture.jpg",
+   "sha256": "d5d6018779c738a180dd6b44e5ae2cef057ce000bf2b5efd685a0a64694be53f",
+   "evidence": "directory-pattern",
+   "script": [
+    "checks/rig25.mjs:76"
+   ],
+   "review": [
+    "character-prop"
+   ],
+   "ocrLines": 0
+  },
+  {
+   "path": "checks/rig25/ride.jpg",
+   "sha256": "9d756ee7a8ab82a47e14e8b8dcdbbb7f1840e92e1d12f51fe64dccabf6217a95",
+   "evidence": "directory-pattern",
+   "script": [
+    "checks/rig25.mjs:76"
+   ],
+   "review": [
+    "character-prop"
+   ],
+   "ocrLines": 0
+  },
+  {
+   "path": "checks/rig25/shake.jpg",
+   "sha256": "8b6d3b1f1d938d5a2c265083b72f460faf3f67cb91fec751124abfcb607a55fe",
+   "evidence": "directory-pattern",
+   "script": [
+    "checks/rig25.mjs:76"
+   ],
+   "review": [
+    "character-prop"
+   ],
+   "ocrLines": 0
+  },
+  {
+   "path": "checks/rig25/style0.jpg",
+   "sha256": "673547ac2fd81931eb2def464b1571788a0e51bc5795bc47134620c9bb41545c",
+   "evidence": "directory-pattern",
+   "script": [
+    "checks/rig25.mjs:76"
+   ],
+   "review": [
+    "character-prop"
+   ],
+   "ocrLines": 0
+  },
+  {
+   "path": "checks/rig25/style1.jpg",
+   "sha256": "d56498adaf9359a189b340dd85c10743951ee66c2a64d5086522106008d15275",
+   "evidence": "directory-pattern",
+   "script": [
+    "checks/rig25.mjs:76"
+   ],
+   "review": [
+    "character-prop"
+   ],
+   "ocrLines": 0
+  },
+  {
+   "path": "checks/rig25/style2.jpg",
+   "sha256": "7e45d4ba30dbdc32cc83b07c2a0ad0322bf8071662879975cc37002546744ebe",
+   "evidence": "directory-pattern",
+   "script": [
+    "checks/rig25.mjs:76"
+   ],
+   "review": [
+    "character-prop"
+   ],
+   "ocrLines": 0
+  },
+  {
+   "path": "checks/rig25/traffic.jpg",
+   "sha256": "e20ee540d24aed60c3630025e68879b007a7661d03446711f6b8fc8396502479",
+   "evidence": "directory-pattern",
+   "script": [
+    "checks/rig25.mjs:76"
+   ],
+   "review": [
+    "character-prop"
+   ],
+   "ocrLines": 0
+  },
+  {
+   "path": "checks/rig25/umbrella.jpg",
+   "sha256": "bc6dcd7ac585c4e552af6be475a4e4250f306fdc65f91268cdb7b9483fc30ace",
+   "evidence": "directory-pattern",
+   "script": [
+    "checks/rig25.mjs:76"
+   ],
+   "review": [
+    "character-prop"
+   ],
+   "ocrLines": 0
+  },
+  {
+   "path": "checks/room26.jpg",
+   "sha256": "51783694238c0460564e5688b067df9d1c8051381032d9d3b9287b523b537b70",
+   "evidence": "filename",
+   "script": [
+    "checks/living26.mjs:154"
+   ],
+   "review": [
+    "ui-photo",
+    "interior-facade"
+   ],
+   "ocrLines": 12
+  },
+  {
+   "path": "checks/rooms30/class-after.jpg",
+   "sha256": "f623b2ea54c1cc140d2511a71e919c3bac40cffd5fecab7952a934c26bfb9c20",
+   "evidence": "directory-pattern",
+   "script": [
+    "checks/rooms30.mjs:100"
+   ],
+   "review": [
+    "interior-facade"
+   ],
+   "ocrLines": 1
+  },
+  {
+   "path": "checks/rooms30/class-before.jpg",
+   "sha256": "139e062ba678eb19eb437e8fda6f5df4e9ed15d1b4e5a9fbdb7f048b52287ad1",
+   "evidence": "directory-pattern",
+   "script": [
+    "checks/rooms30.mjs:100"
+   ],
+   "review": [
+    "interior-facade"
+   ],
+   "ocrLines": 2
+  },
+  {
+   "path": "checks/rooms30/dorm-after.jpg",
+   "sha256": "13309f4790e1ac5275af7f208ce5df054fee4ec573c5a33d95ae4bccebaaa91e",
+   "evidence": "directory-pattern",
+   "script": [
+    "checks/rooms30.mjs:100"
+   ],
+   "review": [
+    "interior-facade"
+   ],
+   "ocrLines": 0
+  },
+  {
+   "path": "checks/rooms30/dorm-before.jpg",
+   "sha256": "5c2ba567c204d90de002d4997c366d0a599400484c4dd67b34d34a4abd50a31b",
+   "evidence": "directory-pattern",
+   "script": [
+    "checks/rooms30.mjs:100"
+   ],
+   "review": [
+    "interior-facade"
+   ],
+   "ocrLines": 1
+  },
+  {
+   "path": "checks/rooms30/food-after.jpg",
+   "sha256": "51f7be01be082812a813dd17ab14a6d99ee2cf7b5bdf154ca56a8d7c9568f8b0",
+   "evidence": "directory-pattern",
+   "script": [
+    "checks/rooms30.mjs:100"
+   ],
+   "review": [
+    "interior-facade"
+   ],
+   "ocrLines": 1
+  },
+  {
+   "path": "checks/rooms30/food-before.jpg",
+   "sha256": "3472d255ea0951702c7c5bbb4b2a31964317db9cec88394af0c5e6b8a26568b8",
+   "evidence": "directory-pattern",
+   "script": [
+    "checks/rooms30.mjs:100"
+   ],
+   "review": [
+    "interior-facade"
+   ],
+   "ocrLines": 1
+  },
+  {
+   "path": "checks/rooms30/foyer-after.jpg",
+   "sha256": "e306f68c88e5b6ccee47b88fb4d42448306196264545601465af078c682a4dff",
+   "evidence": "directory-pattern",
+   "script": [
+    "checks/rooms30.mjs:100"
+   ],
+   "review": [
+    "interior-facade"
+   ],
+   "ocrLines": 2
+  },
+  {
+   "path": "checks/rooms30/foyer-before.jpg",
+   "sha256": "c3a3bc2abfd5228f4692842a9528508143a83c01923972613884d8d6b566dec7",
+   "evidence": "directory-pattern",
+   "script": [
+    "checks/rooms30.mjs:100"
+   ],
+   "review": [
+    "interior-facade"
+   ],
+   "ocrLines": 2
+  },
+  {
+   "path": "checks/rooms30/gallery-after.jpg",
+   "sha256": "0328c30f31ba4a40b0230d76c6a62ba08d164797563977e0c7f9dd583586deff",
+   "evidence": "directory-pattern",
+   "script": [
+    "checks/rooms30.mjs:100"
+   ],
+   "review": [
+    "interior-facade"
+   ],
+   "ocrLines": 2
+  },
+  {
+   "path": "checks/rooms30/gallery-before.jpg",
+   "sha256": "1484b8193235324437bd4b42b65c989ab3a852537f2bf39799917033686c0e64",
+   "evidence": "directory-pattern",
+   "script": [
+    "checks/rooms30.mjs:100"
+   ],
+   "review": [
+    "interior-facade"
+   ],
+   "ocrLines": 2
+  },
+  {
+   "path": "checks/rooms30/mart-after.jpg",
+   "sha256": "3bd5d6ccfb132e1ce9bafb0b82d11a5bac1badc695a826c3ac832891f69b6bf5",
+   "evidence": "directory-pattern",
+   "script": [
+    "checks/rooms30.mjs:100"
+   ],
+   "review": [
+    "interior-facade"
+   ],
+   "ocrLines": 2
+  },
+  {
+   "path": "checks/rooms30/mart-before.jpg",
+   "sha256": "1b25461e032675f0943faec63ff7fa7ebb663215d07aec3942c098a102285139",
+   "evidence": "directory-pattern",
+   "script": [
+    "checks/rooms30.mjs:100"
+   ],
+   "review": [
+    "interior-facade"
+   ],
+   "ocrLines": 2
+  },
+  {
+   "path": "checks/rooms30/stacks-after.jpg",
+   "sha256": "e899d43a0dee28397833819b7b600ab6bc21a84482cdc22c8e169a0e3b8ec0c4",
+   "evidence": "directory-pattern",
+   "script": [
+    "checks/rooms30.mjs:100"
+   ],
+   "review": [
+    "interior-facade"
+   ],
+   "ocrLines": 1
+  },
+  {
+   "path": "checks/rooms30/stacks-before.jpg",
+   "sha256": "71978ff6b9e84a2cb4aadfa61fe2cbe381740a537ab795dae18b40fe93dfa28d",
+   "evidence": "directory-pattern",
+   "script": [
+    "checks/rooms30.mjs:100"
+   ],
+   "review": [
+    "interior-facade"
+   ],
+   "ocrLines": 3
+  },
+  {
+   "path": "checks/rooms30/study-after.jpg",
+   "sha256": "502b1c63d8386c59aff98183ee0e48379936c817a6551ea5d97fa522c4ec5973",
+   "evidence": "directory-pattern",
+   "script": [
+    "checks/rooms30.mjs:100"
+   ],
+   "review": [
+    "interior-facade"
+   ],
+   "ocrLines": 2
+  },
+  {
+   "path": "checks/rooms30/study-before.jpg",
+   "sha256": "96577b860b8bccb3daba2fcbd97928156c4d2e6c22b662f7d9c454e80a34bdce",
+   "evidence": "directory-pattern",
+   "script": [
+    "checks/rooms30.mjs:100"
+   ],
+   "review": [
+    "interior-facade"
+   ],
+   "ocrLines": 5
+  },
+  {
+   "path": "checks/rooms30/tea-after.jpg",
+   "sha256": "1399324fe077e2198682a635019dc1573fb1b9e1798a6e8bc72c8907b748abc2",
+   "evidence": "directory-pattern",
+   "script": [
+    "checks/rooms30.mjs:100"
+   ],
+   "review": [
+    "interior-facade"
+   ],
+   "ocrLines": 2
+  },
+  {
+   "path": "checks/rooms30/tea-before.jpg",
+   "sha256": "840918ffda25ac69fbb603ef77e8a21614efad417e7321d1ff49f8064d0299a9",
+   "evidence": "directory-pattern",
+   "script": [
+    "checks/rooms30.mjs:100"
+   ],
+   "review": [
+    "interior-facade"
+   ],
+   "ocrLines": 1
+  },
+  {
+   "path": "checks/route22.jpg",
+   "sha256": "c329428ddf8e36269b661c8b6a6c3951d4fdb080c308a3de13634298cbf1d01d",
+   "evidence": "filename",
+   "script": [
+    "checks/campus22.mjs:105"
+   ],
+   "review": [
+    "ui-photo",
+    "map-panel"
+   ],
+   "ocrLines": 3
+  },
+  {
+   "path": "checks/running22.jpg",
+   "sha256": "e8125169112b38b1769c65803d9dad921b5878b9952a4f889cda81dd8a006684",
+   "evidence": "filename",
+   "script": [
+    "checks/campus22.mjs:109"
+   ],
+   "review": [
+    "ui-photo"
+   ],
+   "ocrLines": 12
+  },
+  {
+   "path": "checks/settings-touch23.jpg",
+   "sha256": "315a3190ec16b805bac9083527624c534a8a9d703f6705787eceba4024cb2ace",
+   "evidence": "filename",
+   "script": [
+    "checks/lighting23.mjs:133"
+   ],
+   "review": [
+    "ui-photo"
+   ],
+   "ocrLines": 24
+  },
+  {
+   "path": "checks/shop22.jpg",
+   "sha256": "16681d92736b0155924a4b7dae33b9f9288f0c52cb691516cecabdc34b94bee4",
+   "evidence": "filename",
+   "script": [
+    "checks/campus22.mjs:86"
+   ],
+   "review": [
+    "ui-photo"
+   ],
+   "ocrLines": 18
+  },
+  {
+   "path": "checks/shuttle-touch22.jpg",
+   "sha256": "8a2f7860103211c830b1a2dc01f028619d5cc91c043646f244dd7c849a6fa29a",
+   "evidence": "filename",
+   "script": [
+    "checks/shuttle22.mjs:80"
+   ],
+   "review": [
+    "ui-photo"
+   ],
+   "ocrLines": 9
+  },
+  {
+   "path": "checks/shuttle22.jpg",
+   "sha256": "949004318f8633016ea79c041d14b3c2fd904f90a6f7df9eec8a0513ded14c2b",
+   "evidence": "filename",
+   "script": [
+    "checks/shuttle22.mjs:74"
+   ],
+   "review": [
+    "ui-photo"
+   ],
+   "ocrLines": 8
+  },
+  {
+   "path": "checks/signs23/canteen.jpg",
+   "sha256": "b165efa38e7ddb802af9da41af3f2ba2e1b686d19d3368a1544f92e498c40d15",
+   "evidence": "directory-pattern",
+   "script": [
+    "checks/signs23.mjs:61"
+   ],
+   "review": [
+    "interior-facade",
+    "campus"
+   ],
+   "ocrLines": 2
+  },
+  {
+   "path": "checks/signs23/dial-low.jpg",
+   "sha256": "5f205025be293818c444819e3f45c869544a28162b7005eec6a1bebdcf807e3a",
+   "evidence": "directory-pattern",
+   "script": [
+    "checks/signs23.mjs:61"
+   ],
+   "review": [
+    "dial",
+    "campus"
+   ],
+   "ocrLines": 1
+  },
+  {
+   "path": "checks/signs23/dial.jpg",
+   "sha256": "df04b58f215f56ca9cbc3b11c41ec4c9ed93412089115924bf05011b129349b4",
+   "evidence": "directory-pattern",
+   "script": [
+    "checks/signs23.mjs:61"
+   ],
+   "review": [
+    "dial",
+    "campus"
+   ],
+   "ocrLines": 1
+  },
+  {
+   "path": "checks/signs23/gate-night.jpg",
+   "sha256": "fd4006feffd250259116a9734e4e2e84f75465341c262f278e606346ec735ab0",
+   "evidence": "directory-pattern",
+   "script": [
+    "checks/signs23.mjs:61"
+   ],
+   "review": [
+    "gate-inscription",
+    "campus"
+   ],
+   "ocrLines": 2
+  },
+  {
+   "path": "checks/signs23/gate-side.jpg",
+   "sha256": "09fa1a78060059ad1fa5e175fb9b69add04fd5cc24d5806453a04549758864c0",
+   "evidence": "directory-pattern",
+   "script": [
+    "checks/signs23.mjs:61"
+   ],
+   "review": [
+    "gate-inscription",
+    "campus"
+   ],
+   "ocrLines": 0
+  },
+  {
+   "path": "checks/signs23/gate.jpg",
+   "sha256": "44998a9561fe4d718d9ddde4fccbabbb00c1cbf913a183eb3cd75cbd802357ab",
+   "evidence": "directory-pattern",
+   "script": [
+    "checks/signs23.mjs:61"
+   ],
+   "review": [
+    "gate-inscription",
+    "campus"
+   ],
+   "ocrLines": 2
+  },
+  {
+   "path": "checks/signs23/hall.jpg",
+   "sha256": "0c49e2c835d875ce34d31c1ea9e07514482f100f4f802d11c7bdf28157c8dfbc",
+   "evidence": "directory-pattern",
+   "script": [
+    "checks/signs23.mjs:61"
+   ],
+   "review": [
+    "interior-facade",
+    "campus"
+   ],
+   "ocrLines": 1
+  },
+  {
+   "path": "checks/signs23/library-night.jpg",
+   "sha256": "aee66cb43275a408d9b67a0049ba2f02e65b1713c99951cc0e827df05c96f0e3",
+   "evidence": "directory-pattern",
+   "script": [
+    "checks/signs23.mjs:61"
+   ],
+   "review": [
+    "library-sign",
+    "campus"
+   ],
+   "ocrLines": 1
+  },
+  {
+   "path": "checks/signs23/library.jpg",
+   "sha256": "9a02aed9d0afcd3090ad3f9268a26405ffa2a3fe3174ebf4655b9b7b78fdd043",
+   "evidence": "directory-pattern",
+   "script": [
+    "checks/signs23.mjs:61"
+   ],
+   "review": [
+    "library-sign",
+    "campus"
+   ],
+   "ocrLines": 1
+  },
+  {
+   "path": "checks/signs23/tower-rain.jpg",
+   "sha256": "adf4d5b240f5409737886131f5eee0d1b9746ddde570ae8b6990b5a0ffec3b65",
+   "evidence": "directory-pattern",
+   "script": [
+    "checks/signs23.mjs:61"
+   ],
+   "review": [
+    "tower-inscription",
+    "campus"
+   ],
+   "ocrLines": 0
+  },
+  {
+   "path": "checks/signs23/tower.jpg",
+   "sha256": "1b68753374abf064bf25b204010fcf34aea9bc4b8658a392ab47e2baaee262e5",
+   "evidence": "directory-pattern",
+   "script": [
+    "checks/signs23.mjs:61"
+   ],
+   "review": [
+    "tower-inscription",
+    "campus"
+   ],
+   "ocrLines": 1
+  },
+  {
+   "path": "checks/stacks.jpg",
+   "sha256": "91c703f5144ed0903b3f570d4d39a1b393eeb516120502c1739dd21ba07824ad",
+   "evidence": "filename",
+   "script": [
+    "checks/day22.mjs:109"
+   ],
+   "review": [
+    "ui-photo",
+    "interior-facade"
+   ],
+   "ocrLines": 7
+  },
+  {
+   "path": "checks/start25.jpg",
+   "sha256": "1b66eebe7bcb30cd2704449e612e55d5ad1ac82f823045ae34d9b82af055e2a6",
+   "evidence": "filename",
+   "script": [
+    "checks/together25.mjs:76"
+   ],
+   "review": [
+    "ui-photo",
+    "lobby-art"
+   ],
+   "ocrLines": 18
+  },
+  {
+   "path": "checks/store-touch22.jpg",
+   "sha256": "3deb93fc17da3576ad1023de9310d2e9f7cea3100721ed38655634a419a3c851",
+   "evidence": "filename",
+   "script": [
+    "checks/campus22.mjs:95"
+   ],
+   "review": [
+    "ui-photo"
+   ],
+   "ocrLines": 11
+  },
+  {
+   "path": "checks/study22.jpg",
+   "sha256": "41010a94f379ceb68947a243d39d4598826d736717d77cfe5f355b197a6bc911",
+   "evidence": "filename",
+   "script": [
+    "checks/campus22.mjs:119"
+   ],
+   "review": [
+    "ui-photo",
+    "interior-facade"
+   ],
+   "ocrLines": 7
+  },
+  {
+   "path": "checks/tea-store26.jpg",
+   "sha256": "bb5451f2fdb270697adcb2dabdfabbd8cc3df91a0d7cc3e57429a0d89e6acc7c",
+   "evidence": "parameter",
+   "script": [
+    "checks/living26.mjs:137"
+   ],
+   "review": [
+    "ui-photo"
+   ],
+   "ocrLines": 13
+  },
+  {
+   "path": "checks/tea26.jpg",
+   "sha256": "7ffedd5732ad85853899d9aa9db7dd0ea855daa8bb736c21b6525b728927178a",
+   "evidence": "parameter",
+   "script": [
+    "checks/living26.mjs:133"
+   ],
+   "review": [
+    "ui-photo",
+    "interior-facade"
+   ],
+   "ocrLines": 3
+  },
+  {
+   "path": "checks/terrain28/gate-0.jpg",
+   "sha256": "f7fc619f97b8387825fec8978f581bec4c500a01c5caa8c70e16ea6b4e9324f8",
+   "evidence": "directory-pattern",
+   "script": [
+    "checks/terrain28.mjs:93"
+   ],
+   "review": [
+    "gate-inscription",
+    "campus"
+   ],
+   "ocrLines": 2
+  },
+  {
+   "path": "checks/terrain28/gate-1.jpg",
+   "sha256": "419f32e2d5ca220c4fe3cc074784ae3a709bcbff76d8cf27ada7da1dfa492475",
+   "evidence": "directory-pattern",
+   "script": [
+    "checks/terrain28.mjs:93"
+   ],
+   "review": [
+    "gate-inscription",
+    "campus"
+   ],
+   "ocrLines": 2
+  },
+  {
+   "path": "checks/terrain28/gate-2.jpg",
+   "sha256": "57caf5c9f4de1b10157bb67e966e3c29923810d48d20528789d9f7b97b7e103b",
+   "evidence": "directory-pattern",
+   "script": [
+    "checks/terrain28.mjs:93"
+   ],
+   "review": [
+    "gate-inscription",
+    "campus"
+   ],
+   "ocrLines": 2
+  },
+  {
+   "path": "checks/terrain28/lawn-0.jpg",
+   "sha256": "7689cd328ed94119e7f17b89370ced86f9f6152a1759690439e2d39bf0c579cb",
+   "evidence": "directory-pattern",
+   "script": [
+    "checks/terrain28.mjs:93"
+   ],
+   "review": [
+    "campus"
+   ],
+   "ocrLines": 0
+  },
+  {
+   "path": "checks/terrain28/lawn-1.jpg",
+   "sha256": "2bda43464bb50421921bedcbee6e34dd69a1ee1d51c9f4b58edbf2a08ad6be0d",
+   "evidence": "directory-pattern",
+   "script": [
+    "checks/terrain28.mjs:93"
+   ],
+   "review": [
+    "campus"
+   ],
+   "ocrLines": 0
+  },
+  {
+   "path": "checks/terrain28/lawn-2.jpg",
+   "sha256": "cdfdb4aecaf8db6683ed764e9b5c36826dcc4c8656888d4a72b0ad1310974cb4",
+   "evidence": "directory-pattern",
+   "script": [
+    "checks/terrain28.mjs:93"
+   ],
+   "review": [
+    "campus"
+   ],
+   "ocrLines": 0
+  },
+  {
+   "path": "checks/terrain28/library-0.jpg",
+   "sha256": "ba6b6c0e89dd19a29a11ed7fc877a3add4e3b12336d351265ee847674429f085",
+   "evidence": "directory-pattern",
+   "script": [
+    "checks/terrain28.mjs:93"
+   ],
+   "review": [
+    "library-sign",
+    "campus"
+   ],
+   "ocrLines": 1
+  },
+  {
+   "path": "checks/terrain28/library-1.jpg",
+   "sha256": "b365a6ad674ed1c227f2bdb912e4f29f69f1d734aeb24d83c673e1498c0cfb92",
+   "evidence": "directory-pattern",
+   "script": [
+    "checks/terrain28.mjs:93"
+   ],
+   "review": [
+    "library-sign",
+    "campus"
+   ],
+   "ocrLines": 0
+  },
+  {
+   "path": "checks/terrain28/library-2.jpg",
+   "sha256": "f5e2ebd6d70c1330e69af7a1f4ca1a4692267e5a674637aaf5b75dce1022a80a",
+   "evidence": "directory-pattern",
+   "script": [
+    "checks/terrain28.mjs:93"
+   ],
+   "review": [
+    "library-sign",
+    "campus"
+   ],
+   "ocrLines": 0
+  },
+  {
+   "path": "checks/terrain28/low-0.jpg",
+   "sha256": "12092d045b3d7bd5cc14390a2c2815c8afaee5d2c878e81f24aa11d00ebe0832",
+   "evidence": "directory-pattern",
+   "script": [
+    "checks/terrain28.mjs:93"
+   ],
+   "review": [
+    "campus"
+   ],
+   "ocrLines": 0
+  },
+  {
+   "path": "checks/terrain28/low-1.jpg",
+   "sha256": "fbd3ccfcd648ebf78ebc7cdd9bd39763fad9ff91c2cdf26af195764d9547ab28",
+   "evidence": "directory-pattern",
+   "script": [
+    "checks/terrain28.mjs:93"
+   ],
+   "review": [
+    "campus"
+   ],
+   "ocrLines": 0
+  },
+  {
+   "path": "checks/terrain28/low-2.jpg",
+   "sha256": "44c1d6202673b8ed6867015e80de1482234d1a6931f3c6509101d43697a347ca",
+   "evidence": "directory-pattern",
+   "script": [
+    "checks/terrain28.mjs:93"
+   ],
+   "review": [
+    "campus"
+   ],
+   "ocrLines": 0
+  },
+  {
+   "path": "checks/terrain28/night-0.jpg",
+   "sha256": "6e72e37512221eb0cfef8e710fb9c4d2dd496e081bef4528abf2e4e87a6a272c",
+   "evidence": "directory-pattern",
+   "script": [
+    "checks/terrain28.mjs:93"
+   ],
+   "review": [
+    "campus"
+   ],
+   "ocrLines": 0
+  },
+  {
+   "path": "checks/terrain28/night-1.jpg",
+   "sha256": "808746e81533918dbaaea7bd65cfacdb05b0441376ddfe8e64ba5f46dd007279",
+   "evidence": "directory-pattern",
+   "script": [
+    "checks/terrain28.mjs:93"
+   ],
+   "review": [
+    "campus"
+   ],
+   "ocrLines": 0
+  },
+  {
+   "path": "checks/terrain28/night-2.jpg",
+   "sha256": "054ec5087acd2b3f3b2d4d22f1b5bcbb3addf25da586e3ccc419706f0163a2c9",
+   "evidence": "directory-pattern",
+   "script": [
+    "checks/terrain28.mjs:93"
+   ],
+   "review": [
+    "campus"
+   ],
+   "ocrLines": 0
+  },
+  {
+   "path": "checks/terrain28/plaza-0.jpg",
+   "sha256": "183cd25f082822572d0919e96e75d9929725234c33f0481bfc4ac8811b7c5991",
+   "evidence": "directory-pattern",
+   "script": [
+    "checks/terrain28.mjs:93"
+   ],
+   "review": [
+    "campus"
+   ],
+   "ocrLines": 0
+  },
+  {
+   "path": "checks/terrain28/plaza-1.jpg",
+   "sha256": "4b4d0bb589fb3538986c4d38fe1f051f2c32087d436595a249382a7112b86136",
+   "evidence": "directory-pattern",
+   "script": [
+    "checks/terrain28.mjs:93"
+   ],
+   "review": [
+    "campus"
+   ],
+   "ocrLines": 0
+  },
+  {
+   "path": "checks/terrain28/plaza-2.jpg",
+   "sha256": "7dcb67e391e7380d1687b5224526a8355c94cda6d59bfcf1d21b473af2a00809",
+   "evidence": "directory-pattern",
+   "script": [
+    "checks/terrain28.mjs:93"
+   ],
+   "review": [
+    "campus"
+   ],
+   "ocrLines": 0
+  },
+  {
+   "path": "checks/terrain28/road-0.jpg",
+   "sha256": "37d72998c22bd733c337aba01f69197db44be9a3e0e990b76b4703ee0ce47c23",
+   "evidence": "directory-pattern",
+   "script": [
+    "checks/terrain28.mjs:93"
+   ],
+   "review": [
+    "campus"
+   ],
+   "ocrLines": 0
+  },
+  {
+   "path": "checks/terrain28/road-1.jpg",
+   "sha256": "a9510b39980e92e75e9f52f814b1e6ad0240c593801292be6496f13fac85f866",
+   "evidence": "directory-pattern",
+   "script": [
+    "checks/terrain28.mjs:93"
+   ],
+   "review": [
+    "campus"
+   ],
+   "ocrLines": 0
+  },
+  {
+   "path": "checks/terrain28/road-2.jpg",
+   "sha256": "1fa101def92586f194152a748b3325847580a261d6d0a82d1e50527f8055daf7",
+   "evidence": "directory-pattern",
+   "script": [
+    "checks/terrain28.mjs:93"
+   ],
+   "review": [
+    "campus"
+   ],
+   "ocrLines": 0
+  },
+  {
+   "path": "checks/today-touch26.jpg",
+   "sha256": "8123844544664e39044a8733eece38b422ce833c0d6a5263389f27e7af40940c",
+   "evidence": "filename",
+   "script": [
+    "checks/living26.mjs:182"
+   ],
+   "review": [
+    "ui-photo"
+   ],
+   "ocrLines": 20
+  },
+  {
+   "path": "checks/today26.jpg",
+   "sha256": "de89d19618db8dab956a629626c8b675db69b296208bbb36616c1703560c15ef",
+   "evidence": "filename",
+   "script": [
+    "checks/living26.mjs:106"
+   ],
+   "review": [
+    "ui-photo"
+   ],
+   "ocrLines": 20
+  },
+  {
+   "path": "checks/together24.jpg",
+   "sha256": "7fe162eb1650082ea81f4eff8b50c792ef112965e0cff87b429a5b920c10b7fb",
+   "evidence": "filename",
+   "script": [
+    "checks/social24.mjs:113"
+   ],
+   "review": [
+    "ui-photo"
+   ],
+   "ocrLines": 6
+  },
+  {
+   "path": "checks/touch25.jpg",
+   "sha256": "68e1c7d6b89fc5bbe5ea6e035a616325b7c22a9b7c7ccc27a4deaed8deddcbf8",
+   "evidence": "filename",
+   "script": [
+    "checks/together25.mjs:92"
+   ],
+   "review": [
+    "ui-photo",
+    "lobby-art"
+   ],
+   "ocrLines": 13
+  },
+  {
+   "path": "checks/tray22.jpg",
+   "sha256": "58318b790644f281d5c8c978e895ddc946255cd1399a0b3b68c8956736e3d35c",
+   "evidence": "filename",
+   "script": [
+    "checks/campus22.mjs:112"
+   ],
+   "review": [
+    "ui-photo",
+    "interior-facade"
+   ],
+   "ocrLines": 14
+  },
+  {
+   "path": "checks/umbrella22.jpg",
+   "sha256": "c81d7aa1a4c74bd80061a066cd85e4e5143ef880b197f447fe3adaf2c7dba4f1",
+   "evidence": "filename",
+   "script": [
+    "checks/campus22.mjs:92"
+   ],
+   "review": [
+    "ui-photo",
+    "library-sign"
+   ],
+   "ocrLines": 18
+  },
+  {
+   "path": "checks/walk24.jpg",
+   "sha256": "e1e6e51d4dd06dfb4317d4ca4f31b22afcc9b48d482f57cdd98816a65bf2ec7f",
+   "evidence": "filename",
+   "script": [
+    "checks/social24.mjs:147"
+   ],
+   "review": [
+    "ui-photo",
+    "library-sign"
+   ],
+   "ocrLines": 9
+  },
+  {
+   "path": "checks/world.jpg",
+   "sha256": "6e7dfcdd83be20f40ecef9e5924f4644620f0964b1813fc7ce24de57b67c8ebf",
+   "evidence": "filename",
+   "script": [
+    "checks/browser.mjs:63"
+   ],
+   "review": [
+    "ui-photo",
+    "library-sign"
+   ],
+   "ocrLines": 15
+  }
+ ]
+}

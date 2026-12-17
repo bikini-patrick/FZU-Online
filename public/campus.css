@@ -1,0 +1,34 @@
+.modes {grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.modes button {display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;min-height:79px}
+.modes button span{height:26px;width:29px}
+.modes button:nth-child(4) span{background:#ece3ff;color:#684cb8}
+.modes button b{white-space:nowrap}
+#modal.campus22{width:min(490px,94vw);background:linear-gradient(152deg,#f2f9f5,#fffdf7 45%)}
+#content .deskTabs22{display:flex;background:#e5eee8;border-radius:12px;padding:4px;gap:3px;margin-bottom:16px}
+#content .deskTabs22 button{flex:auto;border-radius:9px;font-size:13px;padding:10px 4px;background:none;color:#45675c}
+#content .deskTabs22 button.chosen{background:#14655d;color:white}
+.terminal22 .line{gap:10px}
+.terminal22 .line small,.card22 small,.stamps22 small{display:block;font-size:12px;color:#526976;font-weight:500;margin-top:5px}
+.terminal22 .line button{flex:none;white-space:nowrap;padding:8px 12px}
+.terminal22 .line .primary{width:auto;min-height:38px;height:auto;margin:0;font-size:14px}
+.card22{color:#f6ffe9;background:linear-gradient(120deg,#0c5250,#278675);padding:18px;border-radius:15px}
+.card22 b{font-size:19px}
+.card22 small{color:#ddf8ea}
+.stamps22{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.stamps22 article{padding:12px;border:2px dashed #cdcec0;border-radius:12px;position:relative;overflow:hidden;background:#faf7ee}
+.stamps22 i{font-size:10px;display:block;letter-spacing:2px;margin-bottom:6px}
+.stamps22 .printed{border-color:#479b7f;background:#dff3e4}
+.stamps22 .printed:after{content:'已盖章';transform:rotate(-18deg);position:absolute;right:5px;top:9px;font-weight:bold;font-size:12px;color:#b64621;border:2px solid;padding:1px 5px;border-radius:7px;background:#fffbe1}
+#stamp22{position:fixed;z-index:10;pointer-events:none;left:50%;top:26%;border:4px double #b23d21;background:#fff4d8f5;font-size:18px;padding:13px 18px;color:#a9391f;border-radius:12px;font-weight:900;white-space:nowrap;transform:translateX(-50%) rotate(-9deg);animation:ink22 .28s ease-out}
+@keyframes ink22{from{opacity:0;transform:translateX(-50%) scale(1.65) rotate(-18deg)}}
+#content .wheel22{margin:auto;width:min(320px,78vw,64dvh);aspect-ratio:1;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:5px;background:#e2efe7;border-radius:48%;padding:5px}
+.wheel22 button,.wheel22 span{display:flex;justify-content:center;align-items:center;flex-direction:column;background:#fff;border-radius:50%;box-shadow:0 2px 9px #163d3825;gap:3px}
+.wheel22 span{grid-area:2/2;color:white;font-weight:bold;background:#206459}
+.wheel22 b{font-size:clamp(19px,6vmin,32px)}
+.wheel22 small{font-size:clamp(10px,2.8vmin,13px)}
+#content .wheel22 button:hover{background:#ffea99;transform:translateY(-2px)}
+#content .terminalLink{display:flex;border-radius:12px;padding:11px 14px;justify-content:space-between;background:#f9ebcb;color:#825317;font-size:14px;width:100%;margin-top:13px}
+#content .terminalLink:after{content:'↗'}
+@media(max-width:420px){.modes button b{font-size:12px}#content .deskTabs22 button{font-size:12px}#modal.campus22{padding:16px 13px}.terminal22 .line{font-size:13px}#content .terminalLink{font-size:12px}}
+@media(max-height:480px){.modes button{min-height:72px}#modal.campus22{padding:13px 18px}#content .wheel22{width:min(230px,66dvh)}#modal.campus22 .modalTop{margin-bottom:6px}}
+

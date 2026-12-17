@@ -1,0 +1,81 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>旗山光影 · Ultra+ 近景实测</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#182f2b;background:#f5f6f1;font:15px/1.6 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}main{max-width:1280px;margin:auto;padding:0 3vw 24px}
+header,footer,section,.bar,nav{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}header,footer{padding:18px 0;font-size:14px}header{border-bottom:1px solid #d5dcd2}
+b{font-weight:680}a{color:#126250;text-underline-offset:4px}h1{font-size:clamp(23px,3vw,34px);margin:0;letter-spacing:.02em}p{color:#536661;margin:4px 0;overflow-wrap:anywhere}section{margin:20px 0 14px}
+button{cursor:pointer;font:inherit;color:#27423d;background:transparent;border:1px solid #bdccc4;padding:6px 14px;border-radius:24px}button[aria-pressed=true]{background:#11473f;border-color:#11473f;color:white}
+#stage{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:12px;background:#243832;--pct:50%;isolation:isolate}
+#stage img,#stage input{position:absolute;inset:0;width:100%;height:100%}#base{clip-path:inset(0 calc(100% - var(--pct)) 0 0)}
+#stage input{margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}#stage:focus-within,button:focus-visible{outline:3px solid #c98b27;outline-offset:2px}
+#rule{position:absolute;left:var(--pct);height:100%;width:2px;transform:translateX(-50%);background:white;box-shadow:0 0 5px #0007}
+#rule:after{content:"↔";background:white;color:#152f27;border-radius:100%;position:absolute;top:50%;transform:translate(-50%,-50%);font:600 19px/40px system-ui;width:40px;text-align:center;box-shadow:0 2px 8px #0004}
+.tag{position:absolute;top:14px;left:14px;background:#082620de;color:white;padding:4px 12px;border-radius:20px;font-size:13px}
+#r{left:auto;right:14px}#bar{margin-top:12px}.bar nav{font-size:13px;gap:14px} #tabs{display:grid;grid-template-columns:repeat(4,1fr);margin:14px 0 18px}
+#tabs button{display:flex;align-items:center;gap:12px;border-radius:10px;text-align:left;min-width:0;padding:5px;line-height:1.45}
+#tabs img{display:block;width:38%;aspect-ratio:1.6;object-fit:cover;border-radius:6px}#tabs small{display:block;opacity:.85}
+article{padding:14px 0 20px;border-block:1px solid #d5dcd2;font-size:14px}
+dl{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 12px}
+dt{color:#536661;font-size:13px}dd{margin:0;font-size:24px;font-weight:650;color:#164b40}summary{cursor:pointer;margin-top:12px}
+@media(max-width:780px){body{font-size:14px}main{padding-inline:12px}header,footer{font-size:12px}#tabs,dl{grid-template-columns:repeat(2,1fr)}#tabs button{gap:7px;font-size:13px}#tabs small{font-size:11px}button{padding:5px 10px}.tag{top:8px;left:8px;font-size:11px;padding:2px 7px}#r{right:8px}#rule:after{width:30px;line-height:30px}nav{gap:6px}section{margin:14px 0 10px}dd{font-size:21px}}
+</style>
+<main>
+<header><b>福大 Online　/　V3.3</b><a href="../comparison33/index.html">全校园画质与帧率 ↗</a></header>
+<section><div><h1>Ultra+ 近景光照</h1><p>拖动分界线，比较同一机位的两档烘焙光照。</p></div>
+<nav id="modes" aria-label="对比方式"><button data-mode="100">Ultra</button><button data-mode="50">滑动对比</button><button data-mode="0">Ultra+</button><button data-mode="-1">差异 ×12</button></nav></section>
+<div id="stage">
+<img id="plus" alt="Ultra+"><img id="base" alt="Ultra">
+<span class="tag" id="l">Ultra</span><span class="tag" id="r">Ultra+</span>
+<div id="rule"></div><input id="slide" type="range" min="0" max="100" value="50" aria-label="Ultra 画面占比">
+</div>
+<div class="bar" id="bar"><b id="label" aria-live="polite"></b>
+<nav><a id="ultraLink">Ultra 原图</a><a id="plusLink">Ultra+ 原图</a></nav></div>
+<nav id="tabs" aria-label="实测机位"><button data-view="0"><img src="library-plus.png" alt=""><span><b>图书馆</b><small>门廊与大台阶</small></span></button><button data-view="1"><img src="dial-plus.png" alt=""><span><b>日晷</b><small>晷面与石座</small></span></button><button data-view="2"><img src="canteen-plus.png" alt=""><span><b>紫荆园食堂</b><small>立柱与挑檐</small></span></button><button data-view="3"><img src="dorm-plus.png" alt=""><span><b>64 号楼</b><small>外墙与窗沿</small></span></button></nav>
+<article>
+<dl>
+<div><dt>像素变化占比</dt><dd id="rate"></dd></div>
+<div><dt>本地标贴图覆盖面积比</dt><dd id="area"></dd></div>
+<div><dt>附近已加载光照图</dt><dd id="count"></dd></div>
+<div><dt>附近资源文件合计</dt><dd id="amount"></dd></div>
+</dl>
+<p id="caption"></p>
+<p>任一 RGB 通道变化超过 2 / 255 的像素计入统计。差异图将每个像素的最大通道差乘以 12 后显示为灰度，越亮表示变化越大。占比和面积比都不代表画质评分。</p>
+<details><summary>如何测量</summary>
+<p>两侧均使用同一版游戏、极致画质、晴天、相同相机和固定动画时刻，保留招牌与后处理，隐藏角色与操作界面。浏览器直接导出 1440 × 810 无损 PNG。切回 Ultra 后，四处画面均逐像素复核。</p>
+<p>Ultra 采用多处共用的 4K 烘焙图集。Ultra+ 临近时换用独立 2K 光照贴图，最多同时保留两张。面积比为本地标接收面的 UV 纹素面积之和相对原共用图集的倍数。文件大小只计相应光照图和 UV 数据，不代表显存开销。</p>
+<p>Chrome 159.0.8154.59 · WebGL 2 · ANGLE (0x00006766, Glenfly Arise1020 (0x00003D02) Direct3D11 vs_5_0 ps_5_0, D3D11)</p>
+</details></article>
+<footer><span>福州大学旗山校区 · 本地实测</span><a href="measurements.json">机位与校验数据</a></footer>
+</main>
+<script>
+const cards=[{"id":"library","label":"图书馆","detail":"门廊与大台阶","time":"11:15","eye":[247.74,132,3.15,-3.012,0.145],"hour":11.25,"imgs":["library-ultra.png","library-plus.png","library-diff.png"],"area":"1.37","rate":"30.94","max":50,"resident":"日晷、图书馆","amount":"3.06","count":2},{"id":"dial","label":"日晷","detail":"晷面与石座","time":"14:30","eye":[291.13,137.04,3.16,2.986,-0.263],"hour":14.5,"imgs":["dial-ultra.png","dial-plus.png","dial-diff.png"],"area":"3.58","rate":"5.45","max":39,"resident":"日晷、图书馆","amount":"3.06","count":2},{"id":"canteen","label":"紫荆园食堂","detail":"立柱与挑檐","time":"09:30","eye":[-393,-618,3.7,1.18,0.246],"hour":9.5,"imgs":["canteen-ultra.png","canteen-plus.png","canteen-diff.png"],"area":"21.01","rate":"12.64","max":108,"resident":"紫荆园食堂、64 号楼","amount":"2.82","count":2},{"id":"dorm","label":"64 号楼","detail":"外墙与窗沿","time":"09:00","eye":[-472,-683,7,-2.83,0.4],"hour":9,"imgs":["dorm-ultra.png","dorm-plus.png","dorm-diff.png"],"area":"8.94","rate":"8.71","max":58,"resident":"紫荆园食堂、64 号楼","amount":"2.82","count":2}],el=id=>document.getElementById(id)
+let index=0,mode=50
+function display(){
+  const p=cards[index],diff=mode<0
+  el('stage').style.setProperty('--pct',mode+'%')
+  el('plus').src=p.imgs[diff?2:1]
+  el('plus').alt=diff?'光照差异放大 12 倍':'Ultra+'
+  el('base').src=p.imgs[0]
+  el('base').hidden=el('slide').hidden=diff
+  el('slide').value=diff?50:mode
+  el('l').hidden=diff||mode<25
+  el('r').hidden=mode>75
+  el('r').textContent=diff?'差异 ×12':'Ultra+'
+  el('rule').hidden=mode<=0||mode===100
+  el('label').textContent=p.label+' · '+p.detail+'　'+p.time
+  el('ultraLink').href=p.imgs[0]
+  el('plusLink').href=p.imgs[1]
+  el('rate').textContent=p.rate+'%'
+  el('area').textContent=p.area+' ×'
+  el('count').textContent=p.count+' 张'
+  el('amount').textContent=p.amount+' MiB'
+  el('caption').textContent='该机位加载了'+p.resident+'的光照贴图。最大通道变化为 '+p.max+' / 255。'
+  document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.view===index))
+  document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.mode===(mode>0&&mode<100?50:mode)))
+}
+el('slide').oninput=e=>{mode=+e.target.value;display()}
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{mode=+b.dataset.mode;display()})
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{index=+b.dataset.view;display()})
+display()
+</script></html>

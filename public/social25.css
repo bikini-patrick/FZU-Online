@@ -1,0 +1,13 @@
+.near25{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:5px}
+.near25 .extra25{background:#fff7e8;color:#13504a;border-color:#b4ded7}
+.duos25{max-height: min(32dvh,285px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;margin:0 0 8px}
+.duos25 section+section{border-top:1px solid #b9d9cd;padding-top:8px;margin-top:8px}
+.peer25{display:flex;align-items:center;gap:8px;font-size:13px;color:#14544e;margin-bottom:6px}
+.peer25::before{content:"";width:7px;height:7px;border-radius:100%;background:#248574}
+#content .choices25{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+#content .choices25 button{border-radius:10px;background:#fff;color:#185050;font-size:13px;padding:8px 1px;min-height:37px;line-height:1.15}
+#content .choices25 button.duo25-hand{background:#116559;color:#fff}
+#content .choices25 button.duo25-ride{background:#fff2d7;color:#804818}
+#content .choices25 button:hover,#content .choices25 button:focus-visible{background:#d5e7f7;color:#12629d}
+@media(max-width:450px){#content .choices25 button{font-size:12px}.social24 .peer25 strong{max-width:100%}.near25 strong{max-width:5.3em!important}}
+@media(max-height:500px){.duos25{max-height:135px}#content .choices25 button{font-size:12px;padding:5px 0;min-height:33px}.peer25{margin-bottom:4px}}

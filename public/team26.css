@@ -1,0 +1,21 @@
+#content .team26 h3{margin:10px 0 6px}
+.team26 section,.t26header,.t26controls{display:flex;gap:8px;align-items:center}
+.team26 section{background:#f2f7f8;border-radius:13px;margin:6px 0;padding:10px 11px}
+.team26 section>div{flex:1;min-width:0;overflow-wrap:anywhere}
+.team26 b{font-size:14px;color:#143f48}
+.team26 em{margin-left:6px;color:#916012;font-size:12px;font-weight:700;font-style:normal}
+.team26 small{display:block;color:#476073;font-size:12px;line-height:1.54}
+.team26 section div small{margin-top:3px}
+.team26 section>small,.team26 button{flex-shrink:0}
+#content .team26 button{border-radius:10px;min-height:36px;padding:6px 12px;white-space:nowrap;font-size:13px;font-weight:700}
+#content .team26 .t26main{color:white;background:#116559}
+#content .team26 .t26muted{color:#375769;background:#fff;border:1px solid #d4e0e4}
+#content .team26 .t26exit{color:#992f1d;background:#ffefe9}
+#content .team26 button:hover,#content .team26 button:focus-visible{outline:2px solid #55b4bd;outline-offset:1px}
+.team26 progress{display:block;width:100%;height:6px;margin-top:6px;accent-color:#117c66}
+.t26header{flex-wrap:wrap;background:#e6f6ef;border-radius:12px;padding:11px}
+.t26header small{margin-left:auto;color:#125e52;font-variant-numeric:tabular-nums}
+.t26controls{margin:12px 0 7px}
+.t26controls button{flex:1}
+@media(max-width:380px),(max-height:480px){.team26 section{padding:6px 8px}.team26 small{font-size:11px}#content .team26 button{padding:6px 8px}}
+

@@ -1,0 +1,61 @@
+#portraits24 {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:9px;
+  margin-top:14px;
+  --portrait-height:74px;
+}
+#portraits24 button {
+  position:relative;
+  height:var(--portrait-height);
+  border:2px solid #dfe9f0;
+  border-radius:14px;
+  background:linear-gradient(115deg,#ecf4f8,#fff 82%);
+  justify-content:space-between;
+  padding:0 10px 0 6px;
+  gap:3px;
+  overflow:hidden;
+  font-size:15px;
+}
+#portraits24 button[aria-pressed=true] {
+  color:#086eb4;
+  border-color:var(--blue);
+  background:linear-gradient(115deg,#ceebff,#f2faff 85%);
+}
+#portraits24 button span {
+  display:grid;
+  place-items:center;
+  flex:none;
+  height:100%;
+  aspect-ratio:1;
+  overflow:hidden;
+  color:#6899b7;
+  background:radial-gradient(circle at 50% 64%,#fff9 57%,transparent 59%);
+  mask-image:linear-gradient(to right,transparent,black 6%,black 94%,transparent);
+}
+#portraits24 span svg {width:50%;height:50%}
+#portraits24 img:not([hidden]) + svg {display:none}
+#portraits24 img {height:100%;width:200%;max-width:none}
+#portraits24 [data-gender=male] img {transform:translateX(25%)}
+#portraits24 [data-gender=female] img {transform:translateX(-25%)}
+#portraits24 i {
+  flex:none;
+  display:grid;
+  place-items:center;
+  width:18px;
+  height:18px;
+  border:1.5px solid #c8d9e4;
+  border-radius:50%;
+  color:transparent;
+}
+#portraits24 [aria-pressed=true] i {background:var(--blue);border-color:var(--blue);color:white}
+#portraits24 i svg {width:14px;height:14px;stroke-width:3}
+@media(max-height:790px),(max-width:760px),(pointer:coarse) {
+  #portraits24 {--portrait-height:60px;margin-top:10px;gap:7px}
+  #portraits24 button {font-size:14px;padding-right:9px}
+}
+@media(max-width:360px),(max-height:490px) {
+  #portraits24 {--portrait-height:56px;margin-top:8px}
+  #portraits24 button {padding:0 6px 0 0;font-size:13px}
+  #portraits24 i {width:16px;height:16px}
+}

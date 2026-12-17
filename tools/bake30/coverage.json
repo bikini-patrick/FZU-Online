@@ -1,0 +1,537 @@
+{
+  "world": "3664a4d71f6c00d1708512ea420ce92d48b294c3cffd54dc8f96adc739f31736",
+  "originalBatches": 1012,
+  "originalFaces": 1387365,
+  "reusedLandmarks": {
+    "batches": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      1010
+    ],
+    "faces": 48320
+  },
+  "groups": {
+    "1": {
+      "name": "图书馆与钟楼",
+      "batches": 5,
+      "faces": 39264,
+      "landmarkBatches": 5,
+      "candidates": 0,
+      "receiverBatches": 0,
+      "receivers": 0,
+      "reason": "reuses V2.9 landmark atlas"
+    },
+    "2": {
+      "name": "嘉锡大道与东门",
+      "batches": 14,
+      "faces": 45515,
+      "landmarkBatches": 4,
+      "candidates": 715,
+      "receiverBatches": 6,
+      "receivers": 260,
+      "atlas": "east",
+      "flipped": 0
+    },
+    "3": {
+      "name": "晋江楼",
+      "batches": 5,
+      "faces": 65226,
+      "landmarkBatches": 5,
+      "candidates": 0,
+      "receiverBatches": 0,
+      "receivers": 0,
+      "reason": "reuses V2.9 landmark atlas"
+    },
+    "4": {
+      "name": "公共教学楼群",
+      "batches": 13,
+      "faces": 143486,
+      "landmarkBatches": 0,
+      "candidates": 56893,
+      "receiverBatches": 13,
+      "receivers": 12757,
+      "atlas": "east",
+      "flipped": 464
+    },
+    "5": {
+      "name": "院系与公共设施",
+      "batches": 29,
+      "faces": 40828,
+      "landmarkBatches": 0,
+      "candidates": 18016,
+      "receiverBatches": 29,
+      "receivers": 8958,
+      "atlas": "east",
+      "flipped": 391
+    },
+    "6": {
+      "name": "学生生活区",
+      "batches": 63,
+      "faces": 171284,
+      "landmarkBatches": 0,
+      "candidates": 86409,
+      "receiverBatches": 63,
+      "receivers": 45080,
+      "atlas": "west",
+      "flipped": 1990
+    },
+    "7": {
+      "name": "科技园",
+      "batches": 23,
+      "faces": 66468,
+      "landmarkBatches": 0,
+      "candidates": 32577,
+      "receiverBatches": 23,
+      "receivers": 9943,
+      "atlas": "east",
+      "flipped": 539
+    },
+    "8": {
+      "name": "田径场与球场",
+      "batches": 26,
+      "faces": 13694,
+      "landmarkBatches": 0,
+      "candidates": 922,
+      "receiverBatches": 20,
+      "receivers": 786,
+      "atlas": "east",
+      "flipped": 21
+    },
+    "9": {
+      "name": "校园路网与步道",
+      "batches": 316,
+      "faces": 236238,
+      "landmarkBatches": 0,
+      "candidates": 0,
+      "receiverBatches": 0,
+      "receivers": 0,
+      "reason": "road and footpath network"
+    },
+    "10": {
+      "name": "湖岸栈道",
+      "batches": 82,
+      "faces": 16282,
+      "landmarkBatches": 0,
+      "candidates": 634,
+      "receiverBatches": 4,
+      "receivers": 201,
+      "atlas": "east",
+      "flipped": 7
+    },
+    "11": {
+      "name": "长湾山与地形",
+      "batches": 69,
+      "faces": 15510,
+      "landmarkBatches": 0,
+      "candidates": 0,
+      "receiverBatches": 0,
+      "receivers": 0,
+      "reason": "terrain"
+    },
+    "13": {
+      "name": "地块与基座",
+      "batches": 272,
+      "faces": 6888,
+      "landmarkBatches": 0,
+      "candidates": 0,
+      "receiverBatches": 0,
+      "receivers": 0,
+      "reason": "map base"
+    },
+    "15": {
+      "name": "64号楼",
+      "batches": 4,
+      "faces": 136140,
+      "landmarkBatches": 0,
+      "candidates": 53809,
+      "receiverBatches": 4,
+      "receivers": 8041,
+      "atlas": "west",
+      "flipped": 311
+    },
+    "16": {
+      "name": "65号楼施工示意",
+      "batches": 6,
+      "faces": 9752,
+      "landmarkBatches": 0,
+      "candidates": 4654,
+      "receiverBatches": 6,
+      "receivers": 4138,
+      "atlas": "west",
+      "flipped": 203
+    },
+    "20": {
+      "name": "院系组团与邵武楼",
+      "batches": 45,
+      "faces": 207748,
+      "landmarkBatches": 0,
+      "candidates": 111878,
+      "receiverBatches": 45,
+      "receivers": 34095,
+      "atlas": "east",
+      "flipped": 3566
+    },
+    "21": {
+      "name": "生活区餐厅与桃李园",
+      "batches": 10,
+      "faces": 56508,
+      "landmarkBatches": 0,
+      "candidates": 19918,
+      "receiverBatches": 10,
+      "receivers": 9741,
+      "atlas": "west",
+      "flipped": 338
+    },
+    "18": {
+      "name": "花境与街道小品",
+      "batches": 28,
+      "faces": 47226,
+      "landmarkBatches": 0,
+      "candidates": 0,
+      "receiverBatches": 0,
+      "receivers": 0,
+      "reason": "flowerbeds and street furniture"
+    },
+    "19": {
+      "name": "日晷",
+      "batches": 1,
+      "faces": 7292,
+      "landmarkBatches": 1,
+      "candidates": 0,
+      "receiverBatches": 0,
+      "receivers": 0,
+      "reason": "reuses V2.9 landmark atlas"
+    },
+    "17": {
+      "name": "远山",
+      "batches": 1,
+      "faces": 62016,
+      "landmarkBatches": 0,
+      "candidates": 0,
+      "receiverBatches": 0,
+      "receivers": 0,
+      "reason": "mountain backdrop"
+    }
+  },
+  "atlases": {
+    "west": {
+      "faces": 67000,
+      "charts": 39672,
+      "batches": 83,
+      "blockers": 325954,
+      "rawUVBytes": 4484208,
+      "gzipBytes": 509741
+    },
+    "east": {
+      "faces": 67000,
+      "charts": 41462,
+      "batches": 140,
+      "blockers": 554862,
+      "rawUVBytes": 5734212,
+      "gzipBytes": 518806
+    }
+  },
+  "poi": {
+    "紫荆园门口": {
+      "group": 21,
+      "xy": [
+        -383.1403,
+        -595.6466
+      ],
+      "within25m": 543,
+      "nearestMetres": 0.28
+    },
+    "玫瑰园门口": {
+      "group": 21,
+      "xy": [
+        -321.4763,
+        -598.7553
+      ],
+      "within25m": 663,
+      "nearestMetres": 0.32
+    },
+    "64号楼门口": {
+      "group": 15,
+      "xy": [
+        -497.187,
+        -692.643
+      ],
+      "within25m": 1122,
+      "nearestMetres": 0.35
+    },
+    "丁香园": {
+      "group": 21,
+      "xy": [
+        -385.46,
+        -152.74
+      ],
+      "within25m": 465,
+      "nearestMetres": 1.93
+    },
+    "京元餐厅": {
+      "group": 21,
+      "xy": [
+        -323.38,
+        -134.6
+      ],
+      "within25m": 691,
+      "nearestMetres": 1.93
+    },
+    "桃李园": {
+      "group": 21,
+      "xy": [
+        57.19,
+        574
+      ],
+      "within25m": 740,
+      "nearestMetres": 4.25
+    },
+    "西北区食堂": {
+      "group": 21,
+      "xy": [
+        -633.76,
+        -210.68
+      ],
+      "within25m": 448,
+      "nearestMetres": 1.93
+    },
+    "1号楼": {
+      "group": 6,
+      "xy": [
+        -424.07,
+        -69.68
+      ],
+      "within25m": 366,
+      "nearestMetres": 4.59
+    },
+    "2号楼": {
+      "group": 6,
+      "xy": [
+        -337.17,
+        -43.59
+      ],
+      "within25m": 437,
+      "nearestMetres": 3.87
+    },
+    "研究生公寓49号楼": {
+      "group": 6,
+      "xy": [
+        -682.2,
+        -615.79
+      ],
+      "within25m": 479,
+      "nearestMetres": 4.1
+    },
+    "西区联排住宅1号楼": {
+      "group": 6,
+      "xy": [
+        -889.7,
+        -286.9
+      ],
+      "within25m": 270,
+      "nearestMetres": 1.78
+    },
+    "教学楼门口": {
+      "group": 4,
+      "xy": [
+        11.609,
+        207.123
+      ],
+      "within25m": 970,
+      "nearestMetres": 2.7
+    },
+    "邵武楼": {
+      "group": 20,
+      "xy": [
+        -190.91,
+        312.79
+      ],
+      "within25m": 467,
+      "nearestMetres": 2.71
+    },
+    "体育学院": {
+      "group": 5,
+      "xy": [
+        -127.03,
+        -563.39
+      ],
+      "within25m": 2,
+      "nearestMetres": 20.1
+    },
+    "科技园科研楼1": {
+      "group": 7,
+      "xy": [
+        542.15,
+        -661.56
+      ],
+      "within25m": 593,
+      "nearestMetres": 8.38
+    },
+    "羽毛球馆": {
+      "group": 5,
+      "xy": [
+        117.99,
+        -729.56
+      ],
+      "within25m": 160,
+      "nearestMetres": 14.01
+    },
+    "紫金地质与矿业学院": {
+      "group": 20,
+      "xy": [
+        171.09,
+        636.25
+      ],
+      "within25m": 830,
+      "nearestMetres": 5.75
+    },
+    "化工学院": {
+      "group": 20,
+      "xy": [
+        168.49,
+        697.56
+      ],
+      "within25m": 487,
+      "nearestMetres": 8.28
+    },
+    "机械工程及自动化学院": {
+      "group": 20,
+      "xy": [
+        312.54,
+        671.06
+      ],
+      "within25m": 232,
+      "nearestMetres": 3.43
+    },
+    "电气工程与自动化学院": {
+      "group": 20,
+      "xy": [
+        477.91,
+        628.99
+      ],
+      "within25m": 383,
+      "nearestMetres": 8.61
+    },
+    "物理与信息工程学院": {
+      "group": 20,
+      "xy": [
+        504.87,
+        538.42
+      ],
+      "within25m": 440,
+      "nearestMetres": 7.1
+    },
+    "计算机与大数据学院": {
+      "group": 20,
+      "xy": [
+        531.83,
+        447.85
+      ],
+      "within25m": 553,
+      "nearestMetres": 9.42
+    },
+    "福建省超级计算中心": {
+      "group": 20,
+      "xy": [
+        445.44,
+        427.87
+      ],
+      "within25m": 294,
+      "nearestMetres": 7.48
+    },
+    "外国语学院": {
+      "group": 20,
+      "xy": [
+        264.23,
+        610.77
+      ],
+      "within25m": 432,
+      "nearestMetres": 8.78
+    },
+    "人文社会科学学院": {
+      "group": 20,
+      "xy": [
+        322.22,
+        628.03
+      ],
+      "within25m": 332,
+      "nearestMetres": 8.15
+    },
+    "八方物流学院": {
+      "group": 20,
+      "xy": [
+        285.17,
+        573.7
+      ],
+      "within25m": 322,
+      "nearestMetres": 5.2
+    },
+    "法学院": {
+      "group": 20,
+      "xy": [
+        219.88,
+        477.58
+      ],
+      "within25m": 322,
+      "nearestMetres": 6.17
+    },
+    "经济与管理学院": {
+      "group": 20,
+      "xy": [
+        328.45,
+        454.6
+      ],
+      "within25m": 445,
+      "nearestMetres": 5.83
+    },
+    "土木工程学院": {
+      "group": 20,
+      "xy": [
+        -91.33,
+        334.86
+      ],
+      "within25m": 572,
+      "nearestMetres": 7.02
+    },
+    "建筑学院": {
+      "group": 20,
+      "xy": [
+        -29.72,
+        390.76
+      ],
+      "within25m": 372,
+      "nearestMetres": 8.03
+    },
+    "化学学院": {
+      "group": 20,
+      "xy": [
+        -186.15,
+        225.78
+      ],
+      "within25m": 494,
+      "nearestMetres": 4.21
+    },
+    "环境与资源学院": {
+      "group": 20,
+      "xy": [
+        -221.38,
+        100.52
+      ],
+      "within25m": 367,
+      "nearestMetres": 5.17
+    }
+  },
+  "criteria": "Additional static architecture only. Exclude water, vegetation, emission, glass, metal, road decorations, sub-ground and degenerate faces. Keep existing vertex AO on unselected faces. POI counts use face centres in the indicated group, not unique building IDs."
+}

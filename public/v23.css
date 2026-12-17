@@ -1,0 +1,28 @@
+.display23-head,.switch23{display:flex;justify-content:space-between;align-items:center}
+.display23-head{font-weight:700;font-size:14px}
+.display23-head strong{font-size:13px;color:#007965}
+#content .display23 .row{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:9px 0 16px}
+#content .display23 .row button{min-width:0;padding:9px 2px;font-size:13px}
+.switches23{border:1px solid #dce6ec;border-radius:15px;overflow:hidden;background:#fff}
+#content button.switch23{padding:12px 13px;gap:10px;width:100%;color:var(--ink);background:transparent;border-radius:0;border:0;text-align:left}
+#content button.switch23 + button{border-top:1px solid #e7edf0}
+#content button.switch23:focus-visible{outline:2px solid #1677b8;outline-offset:-3px}
+#content button.switch23:hover:not(:disabled){background:#f4f9fc}
+#content button.switch23:disabled{opacity:.72;background:#f5f7f8}
+.switch23 b,.switch23 small{display:block}
+.switch23 small{margin-top:3px;color:#53697c;font-size:12px;line-height:1.45;font-weight:400}
+.switch23 i{flex:none;border-radius:15px;background:#bccbd6;width:38px;height:22px;padding:3px}
+.switch23 i:after{display:block;content:"";background:white;width:16px;height:16px;border-radius:50%;box-shadow:0 1px 3px #10213630}
+.switch23[aria-pressed=true] i{background:#087f70}
+.switch23[aria-pressed=true] i:after{transform:translateX(16px)}
+#meter23{pointer-events:none;position:absolute;bottom:max(13px,env(safe-area-inset-bottom));left:max(16px,env(safe-area-inset-left));background:#0a2139da;color:#e2fff6;font:600 12px/1.5 Consolas,monospace;border:1px solid #ffffff3b;border-radius:9px;padding:4px 9px;z-index:2;font-variant-numeric:tabular-nums}
+@media (pointer:coarse),(max-width:860px){
+ #meter23{bottom:auto;top:max(54px,calc(env(safe-area-inset-top) + 42px));left:50%;transform:translateX(-50%);white-space:nowrap;font-size:11px;padding:3px 6px}
+}
+@media (max-width:590px) and (orientation:portrait){
+ #meter23{top:auto;bottom:max(5px,env(safe-area-inset-bottom))}
+}
+@media (max-height:520px){
+ #content button.switch23{padding:7px 9px}
+ #content .display23 .row{margin:6px 0 10px}
+}

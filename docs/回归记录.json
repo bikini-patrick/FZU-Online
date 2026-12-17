@@ -1,0 +1,212 @@
+{
+  "date": "2026-12-17",
+  "release": "V3.3",
+  "nodeTests": 203,
+  "suites": [
+    {
+      "suite": "batches29",
+      "exit": 0,
+      "seconds": 17
+    },
+    {
+      "suite": "packs28",
+      "exit": 0,
+      "seconds": 43
+    },
+    {
+      "suite": "browser",
+      "exit": 0,
+      "seconds": 62
+    },
+    {
+      "suite": "day22",
+      "exit": 0,
+      "seconds": 57
+    },
+    {
+      "suite": "campus22",
+      "exit": 0,
+      "seconds": 73
+    },
+    {
+      "suite": "social24",
+      "exit": 0,
+      "seconds": 39
+    },
+    {
+      "suite": "entrance",
+      "exit": 0,
+      "seconds": 48
+    },
+    {
+      "suite": "looks",
+      "exit": 0,
+      "seconds": 70
+    },
+    {
+      "suite": "rider",
+      "exit": 0,
+      "seconds": 4
+    },
+    {
+      "suite": "rooms22",
+      "exit": 0,
+      "seconds": 4
+    },
+    {
+      "suite": "errands22",
+      "exit": 0,
+      "seconds": 1
+    },
+    {
+      "suite": "lighting24",
+      "exit": 0,
+      "seconds": 8
+    },
+    {
+      "suite": "pets22",
+      "exit": 0,
+      "seconds": 3
+    },
+    {
+      "suite": "scenery_render",
+      "exit": 0,
+      "seconds": 7
+    },
+    {
+      "suite": "guide22",
+      "exit": 0,
+      "seconds": 3
+    },
+    {
+      "suite": "actors33",
+      "exit": 0,
+      "seconds": 2
+    },
+    {
+      "suite": "look33",
+      "exit": 0,
+      "seconds": 14
+    },
+    {
+      "suite": "game33",
+      "exit": 0,
+      "seconds": 28
+    },
+    {
+      "suite": "community33",
+      "exit": 0,
+      "seconds": 3
+    },
+    {
+      "suite": "lighting29",
+      "exit": 0,
+      "seconds": 31
+    },
+    {
+      "suite": "comms26",
+      "exit": 0,
+      "seconds": 41
+    },
+    {
+      "suite": "terrain28",
+      "exit": 0,
+      "seconds": 14
+    },
+    {
+      "suite": "fitting28",
+      "exit": 0,
+      "seconds": 14
+    },
+    {
+      "suite": "interiors26",
+      "exit": 0,
+      "seconds": 4
+    },
+    {
+      "suite": "lighting23",
+      "exit": 0,
+      "seconds": 18
+    },
+    {
+      "suite": "together25",
+      "exit": 0,
+      "seconds": 38
+    },
+    {
+      "suite": "living26",
+      "exit": 0,
+      "seconds": 59
+    },
+    {
+      "suite": "bike-test",
+      "exit": 0,
+      "seconds": 53
+    },
+    {
+      "suite": "flag",
+      "exit": 0,
+      "seconds": 50
+    },
+    {
+      "suite": "shuttle22",
+      "exit": 0,
+      "seconds": 41
+    },
+    {
+      "suite": "avatars24",
+      "exit": 0,
+      "seconds": 3
+    },
+    {
+      "suite": "sports26",
+      "exit": 0,
+      "seconds": 3
+    },
+    {
+      "suite": "rig25",
+      "exit": 0,
+      "seconds": 3
+    },
+    {
+      "suite": "signs23",
+      "exit": 0,
+      "seconds": 9
+    },
+    {
+      "suite": "signs23-touch",
+      "exit": 0,
+      "seconds": 8
+    },
+    {
+      "suite": "invite26",
+      "exit": 0,
+      "seconds": 14
+    },
+    {
+      "suite": "brake25",
+      "exit": 0,
+      "seconds": 19
+    },
+    {
+      "suite": "body28",
+      "exit": 0,
+      "seconds": 3
+    },
+    {
+      "suite": "face28",
+      "exit": 0,
+      "seconds": 3
+    },
+    {
+      "suite": "rooms30",
+      "exit": 0,
+      "seconds": 6
+    },
+    {
+      "suite": "focus33",
+      "exit": 0,
+      "seconds": 16
+    }
+  ]
+}

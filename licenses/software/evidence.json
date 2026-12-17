@@ -1,0 +1,199 @@
+{
+  "auditDate": "2026-12-17",
+  "scope": "Original local V3.3 inputs before review-package substitutions. No grant of rights.",
+  "notices": {
+    "ws-MIT.txt": {
+      "source": "https://raw.githubusercontent.com/websockets/ws/1b7552b5371ba42b5f7dd499f00ff527185bc2be/LICENSE",
+      "sha256": "2b29dcfe0d6471f7e8c92c5fb38c9f93edee10330937055440192f1832b1ecef"
+    },
+    "async-limiter-MIT.txt": {
+      "source": "https://raw.githubusercontent.com/STRML/async-limiter/f3bb66f26e69a5747a6483e32c775a02632020ee/LICENSE",
+      "sha256": "e5a57cdd72e279910183799153134d0e749a5664fc459c8eacbecf72532b7db3"
+    },
+    "queue-MIT.txt": {
+      "source": "https://raw.githubusercontent.com/jessetane/queue/f72a10f8809024819abfe2a1eac64ac5464c0f4d/LICENSE",
+      "sha256": "38d7c4d8410c68eeae9ce24a8b4ee2380199d6df4abb1d9c15dc70b135935fe8"
+    },
+    "qrcode-generator-MIT.txt": {
+      "source": "https://raw.githubusercontent.com/kazuhikoarase/qrcode-generator/83b7e8fe3fddd3b0368dbafd6ce56995bd25e3c8/LICENSE",
+      "sha256": "3a850fa5f08101db6f40676c2786e10bd2cd5fff7b12ffdf1e0c434d4e49d90c"
+    },
+    "blender-ocio-BSD-3-Clause.txt": {
+      "source": "https://raw.githubusercontent.com/blender/blender/v4.0.0/release/license/OpenColorIO.txt",
+      "sha256": "e39e97c2149a821e3e3b3c07839f8cadf6a98fb0a816b8ed69f16dd8817066fc"
+    },
+    "hash-without-sine-MIT.txt": {
+      "source": "https://www.shadertoy.com/view/4djSRW",
+      "reference": "https://gist.github.com/davidar/5f9677a0ccfbd63d7a8657ad9af3a856/f3619046080c1f8ff07c54f6658ed215ef5f9638",
+      "method": "Precautionary notice reconstructed from WGSL port header. No WGSL code included. Original GLSL page inaccessible.",
+      "sha256": "371969d350399183fa815edb27a37710e6ede4af280230ffd0918edbc4c2022c"
+    }
+  },
+  "npm": {
+    "ws": {
+      "version": "8.23.3",
+      "license": "MIT",
+      "gitHead": "1b7552b5371ba42b5f7dd499f00ff527185bc2be",
+      "source": "https://registry.npmjs.org/ws/-/ws-8.23.3.tgz",
+      "integrity": "sha512-ezVYJPCegmCKBHT601xMRCmEkPIfkpOPwDjbAtrqG2JTYl5BlJgC5EUDoHRCq81oSMoqA0Tr0S4pns1xtL+PSg==",
+      "tarballSha256": "e993eee1617a52afb37bb28de867bff23d8b86cde76582d899b43b3a573d80e3",
+      "fileCount": 19,
+      "filesSha256": {
+        "LICENSE": "2b29dcfe0d6471f7e8c92c5fb38c9f93edee10330937055440192f1832b1ecef",
+        "README.md": "9fee727f0a8c7fbebca126ba23e7449ffaf6b7cfb871b7bf80a19018fe8218f4",
+        "browser.js": "010da44addea1d88b2b732540c3f1fd0cbcb28926b96623d4c64222e0ead2d0e",
+        "index.js": "924564d5be26d59b9682c4263f68320e48dde7240bd2d1ad17ec305537429dd2",
+        "lib/buffer-util.js": "623dc330f5b5893ce08d37a373a8c2009fa8bb287ded91fdd64e435457e0fcca",
+        "lib/constants.js": "391e823142b8b370e55a2fd32b022deaf03b8415c56000009674ebc86a0b4f86",
+        "lib/event-target.js": "c45d3c6e12d170c860c0c3f1a050aa0f864d9806632b609a1e607d675aba128c",
+        "lib/extension.js": "852564f0f6b460287043803eae732666fb5610f676874354fc89f06aa4e986ed",
+        "lib/limiter.js": "e0469d4b83f6ba764b15f80e1766b75c136fbff68f048f4c050f0b1c7f065f69",
+        "lib/permessage-deflate.js": "0ae32d7dda0ce24d9db8ee36ecfa24204e2a03b6596cd922a81a25e7a2dc4ffd",
+        "lib/receiver.js": "f649de29a73c072f9e4d1c283b14e874a2528f357cf1ba921803da41893093b0",
+        "lib/sender.js": "b343e24310aeb924e713767fb7cd445bccf4f3cc3504ceb2c56ce76b89c1cf45",
+        "lib/stream.js": "a56fcb6e2b152097ee820b6f5410b1f71e59819b45d08d9f8bda588fe39070ec",
+        "lib/subprotocol.js": "be3f6323d6f549568577dcba9004c1479d95c65a7abb0fe0c582875b9fac0b7c",
+        "lib/validation.js": "ccf4c146401e00fa0e5d46ededf256e53a2b5ace832880933566f9a26d22e62e",
+        "lib/websocket-server.js": "831d11e8b717c2f0729246a44e735ccf6645bbff08804f1e0698f1ca2d78e248",
+        "lib/websocket.js": "80be452383aab2073f632abf3825f61454e458fc6487b05d770ee15bb0ff5a23",
+        "package.json": "3222d832684c0b2d73346c6af4ac1b66ff171612628360c6891abf3bc824ed4c",
+        "wrapper.mjs": "fe154662301fd558f935f9c217fccbe7a7dac02ff39e648a000589403ff27c7f"
+      },
+      "utf8Validation": {
+        "local": "lib/validation.js",
+        "author": "Markus Kuhn",
+        "source": "https://www.cl.cam.ac.uk/~mgk25/ucs/utf8_check.c",
+        "sourceSha256": "4760168e723708e93031c9fd029c2194e7ad17ce21b47ad7d5a8ce678dd891fc",
+        "licenseChoice": "MIT",
+        "terms": "https://www.cl.cam.ac.uk/~mgk25/short-license.html",
+        "termsPageSha256": "b5ab80b9a513c34debda0a9daa197dd74396ebfd6b0322e343b729949c7dd673"
+      }
+    },
+    "qrcode-generator": {
+      "version": "2.0.4",
+      "gitHead": "83b7e8fe3fddd3b0368dbafd6ce56995bd25e3c8",
+      "source": "https://registry.npmjs.org/qrcode-generator/-/qrcode-generator-2.0.4.tgz",
+      "integrity": "sha512-mZSiP6RnbHl4xL2Ap5HfkjLnmxfKcPWpWe/c+5XxCuetEenqmNFf1FH/ftXPCtFG5/TDobjsjz6sSNL0Sr8Z9g==",
+      "tarballSha256": "02e2e18a99a90b02dad940851f59b7c3c5fd1ab79cbdece8595cb06328878159",
+      "fileCount": 30,
+      "filesSha256": {
+        "README.md": "e2e665eb157725a8543c37951b064f58c564eb38f8507bf34309c39f58db6003",
+        "dist/qrcode.d.ts": "4022c64559ce8370fe753aabb64cfa5ebca968a59dd1e7a3d14b30eee5a4b386",
+        "dist/qrcode.js": "79ec86f82856005b1c887905cfccfcfbec3821ca61c7fd5a952faa5f778f791c",
+        "dist/qrcode.mjs": "ea91d7118a5395289170da848b7c6758b996163bfbccf312591ab65a4911b7c0",
+        "dist/qrcode_SJIS.js": "7e911a12dbc45a800d5b991c9e448bce484f1399fc78066b759f8fe0714fb63d",
+        "dist/qrcode_SJIS.mjs": "77e30eb5ccf1cfab3f0c1742fd60d3cc6723b238c5238f2cccc24a751fe9bd6b",
+        "dist/qrcode_UTF8.js": "e522d64003b332e29271fdce4993ed3ae2934c8947f41654bd324ddcfa2de301",
+        "dist/qrcode_UTF8.mjs": "b06a0931c600eb94557c7949af2b0addfbd7fb56928b27859edec50f26919560",
+        "experiment/vt/package-lock.json": "06aacc94de57377e99c95a66ed248a2e9ce886f796e70ed9d39933b3c9629c87",
+        "experiment/vt/package.json": "53c820347d8f9d9981858a7f60a7cbd5ed556cdaae51b1f7e2c692b82c1e9b16",
+        "experiment/vt/src/main/qrcode.ts": "50bc112ef0bbdde915eacb247dfe1833eeaa26ace60b505289b8b9b4265f90cc",
+        "experiment/vt/src/main/qrcode_SJIS.ts": "d275c0180fe4e42e9fe8d775bc6ea6f2db693cd243ed4c56e1b6c21cffbe1e44",
+        "experiment/vt/src/main/qrcode_UTF8.ts": "fe628b91bb76bb37e5cdca972265d4c0fe2d77b1191830b4b677842ee937821b",
+        "experiment/vt/src/main/types.ts": "22aaa5198dd68833470618c081dee2af30320329624127de0bc61a3abd61031d",
+        "experiment/vt/src/test/qrcode-test-impl.js": "7b5de364880ee6f0bee7e386eb8ca10b1a2103734cdc4ebb885aa64ed838fc38",
+        "experiment/vt/src/test/qrcode.test.mjs": "46e585c7355ccf757f30fca1580ebb170e92f13dcf05d4f673db06d4f05767f7",
+        "experiment/vt/src/test/qrcode_SJIS.test.mjs": "118509f1165ba7c2c0cfaa7afbf65f36935981719a258cd21c83190eea764bf3",
+        "experiment/vt/src/test/qrcode_UTF8.test.mjs": "96f0af1b85250d20c6e13a89c46c451511c9aba16d4532546f44700a112aad16",
+        "experiment/vt/tsconfig.json": "e91cb60c51cfe9567e7dd1cbbd4b56f706990c84a0471cb8e4d0bc5f9e31f58e",
+        "experiment/vt/vite.config.js": "9ee91a5f68046a75b64b635ed58224835611f3fce26e48152694a639f6a17e44",
+        "experiment/vt/web-test-runner.config.mjs": "c529446f918b91a8e849b9ab28c752d1dbacb672dce4f5f1caa58311ed98f283",
+        "package.json": "0c8db18ad7f1b9dece93dd87dc0624be938f9b9b21e93c0f78e6e2d194ac10e9",
+        "test/qrcode-test-impl.js": "7b5de364880ee6f0bee7e386eb8ca10b1a2103734cdc4ebb885aa64ed838fc38",
+        "test/qrcode.test.html": "32701cd41d02cc327ce0f7eeaf53ff22e155e842af6e5c4cbe1f8338d88d5e2c",
+        "test/qrcode.test.mjs": "b78e8ce04755325d30a40e36667e90cfcdcbc99bb8647f9815be4793cf55ea27",
+        "test/qrcode_SJIS.test.html": "1b1e3416443d342adfb9df165ce73175543445f95202fc7a81ec6199307f1448",
+        "test/qrcode_SJIS.test.mjs": "60724bfc8b3e1092755b5f2aefa8f67dbb5c7322e2563caa8e3983aaa3438673",
+        "test/qrcode_UTF8.test.html": "086be5311596c494a130c840992c65eac21f60beb22423d9c676ce96d253c908",
+        "test/qrcode_UTF8.test.mjs": "eb8645e04c881849f12a1bff294f79af549f189150b1b092184a546070d3d1c8",
+        "web-test-runner.config.mjs": "d66e8ba617f31bf5eabed0a82e9bc1e7ce709e370e2667f8a00e286242d2c35b"
+      },
+      "packageLicense": "MIT",
+      "utf8Exception": {
+        "source": "https://stackoverflow.com/a/18729931",
+        "history": "https://stackoverflow.com/posts/18729931/revisions",
+        "api": "https://api.stackexchange.com/2.3/answers/18729931?site=stackoverflow&filter=withbody",
+        "author": "Joni",
+        "editor": "Damian",
+        "license": "CC BY-SA 3.0",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0/legalcode.en",
+        "function": "toUTF8Array",
+        "comparison": "Remove whitespace in the function text. The TS version adds a string parameter type.",
+        "files": {
+          "dist/qrcode.js": "48c9fade519aa9b163bab0d4e7b4ad7fffa0595641d3b694ffdf8e1dc15d9445",
+          "dist/qrcode_UTF8.mjs": "48c9fade519aa9b163bab0d4e7b4ad7fffa0595641d3b694ffdf8e1dc15d9445",
+          "experiment/vt/src/main/qrcode_UTF8.ts": "eecb33ec0929da54a66a5ecfe58ee29e5be748fb16dc4b9f58493ab99a214af7"
+        },
+        "answerFunctionCompactSha256": "48c9fade519aa9b163bab0d4e7b4ad7fffa0595641d3b694ffdf8e1dc15d9445"
+      }
+    }
+  },
+  "limiterReferences": [
+    "https://raw.githubusercontent.com/websockets/ws/1b7552b5371ba42b5f7dd499f00ff527185bc2be/lib/limiter.js",
+    "https://raw.githubusercontent.com/STRML/async-limiter/f3bb66f26e69a5747a6483e32c775a02632020ee/readme.md"
+  ],
+  "public/qr.mjs": {
+    "sameAs": "node_modules/qrcode-generator/dist/qrcode.mjs",
+    "sha256": "ea91d7118a5395289170da848b7c6758b996163bfbccf312591ab65a4911b7c0"
+  },
+  "sjis": {
+    "source": "https://raw.githubusercontent.com/kazuhikoarase/qrcode-generator/83b7e8fe3fddd3b0368dbafd6ce56995bd25e3c8/js/misc/src/SJIS.txt",
+    "sourceSha256": "9d1413b95aad73c4e1e77afeb7fcec3f8e1e6f029646ad4ea6bab0db28f29ec6",
+    "method": "https://raw.githubusercontent.com/kazuhikoarase/qrcode-generator/83b7e8fe3fddd3b0368dbafd6ce56995bd25e3c8/js/misc/src/GenSJISSupport.java",
+    "entries": 7070,
+    "tableSha256": "e1376ee2b1faea4de692b19b4271713ca141f286348beb32ec29a2c04af34277"
+  },
+  "public/assets/agx.bin": {
+    "bpy": "4.5.9",
+    "PyOpenColorIO": "2.4.1",
+    "numpy": "1.26.4",
+    "script": "tools/agx23.py",
+    "scriptSha256": "c3f707158674446becd2742839aa69f2a57cc4005f17593eb1d631b5220124b1",
+    "transform": [
+      "Linear Rec.709",
+      "AgX Base sRGB"
+    ],
+    "bytes": 107811,
+    "sha256": "bb899bae6570eb4197ba17da6345d53a5a6b924e542811a07050f3e0e044ce6f",
+    "originalRedistribution": "pending",
+    "inputs": {
+      "config.ocio": {
+        "source": "https://raw.githubusercontent.com/blender/blender/v4.5.9/release/datafiles/colormanagement/config.ocio",
+        "sourceSha256": "aa4142b29b5a472aa5cb895020aa8cb673c95a31660eeee451f8a820694d3b16",
+        "windowsSha256": "eaeb3b633cfc1ab190e0e7e1c9d6155ef43a08bb3b2e94fd5db7060bbfe59416"
+      },
+      "luts/AgX_Base_sRGB.cube": {
+        "source": "https://raw.githubusercontent.com/blender/blender/v4.5.9/release/datafiles/colormanagement/luts/AgX_Base_sRGB.cube",
+        "sourceSha256": "e707a36f3e90ee79bc342332febf91334c02ce3974cac700ece00ca9d4507491",
+        "windowsSha256": "02f4d185608daa67fda01a1a48529bbc1533c8afdc826cde5c78f2eb5bb1b839",
+        "sameBytes": "https://raw.githubusercontent.com/EaryChow/AgX/74852bd3ca64e6592c2f6315fda4bcb1f8821ac2/luts/AgX_Base_sRGB.cube"
+      },
+      "luts/xyz_E_to_D65.spimtx": {
+        "source": "https://raw.githubusercontent.com/blender/blender/v4.5.9/release/datafiles/colormanagement/luts/xyz_E_to_D65.spimtx",
+        "sourceSha256": "24c1d78b42022f9a996b0f568b3fd6ceadb70a41e58520bc720fd618559c5301",
+        "windowsSha256": "dba7c3f93956726e82ccdaf2bcad688c6e00c71043f13544aa1e9d6ea033f238",
+        "sameBytes": "https://raw.githubusercontent.com/EaryChow/AgX/74852bd3ca64e6592c2f6315fda4bcb1f8821ac2/luts/xyz_E_to_D65.spimtx"
+      }
+    }
+  },
+  "GLSL": {
+    "public/sky.mjs": "41044a0121ddfcb88713d9da66d94bfe2fc9f9547707815e6262401af56554b1",
+    "public/landscape.mjs": "f49ac08efc3216ece75cd8b9d94e70d557d1b4f66572c941626ed7b93c7d3652",
+    "public/indoors.mjs": "89d99122d2fa29781226b145d3193874ec7be191325bb8c56c06d0db5a640370",
+    "public/finish.mjs": "59b214f2e20fa849693e894f5be9886392d62427c8a0ae36bb6fefd4807adedc"
+  },
+  "directBlenderAPIImports": [
+    "model/src/build.py",
+    "model/src/export_preview.py",
+    "model/src/fzu_device.py",
+    "model/src/landmarks.py",
+    "model/src/library.py",
+    "model/src/render.py",
+    "model/src/skyline.py",
+    "model/src/streets.py",
+    "model/src/sundial.py",
+    "model/src/surfaces.py",
+    "tools/avatar28/check_blender.py",
+    "tools/bake29/cycles.py"
+  ]
+}

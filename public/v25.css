@@ -1,0 +1,14 @@
+.look25{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:9px}
+.look25 button{color:#153b58;min-height:36px;padding:0 12px;gap:9px;background:#edf5f6;border-radius:12px;font-size:14px}
+.look25 small{color:#55717f;font-size:12px}
+.look25 span{margin-left:auto;color:#167873;font:23px/1 sans-serif}
+.look25 button:hover,.look25 button:focus-visible{background:#d9efea;outline:2px solid #58b9a2}
+#hud.mobilePair25 #sprint,#hud.mobilePair25 #jump[data-bike="true"]{display:flex}
+@media(min-width:761px) and (max-height:855px) and (min-height:491px){
+ #welcome{padding-top:59px;padding-bottom:20px}#welcome header{top:8px}
+ #setup .field{margin:7px 0 5px}#setup .look25{margin-top:6px}
+ #setup .look25 button{min-height:31px}#setup #locations img{height:36px}
+ #setup .modes button{min-height:60px}
+}
+@media(max-width:375px){.look25 button{padding:0 8px;gap:5px}}
+

@@ -1,0 +1,27 @@
+#hub26{font-weight:800;font-size:13px;background:#d6f5e8;color:#0e574f;border-radius:15px;padding:0 12px;min-height:38px}
+#hub26.has26:after{content:'';width:7px;height:7px;border-radius:50%;background:#f86848;margin-left:4px}
+#teamHint26{font-size:12px;background:#0d4851eb;color:#fff5cc;padding:7px 12px;border-radius:19px;max-width:260px}
+#teamHint26:empty{display:none}
+#modal.hubModal26{width:min(496px,96vw)}
+.hub26 .balance26{display:flex;align-items:center;justify-content:space-between;background:linear-gradient(112deg,#135666,#117368);border-radius:16px;color:#fff;padding:16px 18px;gap:8px}
+.balance26 small{font-weight:600;color:#b6ebdf;letter-spacing:.08em}
+.balance26 b{font-size:24px;display:block}
+.balance26 span{font-size:13px;background:#ffffff19;border-radius:14px;padding:6px 10px}
+.hub26 .nav26,.hub26 .wear26{display:flex;gap:5px;align-items:center;margin:10px 0}
+#content .nav26 button,#content .wear26 button{flex:1;font-size:14px;background:#eaf2f5;padding:9px 0;border-radius:12px;color:#295575}
+#content .nav26 button.on26,#content .wear26 button.on26{background:#154d5d;color:white}
+.hub26 .wear26 b{font-size:13px;margin-right:7px}
+.hub26 .row26{display:flex;align-items:center;justify-content:space-between;padding:12px 3px;gap:10px;border-bottom:1px solid #deeaed}
+.row26 div{flex:1}.row26 b{font-size:15px}.row26 small{display:block;color:#517184;padding-top:3px;font-size:12px}
+.row26 em{font-size:12px;color:#087b69;font-weight:750;font-style:normal;margin-left:5px}
+#content .row26 button{border-radius:14px;min-width:64px;min-height:35px;padding:7px 12px;font-size:13px}
+#content .row26 .go26{color:#155d74;background:#dcf1f4}
+#content .row26 .get26{background:#ffcd78;color:#54300c}
+.row26 progress{display:block;appearance:none;border:0;border-radius:9px;overflow:hidden;height:5px;margin-top:7px;width:100%;color:#098777;background:#e7eff1}
+.row26 progress::-webkit-progress-bar{background:#e7eff1}.row26 progress::-webkit-progress-value{background:#169885}
+.dye26,.fabric26{display:inline-block;width:17px;height:17px;border-radius:50%;vertical-align:middle}
+.fabric26{margin-right:8px}
+@media(pointer:coarse),(max-width:780px){#hub26{min-height:32px;font-size:12px;padding:0 9px}#teamHint26{font-size:11px;padding:5px 9px}}
+@media(max-width:590px) and (orientation:portrait){#hub26{position:absolute;top:85px;left:131px}#teamHint26:not(:empty){margin-top:43px;max-width:70vw}}
+@media(max-height:500px){.hub26 .balance26{padding:9px 14px}.balance26 b{font-size:19px}.hub26 .row26{padding:9px 2px}}
+

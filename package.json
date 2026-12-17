@@ -1,0 +1,25 @@
+{
+  "name": "fzu-online-lan",
+  "version": "3.3.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.mjs --lan-voice",
+    "test": "node --test test/*.test.mjs",
+    "check:browser": "node checks/browser.mjs",
+    "build": "node tools/build33.mjs",
+    "check": "node tools/build33.mjs --check",
+    "check:community": "node tools/community33.mjs --check",
+    "test:community": "node checks/community33.mjs",
+    "test:focus": "node checks/focus33.mjs",
+    "check:model": "python -B model/rebuild.py",
+    "bundle": "python -B tools/release33.py --bundle"
+  },
+  "dependencies": {
+    "ws": "^8.18.0",
+    "qrcode-generator": "^2.0.0"
+  }
+}

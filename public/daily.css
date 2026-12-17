@@ -1,0 +1,68 @@
+.wallet22{display:flex;gap:7px;align-items:center}
+#journal{border-radius:15px;background:#fff3cd;color:#70430b;padding:10px 14px;font-size:14px;border:1px solid #fffbdb;box-shadow:0 4px 12px #26344024;gap:5px}
+#modal.book22{width:min(484px,94vw);background:linear-gradient(150deg,#fff9ec,#fffcf6 38%);padding:22px 24px}
+#modal.book22 .modalTop{margin-bottom:12px}
+.tabs22{display:flex;gap:4px;padding:4px;border-radius:14px;background:#e8eeeb}
+#content .tabs22 button{font-size:14px;flex:1;padding:9px 3px;border-radius:11px;color:#416569}
+#content .tabs22 .chosen{background:#12675d;color:#fffdf4;box-shadow:0 2px 5px #004f4920}
+header.cover22{position:relative;inset:auto;display:flex;align-items:center;justify-content:space-between;border-radius:16px;padding:16px 21px;color:#fff;overflow:hidden;background:radial-gradient(ellipse at 80% 155%,#64a397 0 42%,transparent 42.5%),radial-gradient(ellipse at 4% 130%,#388880 0 43%,transparent 44%),linear-gradient(110deg,#175453,#237c77);margin:14px 0 6px}
+.cover22 b{font-size:21px;letter-spacing:1px}
+.cover22 svg{width:61px;height:61px;padding:5px;background:#f6f4d832;border-radius:100%}
+.pages22 small{display:block;font-size:12px;font-weight:500;margin-top:4px;color:#50687a}
+.cover22 small{color:#eafcdd}
+.entry22{display:grid;align-items:center;grid-template-columns:auto 1fr auto;gap:12px;padding:13px 1px;border-bottom:1px dashed #ccccbc}
+.entry22 svg{width:44px;height:44px;border-radius:14px;padding:3px;background:#f1ebd9}
+#content button.visit22{border:1px solid #ccded2;background:#e5f2e8;color:#1b6355;border-radius:12px;min-height:38px;padding:8px 13px;font-size:13px}
+#content button.visit22:disabled{color:#5d655c}
+.entry22 strong{font-size:14px}
+#content .pages22 p{font-size:13px;color:#4d6671;margin:14px 0;line-height:1.7}
+.species22{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.species22>div{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:8px;background:#edf4ed;border-radius:14px;padding:10px;border:1px solid #d9e6dc;font-size:14px}
+.species22 svg{grid-row:1/3;width:38px;height:38px}
+.species22 small{font-size:11px;margin:2px 0 0}
+.species22 .muted22{background:#f8f5ec;color:#74817c;border-color:#ece7d8}
+.muted22 svg{opacity:.65;filter:grayscale(.55)}
+.hearts22{font-size:15px;color:#d05a35;letter-spacing:1px}
+.pocket22,.badges22{display:flex;gap:5px;align-items:center;justify-content:space-between}
+.pocket22{font-size:14px;color:#915323}
+.badges22 span{flex:1;padding:9px 3px;text-align:center;font-size:12px;border-radius:10px;background:#edece5;color:#536168}
+.badges22 .done22{background:#f9e7b2;color:#70440a}
+.story22{border-left:4px solid #e7a34a;margin-top:14px;padding:12px 14px;background:#fff5d9;border-radius:3px 13px 13px 3px}
+.pages22 details{margin-top:13px;font-size:14px}
+.pages22 summary{cursor:pointer;font-weight:700}
+#bite22{overflow:hidden;background:#253a37c7;border-radius:10px;width:170px;border:2px solid white}
+#bite22 b{display:block;transform-origin:left;width:100%;height:7px;background:#ffce4f;transition:transform .055s linear}
+#centerHud.nibble22 #objective{background:#103d39;color:#fff8aa}
+#centerHud.nibble22 .hot{animation:catch22 .65s both infinite alternate}
+@keyframes catch22{from{box-shadow:0 0 0 3px #fc8a2d66}to{box-shadow:0 0 0 8px #ffdeb255}}
+.atlas .blip22{position:absolute;transform:translate(-50%,-50%);width:11px;height:11px;border-radius:50%;background:#e68b30;border:2px solid white;box-shadow:0 1px 4px #1616265c}
+.atlas .fish{background:#008778}
+@media(pointer:coarse),(max-width:780px){
+ #journal{padding:7px 9px;font-size:11px;border-radius:11px}
+ .wallet22{gap:5px}
+ #modal.book22{padding:16px}
+ #content .tabs22 button{font-size:13px}
+ .entry22{gap:8px}
+ .entry22 strong{font-size:13px}
+ .entry22 svg{width:36px;height:36px}
+ #content .entry22 button.visit22{padding:7px 9px;font-size:12px}
+ .species22>div{padding:8px;gap:4px}
+ .species22 svg{width:30px;height:30px}
+ header.cover22{padding:12px 16px}
+ .cover22 svg{width:50px;height:50px}
+ .cover22 b{font-size:18px}
+ .hearts22{font-size:13px}
+}
+@media(max-height:490px) and (orientation:landscape){
+ #modal.book22{max-height:94dvh}
+ .cover22 svg{display:none}
+ header.cover22{padding:8px 13px}
+ header.cover22>div{width:100%;display:flex;justify-content:space-between;align-items:center}
+ .cover22 b{font-size:15px}
+ .cover22 small{margin:0}
+ .entry22{padding:7px 0}
+}
+@media(max-width:345px){#journal span{display:none}.entry22 small{font-size:10px}.tabs22{gap:0}}
+body:has(#game:not([hidden]) #journal:not([hidden])) #toast{bottom:auto;top:max(84px,13%);font-size:13px;padding:9px 17px}
+@media(max-height:490px){body:has(#game:not([hidden]) #journal:not([hidden])) #toast{top:55px;max-width:46vw;font-size:11px;padding:6px 10px}}
+@media(max-width:620px) and (orientation:portrait){body:has(#game:not([hidden]) #journal:not([hidden])) #toast{top:19%}}

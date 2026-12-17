@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
+<title>旗山漫游 · 福州大学 04</title>
+<style>
+:root{color-scheme:dark;--ink:#122520;--paper:#fcfaf4;--glass:rgba(16,30,31,.73);--edge:#ffffff32;--gold:#ebd2a4}
+*{box-sizing:border-box}body{background:#152f33;color:var(--paper);margin:0;overflow:hidden;font:14px/1.5 "Microsoft YaHei UI","PingFang SC",system-ui,sans-serif;user-select:none}
+button{color:inherit;font:inherit;background:none;border:0;cursor:pointer;white-space:nowrap;outline-offset:3px;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button:hover{background:#ffffff20}button[aria-pressed=true]{background:var(--paper);color:var(--ink);font-weight:600}
+svg{width:20px;height:20px;display:block;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.6}
+#scene,.shade,#load{position:fixed;inset:0;width:100%;height:100%}#scene{cursor:grab;touch-action:none}#scene:active{cursor:grabbing}
+.shade{pointer-events:none;background:linear-gradient(180deg,#0b171c80,transparent 19%,transparent 70%,#0a181e80 100%)}
+[hidden]{display:none!important}.glass{backdrop-filter:blur(16px);background:var(--glass);border:1px solid var(--edge);box-shadow:0 4px 22px #14272519;border-radius:24px}
+header{display:flex;align-items:center;position:absolute;top:26px;left:32px;right:32px;justify-content:space-between;pointer-events:none}
+header>*{pointer-events:auto}.brand{display:flex;gap:15px;align-items:center;filter:drop-shadow(0 2px 5px #03191f61)}
+.brand svg{width:44px;height:44px;color:#fff9ed;stroke-width:1.3}.brand strong{font-family:"SimSun","Songti SC",serif;font-weight:bold;letter-spacing:.16em;font-size:25px}
+.brand small{display:block;font:10px/1.5 Arial,sans-serif;letter-spacing:.225em}.tools,.modes,#places,.status{display:flex;align-items:center}
+.modes{position:absolute;left:50%;transform:translateX(-50%);padding:4px}
+.modes button{display:flex;align-items:center;gap:8px;padding:9px 18px;border-radius:24px}
+.tools{gap:8px}.tools button,#peek{width:44px;height:44px;display:grid;place-items:center;border-radius:50%}
+.point{position:absolute;left:38px;bottom:102px;text-shadow:0 1px 9px #10262b90;pointer-events:none}
+.point span{color:#fff5dc;letter-spacing:.19em;font:600 11px/1.9 Arial,sans-serif}
+h1{margin:2px 0;font:600 33px/1.5 "SimSun","Songti SC",serif;letter-spacing:.12em}
+#places{gap:1px;padding:5px;border-radius:29px;overflow-x:auto;scrollbar-width:none;max-width:calc(100vw - 40px)}
+#places button{border-radius:24px;font-size:14px;padding:12px 20px;letter-spacing:.05em}
+nav{display:flex;align-items:center;position:fixed;bottom:36px;left:50%;transform:translateX(-50%);flex-direction:column;gap:11px}
+#hint{font-size:12px;text-shadow:0 1px 5px #000,0 0 16px #000;white-space:nowrap;letter-spacing:.05em;pointer-events:none}
+#clock{position:absolute;right:30px;top:94px;padding:16px 19px;width:265px;border-radius:18px}
+#clock label{display:flex;justify-content:space-between;align-items:center}output{font-size:19px;color:var(--gold);font-variant-numeric:tabular-nums}
+#clock input{width:100%;margin:14px 0 6px;accent-color:var(--gold);cursor:pointer}
+#clock small{color:#e2e6e2;font-size:11px}.credit{position:absolute;bottom:7px;left:10px;font:10px sans-serif;color:#ffffffe3;text-decoration:none;text-shadow:0 1px 4px #102529}
+#load{z-index:5;display:grid;place-content:center;gap:15px;background:#102527;text-align:center;letter-spacing:.17em}
+#load b{font:30px "SimSun",serif}
+#compass{position:absolute;right:38px;bottom:104px;display:grid;place-items:center;width:64px;height:64px;border-radius:50%}
+#compass svg{width:53px;height:53px}#compass text{fill:white;stroke:none;font:600 10px Arial}
+#peek{position:fixed;top:22px;right:22px;opacity:.25}#peek:hover{opacity:1}
+body.clean #interface,body.clean .shade{display:none}
+dialog{border:1px solid #ffffff3a;color:white;background:#162928f7;border-radius:20px;padding:24px 28px;max-width:min(90vw,430px);font-size:14px;line-height:1.8}
+dialog::backdrop{background:#07161a66}dialog h2{font-size:19px;margin:0 0 12px}dialog p{margin:9px 0}dialog button{float:right;padding:3px 11px;border-radius:14px}dialog small{color:#cfd8d3}dialog a{color:var(--gold)}
+#stick{touch-action:none;display:none;position:absolute;bottom:113px;left:23px;border-radius:60px;background:#081b2359;border:1px solid #fffc;width:110px;height:110px;place-items:center}
+#stick span{background:#fff9ebcc;width:42px;height:42px;border-radius:40px;pointer-events:none}
+#toast{position:absolute;left:50%;top:105px;transform:translateX(-50%);padding:8px 20px;font-size:13px;max-width:85vw;text-align:center;pointer-events:none}
+@media(pointer:coarse){body.move #stick{display:grid}body.move .point{display:none}}
+@media(max-width:1140px){.point{bottom:132px;left:23px}#compass{bottom:136px;right:20px}.brand strong{font-size:20px}.brand small{font-size:8px}.brand svg{width:36px}.modes button{padding:9px 13px}header{left:20px;right:20px}.tools{gap:5px}#places button{padding:10px 15px}}
+@media(max-width:890px){.modes{top:56px}.modes button{font-size:13px;padding:6px 14px}.tools button{width:37px;height:37px}.tools #full{display:none}#places{width:max-content;max-width:94vw}header{top:13px;left:14px;right:14px}.brand{gap:8px}.brand strong{font-size:18px}.brand small{font-size:7px}.brand svg{width:29px}nav{bottom:28px;gap:9px}#places button{padding:10px 13px;font-size:13px}h1{font-size:25px}#clock{top:117px;right:10px;padding:10px 14px;width:211px}#toast{top:120px}#hint{font-size:11px}#compass{height:48px;width:48px}#compass svg{width:38px;height:38px}.credit{font-size:9px}}
+@media(max-height:540px){.point,.brand small,#compass,#hint{display:none}#stick{bottom:82px}#clock{top:78px}nav{bottom:18px}.modes{top:1px}.tools #help{display:none}.brand strong{font-size:16px}.brand svg{display:none}.tools button{width:30px;height:30px}}
+
+.tray{display:flex;align-items:center;max-width:94vw;width:max-content;padding:3px 7px 3px 13px;border-radius:35px}
+#directory{display:flex;align-items:center;gap:9px;padding:8px 16px 8px 7px;font-weight:500;border-right:1px solid #ffffff45}
+#directory svg{color:var(--gold)}#prev,#next{padding:7px;display:grid;place-items:center;border-radius:30px}
+#places{width:max-content;max-width:min(calc(94vw - 208px),1100px);padding:3px;scrollbar-width:none}
+#places button{flex-shrink:0;padding:10px 16px}
+#atlas{width:665px;max-width:92vw;max-height:79vh;overscroll-behavior:contain;padding:26px 30px}
+#atlas h2{font:600 24px SimSun,serif;margin-bottom:18px;letter-spacing:.12em}
+#atlasList h3{margin:16px 0 5px;font-size:12px;color:var(--gold);font-weight:500;letter-spacing:.14em}
+#atlasList section{display:grid;gap:6px;grid-template-columns:repeat(3,1fr)}
+#atlasList button{float:none;padding:10px 9px;border:1px solid #ffffff24;border-radius:9px;min-width:0;font-size:14px;text-align:left}
+#atlasList button span{display:inline-block;width:26px;color:inherit;opacity:.72;font:11px Arial}
+#atlas small{display:block;margin-top:21px;color:#c6d6d6}
+@media (max-width:690px){#atlas{padding:19px 16px}#atlasList section{grid-template-columns:repeat(2,1fr)}#atlasList button{font-size:12px;padding:9px 4px}#atlasList button span{width:21px}#directory{font-size:0;gap:0;padding:7px}#prev,#next{padding:4px}#places{max-width:calc(94vw - 115px)}#places button{font-size:13px;padding:9px 13px}.tray{padding-left:7px}}
+</style>
+</head>
+<body>
+<canvas id="scene" aria-label="福州大学旗山校区三维漫游"></canvas><div class="shade"></div>
+<div id="interface">
+<header><div class="brand"><svg viewBox="0 0 48 48"><path d="M4 31V17l13-7 7 4 7-4 13 7v14M4 36l13-7 7 4 7-4 13 7M4 41l13-7 7 4 7-4 13 7M17 10v19m14-19v19m-7-15v19M9 19v10m4-12v10m22-10v10m4-8v10"/></svg><div><strong>旗山漫游</strong><small>FUZHOU UNIVERSITY</small></div></div>
+<div class="modes glass" aria-label="查看方式">
+<button id="pano" aria-pressed="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="10" ry="6"/><path d="M7 4a15 15 0 0 0 0 16m10-16a15 15 0 0 1 0 16M12 2v20"/></svg>全景</button>
+<button id="walk" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="14" cy="4" r="2"/><path d="m6 13 2-4 5-1 4 5h3M13 8l-2 7 4 2 2 5M4 21l4-2 3-4"/></svg>步行</button>
+<button id="fly" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2 11 22 3l-8 19-3-8-9-3Zm9 3L22 3"/></svg>飞行</button>
+</div><div class="tools">
+<button class="glass" title="操作指南" aria-label="操作指南" id="help"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 3c-1 .5-1 1-1 2m0 3v.1"/></svg></button>
+<button class="glass" aria-label="隐藏界面" title="隐藏界面 H" id="hide"><svg viewBox="0 0 24 24"><path d="M2 12Q12-2 22 12 12 26 2 12Z"/><circle cx="12" cy="12" r="3.5"/></svg></button>
+<button class="glass" title="切换全屏" aria-label="切换全屏" id="full"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg></button></div></header>
+<div class="point"><span id="kicker"></span><h1 id="title"></h1></div>
+<div class="glass" id="compass" title="北向"><svg viewBox="-30 -30 60 60"><g id="north"><text y="-16" text-anchor="middle">N</text><path fill="#F1C685" stroke="none" d="M0-13 4 2H-4Z"/><path fill="#ffffff98" stroke="none" d="M0 16 4 2H-4Z"/></g></svg></div>
+<div id="clock" class="glass" hidden><label for="time">春秋分 · 真太阳时 <output id="hour">09:30</output></label><input id="time" type="range" min="7" max="17" value="9.5" step="0.0833333333333"><small>移动滑块观察铜针投影，示意读数</small></div>
+<div id="stick" aria-label="移动摇杆"><span></span></div>
+<nav><span id="hint"></span><div class="tray glass">
+<button id="directory" title="地点目录" aria-label="地点目录"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="6.5" height="6.5" rx="1"/><rect x="14" y="3.5" width="6.5" height="6.5" rx="1"/><rect x="3.5" y="14" width="6.5" height="6.5" rx="1"/><rect x="14" y="14" width="6.5" height="6.5" rx="1"/></svg>地点目录</button>
+<button id="prev" aria-label="上一站"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+<div id="places"></div><button id="next" aria-label="下一站"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button></div></nav>
+<div id="toast" class="glass" role="status" hidden></div>
+<a class="credit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a></div>
+<button class="glass" id="peek" title="显示界面" aria-label="显示界面" hidden>显示</button>
+<dialog id="atlas"><button id="back">关闭</button><h2>地点目录</h2><div id="atlasList"></div><small>点击地点跳转，保留当前查看方式。</small></dialog>
+<dialog id="guide"><button id="close">关闭</button><h2>探索旗山校区</h2>
+<p>选择底部地点或按 1–9 定位。用左右两侧箭头切换站点，点击地点目录可查看全校。拖动画面环顾，滚轮改变视角，R 回到当前地点。H 可隐藏工具栏。</p>
+<p><b>全景</b>　环顾云端 Blender 渲染的各处外景。位置固定，按 W 即可切换到实时步行。</p>
+<p><b>步行</b>　用 W A S D 或方向键走动，按住 Shift 快走。手机用左侧摇杆移动。日晷站可拖动时间滑块观察晷影。</p>
+<p><b>飞行</b>　W S 前后，A D 左右，E 上升，Q 下降，按住 Shift 加速。切回步行将落在脚下可通行处。</p>
+<small>参考校园总图和公开照片复原，局部建筑及景观为示意。部分学院、餐厅立面按同组建筑推定。65 号楼呈现主体封顶阶段。材质与天空来自 <a href="https://polyhaven.com/" target="_blank" rel="noopener">Poly Haven</a>。</small></dialog>
+<div id="load"><b>福州大学 · 旗山校区</b><span id="loading">正在展开全景…</span></div>
+<script>'use strict';const DATA=@@assets@@;</script>
+<script>window.addEventListener('error',e=>{document.querySelector('#load').hidden=false;document.querySelector('#loading').textContent=e.message})</script>
+<script>@@engine.js@@</script>
+<script>@@tour.js@@</script></body></html>

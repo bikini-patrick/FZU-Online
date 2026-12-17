@@ -1,0 +1,183 @@
+{
+  "manifest": "a7b768e07521c8202224ffb46cc8f0983b97dc3caf22734d7b88b1563383ff4c",
+  "width": 1440,
+  "height": 810,
+  "views": [
+    {
+      "id": "library",
+      "label": "图书馆",
+      "detail": "门廊与大台阶",
+      "time": "11:15",
+      "eye": [
+        247.74,
+        132,
+        3.15,
+        -3.012,
+        0.145
+      ],
+      "hour": 11.25
+    },
+    {
+      "id": "dial",
+      "label": "日晷",
+      "detail": "晷面与石座",
+      "time": "14:30",
+      "eye": [
+        291.13,
+        137.04,
+        3.16,
+        2.986,
+        -0.263
+      ],
+      "hour": 14.5
+    },
+    {
+      "id": "canteen",
+      "label": "紫荆园食堂",
+      "detail": "立柱与挑檐",
+      "time": "09:30",
+      "eye": [
+        -393,
+        -618,
+        3.7,
+        1.18,
+        0.246
+      ],
+      "hour": 9.5
+    },
+    {
+      "id": "dorm",
+      "label": "64 号楼",
+      "detail": "外墙与窗沿",
+      "time": "09:00",
+      "eye": [
+        -472,
+        -683,
+        7,
+        -2.83,
+        0.4
+      ],
+      "hour": 9
+    }
+  ],
+  "chrome": "159.0.8154.59",
+  "rows": [
+    {
+      "active": [
+        "dial",
+        "library"
+      ],
+      "beforeLoad": 0,
+      "stats": [
+        0,
+        2,
+        0
+      ],
+      "changed": 360837,
+      "max": 50,
+      "restore": 0,
+      "files": [
+        {
+          "name": "library-ultra.png",
+          "sha": "da34de869a2b27b91855661cce38ead88276e0d10e4c76688d92f79a463f034a"
+        },
+        {
+          "name": "library-plus.png",
+          "sha": "fc942ed6cdad252b98544ee4b9a7c4e34eb98ebd744e2bd961abd11dd20bc3a3"
+        },
+        {
+          "name": "library-diff.png",
+          "sha": "d16b13286ca78350d4cbd2833b23adbb1ab52bcca7fdfad6d121be5f1abfa055"
+        }
+      ]
+    },
+    {
+      "active": [
+        "dial",
+        "library"
+      ],
+      "beforeLoad": 2,
+      "stats": [
+        0,
+        2,
+        0
+      ],
+      "changed": 63614,
+      "max": 39,
+      "restore": 0,
+      "files": [
+        {
+          "name": "dial-ultra.png",
+          "sha": "665ebc93b6e85016f784f415b0372419c0f54cbeb3aa10c089e31e3e0edce702"
+        },
+        {
+          "name": "dial-plus.png",
+          "sha": "1fde2e59f72f1cf1b39df61c189363d9b6c44cb84501de34651fe9288872fecc"
+        },
+        {
+          "name": "dial-diff.png",
+          "sha": "1bc866866ba25369d72ac44ebeec32d60d67937901527992e4be8d73a1f8ac15"
+        }
+      ]
+    },
+    {
+      "active": [
+        "canteen",
+        "dorm"
+      ],
+      "beforeLoad": 0,
+      "stats": [
+        0,
+        2,
+        0
+      ],
+      "changed": 147413,
+      "max": 108,
+      "restore": 0,
+      "files": [
+        {
+          "name": "canteen-ultra.png",
+          "sha": "0405d7dfc9aaeb1d4f13e1d1dbee2e777b6ab4ad838d3d58225dc31bb66d5874"
+        },
+        {
+          "name": "canteen-plus.png",
+          "sha": "c6c21489179f5f8a7e15efce0c828cc8bfef397161dbd8611b2021a0c0bfb624"
+        },
+        {
+          "name": "canteen-diff.png",
+          "sha": "0c6dc964c3e69ef77fd6216cef9bcb61ed1b7d379a23c7262aea09e6ff83af34"
+        }
+      ]
+    },
+    {
+      "active": [
+        "canteen",
+        "dorm"
+      ],
+      "beforeLoad": 2,
+      "stats": [
+        0,
+        2,
+        0
+      ],
+      "changed": 101627,
+      "max": 58,
+      "restore": 0,
+      "files": [
+        {
+          "name": "dorm-ultra.png",
+          "sha": "57cb9f096296617603ac31062f149ce28d7f95892b5068c3c30253e482aa8dca"
+        },
+        {
+          "name": "dorm-plus.png",
+          "sha": "d36d18a9356a5329f89b84c9a8b61c42a632f19808ef46e89adfb5dd33004787"
+        },
+        {
+          "name": "dorm-diff.png",
+          "sha": "e9f5bc78da798183d2bf61f4164533486b8b2a45ae2e68bfff55d0e5a0dc3c05"
+        }
+      ]
+    }
+  ],
+  "renderer": "ANGLE (0x00006766, Glenfly Arise1020 (0x00003D02) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+}

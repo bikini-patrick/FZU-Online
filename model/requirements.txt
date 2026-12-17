@@ -1,0 +1,7 @@
+# Verified with CPython 3.12 for campus export. Blender includes bpy and mathutils.
+numpy==2.4.3
+opencv-python==4.13.0.92
+Pillow==13.0.0
+shapely==2.1.2
+imageio-ffmpeg==0.6.0
+zstandard==0.25.0
