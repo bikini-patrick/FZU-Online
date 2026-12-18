@@ -4,17 +4,17 @@
   "art": "6ebdf28fec7eefedfd766613f0ea0593ebf736ed987c08cf5053fa4d73f8d344",
   "bpy": "ea652fe5dde1ab0a6c9cd8a1904514e925f9dc4a7316c7402a6cfcd21c4e6bcd",
   "campus-data": "443aef596aa2d1a1954a0ee2261ae74e5bc5e15826bf9d40e80b35b93e81078f",
-  "code": "5c5fe01afe592ae961df320b342f09173f4ee70b0e2c2691361ae9a81b92b829",
+  "code": "9eeaf9f91819e1038e5729a6d22652c7ca6111333cf1b131715bff2ab3d8ea97",
   "colour": "e0b7fc0f7d7d2beb28812af480c94debe67b54744674b26c894581cfa96706d4",
   "community": "c96377461e3d93bb4dd65104e55bf048d9aa1eb548a9d5d99db642cd0ce01fa0",
   "dependencies": "2fa5b07fb043285f69fbb8fab146f5bfca3edb9dd51d3b75d1595e2029e25cba",
-  "documentation": "f59d2f30793450a164ee775bcd41f136945e20f2c7bbec49bfa5d0d9852bdbbe",
+  "documentation": "cc07744a8868f753e758538ded296859417122b238a63b8b0293863820ae7fe0",
   "environment": "4eaefc1f63b1ddc83a84f9b77c6e25311abf4568cd6a38ffe141f168f660d049",
   "identity": "3554a2bd34b64c2a2ace313d64d861c5d5808bcc1a2d88b694fd3d94a6607006",
   "map-review": "ac6a88d0837f54e21538f56df938382326ef9708b1e376a76706ecd662f746b8",
   "original-assets": "e9e240d2f3fecee2f2187fe6b54d8d6849405f20a22e51ede115fbdef4c09599",
   "outlines": "5069751a554b4866b2da65b812f4af623a4f745245980baaf04290e7f5f353bc",
-  "records": "43a212b0dc6b252cf8c362d9fddd4d0496a91ddd884b7e8f422bc3fddc6c574b",
+  "records": "f95bf0bba57e53b50c8944c1dbdfe3d62df7d660b7cd86a2c54981285767975f",
   "visual-assets": "49e68216e137ea622c1deb7ae59d004a55f3d3a57168f5affd254b9559ec83a7"
  },
  "files": [
@@ -104,7 +104,7 @@
    "scope": [
     "documentation"
    ],
-   "sha256": "6dcefc7864396b9e92e8b2001cc4e4d38b9d9056aa34d3f710ba4e01a912ee8f"
+   "sha256": "d504177c9bd3102640a30c9234a370c7288081c5b69edd99fb469e700607aa5d"
   },
   {
    "path": "SECURITY.md",
@@ -112,7 +112,7 @@
    "scope": [
     "documentation"
    ],
-   "sha256": "a888b85ea4d119c0568f8242a6258987d5daea93d82304ae2720cde724776b3e"
+   "sha256": "79a55ac32b95cda2c49b24956ef06927d62d4d44aacd51170ae156b7a1c4eb2e"
   },
   {
    "path": "checks/actions-touch24.jpg",
@@ -1780,7 +1780,7 @@
    "scope": [
     "code"
    ],
-   "sha256": "e90c5ea3d169884eb688f96fd084fc0931739758c30029bc7efcf233bf251497"
+   "sha256": "38332c5651d78cec179065eb233d0e071467ad1e7a7b68cc1e2211774177fd00"
   },
   {
    "path": "checks/dine22.jpg",
@@ -3971,6 +3971,14 @@
    "sha256": "c81d7aa1a4c74bd80061a066cd85e4e5143ef880b197f447fe3adaf2c7dba4f1"
   },
   {
+   "path": "checks/voice402.mjs",
+   "player": false,
+   "scope": [
+    "code"
+   ],
+   "sha256": "a22a913b89f15721c45944e484eb5aef6cc0105d4e85f3516ef633e92321253c"
+  },
+  {
    "path": "checks/walk24.jpg",
    "player": false,
    "scope": [
@@ -4142,7 +4150,7 @@
    "scope": [
     "records"
    ],
-   "sha256": "448517aff289f74f748e48360229280414830103ed8dbaea5f137b662394d82d"
+   "sha256": "9ac7d9e0eb5c11b836d9b9475290240ba5c2c228825cf20e8f4adb52c3026005"
   },
   {
    "path": "docs/v40/refined/desk.jpg",
@@ -4365,7 +4373,7 @@
    "scope": [
     "code"
    ],
-   "sha256": "b85a7410c1b3e023ee9633767f6e7b47a9111e3a39404d3f61d11bf05a45520e"
+   "sha256": "a06f3d110dfeccf0dc03695f487d87a6de5d4aa3e616887f5348bf5f58737ece"
   },
   {
    "path": "lib/lessons.mjs",
@@ -4453,7 +4461,7 @@
    "scope": [
     "code"
    ],
-   "sha256": "2ba9b276d0b0c6cd4243f72f7ff6ddeca025d6cbd0063d21e3d29e926eedcd35"
+   "sha256": "d15734e491778b981bbc506d7968919135a1e8ceb25f8f3365c304cca44144cc"
   },
   {
    "path": "licenses/campus/ODbL-1.0.txt",
@@ -5609,7 +5617,7 @@
    "scope": [
     "code"
    ],
-   "sha256": "c52667c5306b3b387c9be53ae17c42773e3258a63b13f15403583fac56600ba1"
+   "sha256": "335562db34ffa0e18c465e5535e30c95d9da5c6e82e9265280da9f52fb9a58e9"
   },
   {
    "path": "public/ambience.mjs",
@@ -5970,7 +5978,7 @@
    "scope": [
     "code"
    ],
-   "sha256": "f7af7abc471efa02c5f859c604b592e2695c07eee1e856ccf3f48a610386cd8b"
+   "sha256": "a0927c27e215dcdef787aae8ef9a70bfcb8e63ae793389c9e6620f87774c51a7"
   },
   {
    "path": "public/community33.mjs",
@@ -5987,7 +5995,7 @@
    "scope": [
     "documentation"
    ],
-   "sha256": "fdb6655ba88191425405bdf2e260f76dc1d0deba01f95faf299ef5683b768f81"
+   "sha256": "4da18870c85b7ecc006d4ca9a8b39c7cf7fbbca6e52fb6f4d9e3e54ca5a95469"
   },
   {
    "path": "public/daily.css",
@@ -6100,7 +6108,7 @@
    "scope": [
     "documentation"
    ],
-   "sha256": "5c10dd38f80beecde96eb2201e77c7c4e71396961b1adf24f6544d655d50ba01"
+   "sha256": "333c4031a8224a5246c2b1a30f1561d2bb5d07faf7c6903b566a22621e086613"
   },
   {
    "path": "public/indoors.mjs",
@@ -6125,7 +6133,7 @@
    "scope": [
     "code"
    ],
-   "sha256": "e0b6f880bf2338eaa7e3240cbd4049ce518be5ac92b8761c96ee9acb9e48cc98"
+   "sha256": "c6d717becd5fb929c7803023754a011911c6503adf61f2245880060e4e5e6fda"
   },
   {
    "path": "public/landscape.mjs",
@@ -6690,7 +6698,7 @@
    "scope": [
     "code"
    ],
-   "sha256": "bf36a1fc9ff9d20ec5bad365a29a373e3cad602a8c6c650e2a5e48f1fd9bea88"
+   "sha256": "c1bfb9c1718c75474998934b10d52eb43b79d71bdcb0654ef1dfd62d72f94379"
   },
   {
    "path": "public/voice26.mjs",
@@ -6698,7 +6706,7 @@
    "scope": [
     "code"
    ],
-   "sha256": "787ef3a9731909ea0e344b4b0c88d58b5dc7281163d8a81dc12995657c9da8be"
+   "sha256": "9a71cc4a8c1f3bf0791faf8d7d34aac437ef5bbb58e96deb6c50528241b669d2"
   },
   {
    "path": "public/wardrobe.mjs",
@@ -6730,7 +6738,7 @@
    "scope": [
     "code"
    ],
-   "sha256": "8e0f24cbd567d43e2e35e64c01d1ecbf35860bbbe8aef9d97a1ac5729ceb375d"
+   "sha256": "068a2eb6d63eadfa5aebb1e2cd7a5eff7be9022665b2493779065a2be261e8f4"
   },
   {
    "path": "test/actors33.test.mjs",
@@ -6867,6 +6875,14 @@
     "code"
    ],
    "sha256": "4b43d13f428147304ae4f7a8a2efc50443ab585d628d984335d903e925d91dce"
+  },
+  {
+   "path": "test/https402.test.mjs",
+   "player": false,
+   "scope": [
+    "code"
+   ],
+   "sha256": "940b09cdde61e613faeaebb83255b51f6a641802d77f6a580b81b60cf38dbf0e"
   },
   {
    "path": "test/integration.test.mjs",
@@ -7085,12 +7101,28 @@
    "sha256": "acf516853a67957fb4f0d44e16a4e003e1a6c85e607a6990f2d050564c5cc95a"
   },
   {
+   "path": "test/voice-client402.test.mjs",
+   "player": false,
+   "scope": [
+    "code"
+   ],
+   "sha256": "663709bfb4b5bf84f4e0a2337985006a117e3762fbf41d3138c119e9fa600348"
+  },
+  {
    "path": "test/voice26.test.mjs",
    "player": false,
    "scope": [
     "code"
    ],
-   "sha256": "0e0f06616df4c608783033e2930ddee8dfb715c5abdc6bd00b518dbbe9576d2c"
+   "sha256": "5943fcbf16ee916f4d66f35df340fff0e375e2ab1d5860fc3372e286ad230258"
+  },
+  {
+   "path": "test/voice402.test.mjs",
+   "player": false,
+   "scope": [
+    "code"
+   ],
+   "sha256": "07a6fd9206f72b22ac3973e23e23e0e96c5efe93ba1bfe257e64cfa953db004c"
   },
   {
    "path": "test/wardrobe40.test.mjs",
@@ -7515,7 +7547,7 @@
    "scope": [
     "code"
    ],
-   "sha256": "0a924e15a6bd3067c4d5e8609f75f43db908861140f1d7a69db896ecb14a3d48"
+   "sha256": "66d0385929417709c1de0f38a03d3b3587b93d8c04744edf07290455e2574cf6"
   },
   {
    "path": "tools/patch401.py",
@@ -7523,7 +7555,7 @@
    "scope": [
     "code"
    ],
-   "sha256": "9a45abc2e610ffbcd472123bc427921748a848fe66124fff89cae984155c966a"
+   "sha256": "57342671aae9895d62950c2b3958fcc13aee9020d2ecb7d11eb0192d3370ca58"
   },
   {
    "path": "tools/release33.py",
@@ -7531,7 +7563,7 @@
    "scope": [
     "code"
    ],
-   "sha256": "38d68a14bc4d63efb6067799ba42448de089bd7aeb1db643d3e8e922e9abb7d6"
+   "sha256": "affb70ca8bb45faaedb23a79aff6c9660f3d6488d7deb67a6eed68e797075932"
   },
   {
    "path": "tools/rights33/__init__.py",
@@ -7547,7 +7579,7 @@
    "scope": [
     "code"
    ],
-   "sha256": "d714aa228bd6f0b790b39fd4f93626eea805bcbf8830b1bd645468ad123aa86a"
+   "sha256": "b038e5bfd13b416898b26521ecd6477148505141a314cddeff304db173952f9f"
   },
   {
    "path": "tools/rights33/glyphs.py",
@@ -7638,12 +7670,20 @@
    "sha256": "2f88bafbd3c36e4fecdbca2f8d0828396e24a127923b6f1ae3f83bba5bfee76b"
   },
   {
+   "path": "启动语音版-V4.0.cmd",
+   "player": true,
+   "scope": [
+    "code"
+   ],
+   "sha256": "c802b87cab7835f254489ba61be7fd1c98be0bbaf8c988ede4f21590728b0e36"
+  },
+  {
    "path": "开始游戏.md",
    "player": true,
    "scope": [
     "documentation"
    ],
-   "sha256": "687ef6f1f945d8255e6d54391a3d31d9d1a10aabfc8d0e6d47310051860b29b6"
+   "sha256": "bc312dcdc985117d1035d29b7de052144cff1c02da4b04638d2d98bd928d9a07"
   },
   {
    "path": "本机构建-V4.0.cmd",
@@ -7654,12 +7694,20 @@
    "sha256": "2776ad9e7ded2ea76119d5e60340fef6ef67cb9f95d0f2a54ee99759d7bc5943"
   },
   {
+   "path": "语音使用指南.md",
+   "player": true,
+   "scope": [
+    "documentation"
+   ],
+   "sha256": "cae803b90c01488e53f01db6d6e1b2c44764a5cc86d8715a176c8c98830dd7f1"
+  },
+  {
    "path": "验证说明.md",
    "player": false,
    "scope": [
     "documentation"
    ],
-   "sha256": "a2545b9ca4a8a683fa5b63cc3d317e5b3e8111d75d3a11c15ed562a8846d4364"
+   "sha256": "d6d03ae7fa4557e08e876423278def9450e401b59827038aa18e77a818acb53c"
   }
  ],
  "delta_from_v3.3.0": {
@@ -7672,6 +7720,7 @@
    "checks/load40.mjs",
    "checks/rig40.mjs",
    "checks/sheet40.mjs",
+   "checks/voice402.mjs",
    "docs/rights-index-v3.3.0.json",
    "docs/rights-v3.3.0.json",
    "docs/v40/refined/desk.jpg",
@@ -7703,15 +7752,20 @@
    "public/studentWear40.mjs",
    "public/wardrobe.mjs",
    "public/welcome40.css",
+   "test/https402.test.mjs",
    "test/invite40.test.mjs",
    "test/launch40.test.mjs",
    "test/passport40.test.mjs",
    "test/resources401.test.mjs",
+   "test/voice-client402.test.mjs",
+   "test/voice402.test.mjs",
    "test/wardrobe40.test.mjs",
    "test/world40.test.mjs",
    "tools/patch401.py",
    "启动福大Online-V4.0.cmd",
-   "本机构建-V4.0.cmd"
+   "启动语音版-V4.0.cmd",
+   "本机构建-V4.0.cmd",
+   "语音使用指南.md"
   ],
   "changed": [
    "CONTRIBUTING.md",
@@ -7733,6 +7787,7 @@
    "lib/progress.mjs",
    "lib/sports26.mjs",
    "lib/team26.mjs",
+   "lib/voice26.mjs",
    "licenses/campus/README.md",
    "licenses/campus/files.json",
    "licenses/project/TERMS.md",
@@ -7771,6 +7826,8 @@
    "public/v21.css",
    "public/v24.css",
    "public/v25.css",
+   "public/voice26.css",
+   "public/voice26.mjs",
    "public/world.mjs",
    "server.mjs",
    "test/bugfix22.test.mjs",
@@ -7794,6 +7851,7 @@
    "test/sports26.test.mjs",
    "test/voice26.test.mjs",
    "tools/build33.mjs",
+   "tools/https26.mjs",
    "tools/release33.py",
    "tools/rights33/__init__.py",
    "tools/rights33/audit.py",

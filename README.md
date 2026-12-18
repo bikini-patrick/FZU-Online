@@ -1,8 +1,8 @@
 # 福大 Online · 旗山校区
 
-**V4.0.1 局域网版**　[下载游戏包](https://github.com/bikini-patrick/FZU-Online/releases/download/v4.0.1/FZU-Online-v4.0.1-game.zip) · [下载完整源码和模型](https://github.com/bikini-patrick/FZU-Online/releases/download/v4.0.1/FZU-Online-v4.0.1-source.zip) · [版本与校验值](https://github.com/bikini-patrick/FZU-Online/releases/tag/v4.0.1)
+**V4.0.1 语音版 · 局域网**　[下载游戏包](https://github.com/bikini-patrick/FZU-Online/releases/download/v4.0.1/FZU-Online-v4.0.1-game.zip) · [下载完整源码和模型](https://github.com/bikini-patrick/FZU-Online/releases/download/v4.0.1/FZU-Online-v4.0.1-source.zip) · [版本与校验值](https://github.com/bikini-patrick/FZU-Online/releases/tag/v4.0.1)
 
-**已安装 V4.0.0 的房主**　[下载增量补丁](https://github.com/bikini-patrick/FZU-Online/releases/download/v4.0.1/FZU-Online-v4.0.1-patch.zip)。先关闭旧服务，再将补丁内容覆盖到含 `server.mjs` 的原目录，重启后让玩家刷新。该补丁修复了下载器反复接管场景文件、进而误报“校园数据版本不一致”的问题。首次安装请下载完整游戏包。
+**已安装 V4.0.0 或原 V4.0.1 的房主**　[下载增量补丁](https://github.com/bikini-patrick/FZU-Online/releases/download/v4.0.1/FZU-Online-v4.0.1-patch.zip)。先关闭旧服务，再将补丁内容覆盖到含 `server.mjs` 的原目录，重启后让玩家刷新。这是原下载地址上的更新，请重新下载，进大厅确认显示「V4.0.1 语音版」。补丁也包含下载器兼容修复。首次安装请下载完整游戏包。
 
 一台电脑开启校园，手机和电脑同网加入。最多 50 人可以一起逛旗山校区、集齐 12 枚印章，或骑车去湖边钓鱼、喂猫，给朋友留一张校园明信片。个人制作的非官方游戏，场景经过简化，不能用于实际导航。
 
@@ -18,6 +18,15 @@
 
 ![手机横屏进入东门，左侧移动，右侧跑跳](docs/v40/refined/landscape.jpg)
 
+## 和同学说话
+
+点游戏左上角的麦克风，选择频道。语音默认关闭，选择「只听加入」无需麦克风权限。也可以选「自由开麦」，或选「按住说话」后关闭面板，按住电脑 **Y** 键或手机屏幕上的按钮发言。松开停止采集。点成员名可单独静音。切换频道需重新加入。
+
+- **附近语音**　同一区域 20 米内，距离越远声音越小。人多时每位玩家最多连接 7 位同学。超过范围或进入不同楼层会断开。
+- **小队语音**　先发起或加入组队任务，最多 8 人，跨地点也能聊。退出、解散或任务结束会关闭小队语音。切回附近频道需要手动加入。
+- **手机或另一台电脑开麦**　房主改用 `启动语音版-V4.0.cmd` 或 `npm run start:voice`。在「邀请同学」中选择「开麦 · HTTPS」。其他设备按[语音使用指南](语音使用指南.md)核对并信任房主证书后再打开链接。切换地址会使用独立的浏览器存档凭证，原进度仍可从原地址访问。
+- 房主在本机回环地址可直接开麦。普通局域网 HTTP 地址可继续游玩、打字，在支持的浏览器上可只听。游戏不会自动安装证书或录音。
+
 ## 从东门出发
 
 到校名石旁与校名合影，打开「福大护照」查看印章和每日路线。可以结伴前往图书馆广场、嘉锡大道和晋江楼，也可以去试衣间换装，打开世界或附近频道聊天。本版以共享校园和护照为主线，想体验旧版独立模式可下载 [V3.3](https://github.com/bikini-patrick/FZU-Online/releases/tag/v3.3.0)。
@@ -28,6 +37,7 @@
 | 跑步与跳跃 | Shift、空格 | 右下角跑、跳 |
 | 互动与地图 | E、M | 靠近后点提示、右上角小地图 |
 | 护照和文字聊天 | O、Enter | 左上角护照和气泡 |
+| 语音 | 左上角麦克风，按住模式用 Y | 左上角麦克风，按住模式用屏幕按钮 |
 
 | 试衣间 | 福大护照 |
 | --- | --- |

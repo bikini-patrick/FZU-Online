@@ -51,8 +51,8 @@ async function joinVoice(c) {
   return m.members
 }
 
-function signal(from, to, fields = { description }) {
-  from.voice('signal', { to: to.id, session: from.session, toSession: to.session, ...fields })
+function signal(from, to, link, fields = { description }) {
+  from.voice('signal', { to: to.id, session: from.session, toSession: to.session, link, ...fields })
 }
 
 test('普通游戏消息仍限制 2 KiB，未启用 TLS 不提供安全链接', async t => {
@@ -65,13 +65,40 @@ test('普通游戏消息仍限制 2 KiB，未启用 TLS 不提供安全链接', 
   assert.equal((await closed)[0], 1009)
 })
 
+test('接管或恢复校园会话不会恢复通话，旧连接和旧协商均失效', async t => {
+  const { connect } = await setup(t)
+  const a = await connect(), b = await connect()
+  await joinVoice(a)
+  await joinVoice(b)
+  const link = (await a.receive()).members[1].link
+  const taken = once(a.ws, 'close')
+  const replacement = await connect({ token:a.token })
+  assert.equal((await taken)[0],4001)
+  assert.equal(replacement.id,a.id)
+  assert.equal((await b.receive()).members.length,1)
+  const members = await joinVoice(replacement)
+  assert.equal(members.length,2)
+  assert.notEqual(replacement.session,a.session)
+  assert.notEqual(members[1].link,link)
+  assert.equal((await b.receive()).members[1].session,replacement.session)
+  replacement.ws.close()
+  assert.equal((await b.receive()).members.length,1)
+  const restored = await connect({ token:replacement.token })
+  const resumed = await joinVoice(restored)
+  assert.notEqual(restored.session,replacement.session)
+  assert.equal((await b.receive()).members[1].session,restored.session)
+  signal(restored,b,link)
+  signal(restored,b,resumed[1].link,{candidate})
+  assert.deepEqual((await b.receive()).candidate,candidate)
+})
+
 test('协商限流不阻止关麦与退出', () => {
-  const game = {}, inbox = []
+  const game = {players:new Map([['a',{x:0,y:0}],['b',{x:1,y:1}]])}, inbox = []
   const user = id => ({ id, game, socket: { readyState: 1, send: raw => inbox.push(JSON.parse(raw)) } })
   const a = user('a'), b = user('b')
   const relay = voiceRelay(new Map([['a', a], ['b', b]]))
   for (const user of [a, b]) relay.receive(user, { action: 'join', muted: false }, 0, 100)
-  const m = { action: 'signal', session: a.voice.session, to: b.id, toSession: b.voice.session, candidate }
+  const m = { action: 'signal', session: a.voice.session, to: b.id, toSession: b.voice.session, link:a.voice.links.get(b.id).link, candidate }
   for (let i = 0; i < 121; i++) relay.receive(a, m, 1000, 300)
   assert.equal(inbox.filter(m => m.action === 'signal').length, 120)
   assert.equal(inbox.at(-1).action, 'error')
@@ -107,7 +134,14 @@ test('HTTP 与 HTTPS 同一房间，WSS 严格匹配来源，临时证书只在�
   const bad = new WebSocket(secureOrigin.replace('https', 'wss') + '/play', { origin, ca: tls.cert })
   await assert.rejects(once(bad, 'open'))
   const a = await connect(), b = await connect({ code: a.code, secure: true, name: '同学' })
-  a.voice('join')
-  assert.match((await a.receive('error')).message,/未知操作/)
+  assert.equal((await joinVoice(a)).length,1)
+  const members = await joinVoice(b)
+  const link = members.find(p=>p.id===a.id).link
+  assert.ok(link)
+  assert.equal((await a.receive()).members.find(p=>p.id===b.id).link,link)
+  signal(a,b,link)
+  assert.deepEqual((await b.receive()).description,description)
+  signal(b,a,link,{candidate})
+  assert.deepEqual((await a.receive()).candidate,candidate)
   assert.equal((await b.receive('state')).online,2)
 })

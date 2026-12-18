@@ -84,6 +84,8 @@ def startup(child):
 def verify_player(directory, env):
     launcher = (directory / LAUNCHER).read_text('utf8')
     assert 'node server.mjs' in launcher, LAUNCHER
+    assert 'node server.mjs --voice' in (directory / '启动语音版-V4.0.cmd').read_text('utf8')
+    assert (directory / '语音使用指南.md').is_file()
     assert (directory / 'node_modules/ws/package.json').is_file()
     assert json.loads((directory / 'package.json').read_bytes())['version'] == VERSION
     # Run the launcher command without opening a browser or reserving a fixed port.
@@ -103,6 +105,7 @@ def verify_player(directory, env):
             health = json.loads(get('health'))
             assert health['ok'] and health['version'] == VERSION, health
             assert health['capacity'] == health['available'] == 50 and health['online'] == 0, health
+            assert health['build']=='voice1'
             info = json.loads(get('api/info'))
             assert info['limit'] == 50 and isinstance(info['urls'], list), info
             for link in info['urls']:
@@ -114,7 +117,7 @@ def verify_player(directory, env):
             assert desktop == (directory / 'public/index.html').read_bytes()
             assert b'V4.0' in desktop and b'id="touch"' in desktop
             assert get('', Host=urlsplit(phone).netloc, **{'User-Agent': 'Android Mobile'}) == desktop
-            for name in ('credits.html', 'client.mjs', 'passport.mjs', 'network40.mjs',
+            for name in ('credits.html', 'client.mjs', 'voice26.mjs', 'voice26.css', 'passport.mjs', 'network40.mjs',
                          'manifest33.mjs', 'bakes33/dorm/light.webp', 'assets/world.bin'):
                 assert get(name) == (directory / 'public' / name).read_bytes(), name
             for name in ('assets/world.bin', 'assets/daylight33.bin', 'rooms30/study.bin',

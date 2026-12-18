@@ -13,6 +13,7 @@ import {spawn} from 'node:child_process'
 import {WebSocketServer} from 'ws'
 import {progress} from './lib/progress.mjs'
 import {Game} from './lib/game.mjs'
+import {voiceRelay} from './lib/voice26.mjs'
 
 const root=fileURLToPath(new URL('./public/',import.meta.url))
 const mime={'.html':'text/html; charset=utf-8','.css':'text/css','.mjs':'text/javascript','.png':'image/png','.svg':'image/svg+xml','.glb':'model/gltf-binary','.bin':'application/octet-stream','.jpg':'image/jpeg','.webp':'image/webp','.mp3':'audio/mpeg'}
@@ -58,19 +59,22 @@ export function createLan({saveDir,tls,capacity=50,aoi=100,hz=10,ipLimit=60}={})
  ipLimit=setting(ipLimit,1,100)
  const profiles=progress(saveDir)
  const game=new Game({capacity,aoi,now:Date.now()})
- const sessions=new Map(),ws=new WebSocketServer({noServer:true,maxPayload:2048,perMessageDeflate:{
+ const sessions=new Map(),voice=voiceRelay(sessions)
+ // SDP can exceed 2 KiB. Only authenticated audio signals get the larger envelope.
+ const ws=new WebSocketServer({noServer:true,maxPayload:20*1024,perMessageDeflate:{
    serverNoContextTakeover:true,clientNoContextTakeover:true,
    threshold:1200,concurrencyLimit:4,zlibDeflateOptions:{level:1,memLevel:5}
  }})
  const connections=new Map()
  let sent=0,lastMeter=Date.now(),broadcastAt=0,peak=0,lagMax=0,limitUntil=0,maxTick=0
  const online=()=>[...sessions.values()].filter(e=>e.socket).length
- const health=()=>({ok:true,version:'4.0.1',online:online(),capacity,available:Math.max(0,capacity-game.players.size),storage:profiles.status().state,hz:Date.now()<limitUntil?5:hz,aoi:game.aoi})
+ const health=()=>({ok:true,version:'4.0.1',build:'voice1',online:online(),capacity,available:Math.max(0,capacity-game.players.size),storage:profiles.status().state,hz:Date.now()<limitUntil?5:hz,aoi:game.aoi})
  let urls=[],secureUrls=[],hosts=new Set(),secureHosts=new Set(),timer,alive,autosave
  function allowed(req){return local(req.socket.remoteAddress)&&(req.socket.encrypted?secureHosts:hosts).has(req.headers.host)}
  function handle(req,res){
    res.setHeader('X-Content-Type-Options','nosniff')
    res.setHeader('Referrer-Policy','no-referrer')
+   res.setHeader('Permissions-Policy','camera=(), microphone=(self)')
    res.setHeader('Content-Security-Policy',"default-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; connect-src 'self' ws: wss:; frame-ancestors 'none'; object-src 'none'")
    if(!allowed(req)||!['GET','HEAD'].includes(req.method)){res.writeHead(403).end();return}
    const pathname=req.url.split('?')[0]
@@ -132,9 +136,10 @@ export function createLan({saveDir,tls,capacity=50,aoi=100,hz=10,ipLimit=60}={})
    const {id,token}=entry
    game.settle(id,Date.now());profiles.store(entry,true)
    sessions.delete(token);game.leave(id,Date.now())
+   voice.leave(entry,Date.now())
  }
  ws.on('connection',(socket,ip)=>{
-   let entry,windowStart=Date.now(),count=0,actions=0
+   let entry,windowStart=Date.now(),count=0,actions=0,signals=0
    connections.set(ip,(connections.get(ip)||0)+1)
    const deadline=setTimeout(()=>{if(!entry)socket.terminate()},10000)
    socket.alive=true
@@ -148,16 +153,19 @@ export function createLan({saveDir,tls,capacity=50,aoi=100,hz=10,ipLimit=60}={})
      if(!entry.restore)return remove(entry)
      game.connection(entry.id,false,Date.now())
      entry.socket=null;entry.until=Date.now()+12500
+     voice.leave(entry,Date.now())
    })
    socket.on('message',(raw,isBinary)=>{
      const now=Date.now()
-     if(now-windowStart>=1000){windowStart=now;count=0;actions=0}
+     if(now-windowStart>=1000){windowStart=now;count=0;actions=0;signals=0}
      if(isBinary)return socket.close(1008)
      if(socket.readyState!==1)return
      try{
        let m
        try{m=JSON.parse(raw.toString())}catch{}
-       if(++count>80)return socket.close(1008)
+       const signal=entry&&m?.type==='voice'&&m.action==='signal'
+       if(!signal&&raw.length>2048)return socket.close(1009)
+       if(signal?++signals>140:++count>80)return socket.close(1008)
        if(m===undefined)throw Error('无法识别的消息')
        if(!m||typeof m.type!=='string')throw Error('消息格式错误')
        if(!entry){
@@ -166,6 +174,7 @@ export function createLan({saveDir,tls,capacity=50,aoi=100,hz=10,ipLimit=60}={})
            if(!old?.restore||(!old.socket&&old.until<now))throw Error('重连已超时，请重新加入')
            if(old.socket){
              old.game.connection(old.id,false,now)
+             voice.leave(old,now)
              old.socket.close(4001)
            }
            entry=old;entry.socket=socket
@@ -187,20 +196,23 @@ export function createLan({saveDir,tls,capacity=50,aoi=100,hz=10,ipLimit=60}={})
 
        }else if(entry.socket===socket){
          if(m.type==='leave'){remove(entry);flushSaves();entry=null;return socket.close()}
+         if(m.type==='voice')return voice.receive(entry,m,now,raw.length)
          if(m.type!=='input'&&++actions>15)throw Error('操作太快，请稍后再试')
          const feedback=game.action(entry.id,m,now)
+         if(['travel','team','enter','floor','exit','spawn','unstuck','shuttle'].includes(m.type))voice.refresh(now)
          if(typeof feedback==='string'&&feedback)send(socket,{type:'notice',message:feedback})
        }
      }catch(e){send(socket,{type:'error',message:e.message.slice(0,120)})}
    })
  })
- let prior=Date.now()
+ let prior=Date.now(),nextVoice=0
  function pulse(){
    const started=performance.now(),now=Date.now(),dt=Math.min(.15,Math.max(0,(now-prior)/1000))
    lagMax=Math.max(lagMax,now-prior-50);prior=now
    for(const e of sessions.values())if(!e.socket&&now>=e.until)remove(e)
    // 20 Hz simulation, 5–10 Hz snapshots. No skipped frames enter the delta cache.
    if(sessions.size)game.tick(dt,now)
+   if(sessions.size&&now>=nextVoice){voice.refresh(now);nextVoice=now+100}
    if(sessions.size&&now+4>=broadcastAt){
      const period=1000/(now<limitUntil?5:hz)
      broadcastAt=Math.max(broadcastAt+period,now+period-15)
@@ -282,6 +294,11 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
  const saveDir=process.env.FZU_SAVE_DIR||path.resolve(root,'../local-data')
  const {guardSaves}=await import('./lib/save-lock.mjs')
  const lock=await guardSaves(saveDir).catch(err=>{console.error(err.message);process.exit(1)})
+ const autoTls=process.argv.includes('--voice')&&!tls
+ if(autoTls){
+   const {ensureTls}=await import('./tools/https26.mjs')
+   tls=ensureTls(path.join(saveDir,'tls'),process.env.FZU_HOST==='127.0.0.1'?[]:addresses())
+ }
  const env=process.env
  const app=createLan({tls,saveDir,capacity:env.FZU_CAPACITY,hz:env.FZU_HZ,
    aoi:env.FZU_AOI,ipLimit:env.FZU_IP_LIMIT??60})
@@ -289,10 +306,11 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
  try{port=await app.listen(Number(env.FZU_PORT||8094),env.FZU_HOST)}
  catch(e){if(e.code!=='EADDRINUSE'||env.FZU_PORT)throw e;port=await app.listen(0,env.FZU_HOST)}
  const url='http://127.0.0.1:'+port+'/'
- console.log('\n  福大 Online   /   V4.0.1  ·  局域网版\n\n  本机打开  '+url)
+ console.log('\n  福大 Online   /   V4.0.1 语音版  ·  局域网\n\n  本机打开  '+url)
  for(const u of app.urls)console.log('  同网设备  '+u)
  if(app.securePort)console.log('  本机安全  https://127.0.0.1:'+app.securePort+'/')
  for(const u of app.secureUrls)console.log('  同网安全  '+u)
+ if(autoTls)console.log('\n  语音版 · 手机开麦需要信任本次局域网证书，请先阅读「语音使用指南.md」。\n  仅分享此公用证书  '+tls.caPath+'\n  请当面核对 SHA-256  '+tls.fingerprint+'\n  请勿分享私钥或整个 local-data 目录。')
  console.log('\n  请保持窗口打开，按 Ctrl+C 关闭校园服务。\n')
  if(process.argv.includes('--open')&&process.platform==='win32')spawn('rundll32.exe',['url.dll,FileProtocolHandler',url],{windowsHide:true}).on('error',()=>{})
  let stopping=false

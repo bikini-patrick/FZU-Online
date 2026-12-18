@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="theme-color" content="#187b90"><title>福大 Online · 旗山校区 · V4.0.1</title>
+<meta name="theme-color" content="#187b90"><title>福大 Online · 旗山校区 · V4.0.1 语音版</title>
 <link rel="icon" href="data:,"><link rel="stylesheet" href="./style.css">
 <link rel="stylesheet" href="./v21.css">
 <link rel="stylesheet" href="./daily.css">
@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="./portrait24.css"><link rel="stylesheet" href="./v24.css">
 <link rel="stylesheet" href="./social25.css"><link rel="stylesheet" href="./v25.css">
 <link rel="stylesheet" href="./team26.css"><link rel="stylesheet" href="./fields26.css"><link rel="stylesheet" href="./v26.css">
-<link rel="stylesheet" href="./chat26.css">
+<link rel="stylesheet" href="./chat26.css"><link rel="stylesheet" href="./voice26.css">
 <link rel="stylesheet" href="./fitting28.css"><link rel="stylesheet" href="./packs28.css">
 <link rel="stylesheet" href="./passport.css"><link rel="stylesheet" href="./welcome40.css">
 <link rel="stylesheet" href="./invite40.css"><link rel="stylesheet" href="./landscape40.css">
@@ -41,15 +41,16 @@
     <div id="locations" role="group" aria-labelledby="locTitle"></div>
     <button class="primary" id="enter"><b>进入校园</b><span data-i="go"></span></button>
   </form>
-  <div class="edition"><span>V4.0.1 局域网版 · 非官方校园游戏</span>　<a style="color:inherit;letter-spacing:0;text-underline-offset:3px" href="./credits.html" target="_blank" rel="noopener noreferrer">地图 © OpenStreetMap 贡献者 · 许可与隐私</a></div>
+  <div class="edition"><span>V4.0.1 语音版 · 局域网 · 非官方校园游戏</span>　<a style="color:inherit;letter-spacing:0;text-underline-offset:3px" href="./credits.html" target="_blank" rel="noopener noreferrer">地图 © OpenStreetMap 贡献者 · 许可与隐私</a></div>
 </main>
 <main id="game" hidden>
  <canvas id="scene" tabindex="0"></canvas><div id="labels"></div>
  <div id="hud">
  <div class="hudLeft">
-  <div class="team"><button id="roomBtn" title="在线人数与菜单"><span data-i="users"></span><span id="roomLabel"></span></button><button id="chat" title="校园聊天 · Enter" aria-label="校园聊天" data-i="chat"></button><button id="emotes" title="动作与互动 N" aria-label="动作与互动" data-i="smile"></button></div>
+  <div class="team"><button id="roomBtn" title="在线人数与菜单"><span data-i="users"></span><span id="roomLabel"></span></button><button id="chat" title="校园聊天 · Enter" aria-label="校园聊天" data-i="chat"></button><button id="voice40" type="button" title="校园语音" aria-label="校园语音" aria-haspopup="dialog"></button><button id="emotes" title="动作与互动 N" aria-label="动作与互动" data-i="smile"></button></div>
   <div class="wallet22"><button id="life" class="team"></button><button id="journal" title="日常手帐 J" data-book="angler"><span data-i="book"></span>手帐</button><button id="hub26" title="校园生活 U">生活</button></div><button id="teamHint26" aria-label="我的小队"></button><button id="passport40" type="button">福大护照</button>
  </div>
+ <button id="talk40" type="button" hidden>按住说话</button>
  <button id="time" class="team"></button><span id="meter23" hidden></span>
  <div id="rightHud"><button id="mini" title="校园地图 M"><canvas id="radar" width="320" height="320"></canvas><strong>校园地图</strong></button>
  <div class="actions"><button id="menu" title="校园菜单" aria-label="校园菜单" class="circle" data-i="gear"></button><button id="view" title="切换视角 V" aria-label="切换视角" class="circle" data-i="eye"></button><button id="photo" class="circle" title="拍照 P" aria-label="拍照" data-i="photo"></button></div></div>

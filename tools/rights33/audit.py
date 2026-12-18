@@ -183,7 +183,7 @@ def lan_distribution(data):
     revised={CATALOG,'NOTICE.md','licenses/campus/README.md','licenses/project/TERMS.md',
              'docs/rights.json','docs/演示图复核.md',REGISTRY,HISTORY,SCREENSHOTS,
              'package-lock.json','package.json','.gitignore','.gitattributes',
-             '启动福大Online-V4.0.cmd','本机构建-V4.0.cmd'}|set(scripts)
+             '启动福大Online-V4.0.cmd','启动语音版-V4.0.cmd','本机构建-V4.0.cmd'}|set(scripts)
     revised.update(r['path'] for r in load(SCREENSHOTS)['files'])
     removed={'V3.3体验指南.html','玩法图鉴.html','启动福大Online-V3.3.cmd','本机构建-V3.3.cmd',
              'lib/hunt.mjs','lib/race.mjs','public/course.mjs','public/race.mjs'}

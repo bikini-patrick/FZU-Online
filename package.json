@@ -8,6 +8,8 @@
   },
   "scripts": {
     "start": "node server.mjs",
+    "start:voice": "node server.mjs --voice",
+    "check:voice": "node checks/voice402.mjs",
     "test": "node --test test/*.test.mjs",
     "check:browser": "node checks/browser40.mjs",
     "build": "node tools/build33.mjs",

@@ -20,7 +20,7 @@
     "public/tracks.mjs": "3f3aff8b4a2e3f3d35d94509bd76504e0c7c6bee353e431827ca048508c5686f",
     "public/fields26.mjs": "64cc6ca94a3f37964e5e5f5ca6b5720f126220d3d18ba15a95c01468e3b489fd"
   },
-  "replacement_inventory": "licenses/review.json 保留 V3.3 的替换记录。客户端核对日光选项和地图署名。V4.0.1 仅修改 world.mjs、indoors.mjs 的资源加载代码，两个脚本单列完整摘要。字形、色表、着色器和场景资源沿用历史内容。",
+  "replacement_inventory": "licenses/review.json 保留 V3.3 的替换记录。客户端核对日光选项和地图署名。V4.0.1 的 world.mjs、indoors.mjs 资源加载改动单列完整摘要。语音版增加本地联机、语音和 HTTPS 功能，不新增外部素材。字形、色表、着色器和场景资源沿用历史内容。",
   "updated_loaders": {
     "public/world.mjs": "81b47a14bb34fffdbfc4589d890c34ced5d2ad8c015b7d2548c54910db0bad04",
     "public/indoors.mjs": "1b748ed533654cee24a70c57c830912ece2d3fbe8292afccafa6cde247a0056c"

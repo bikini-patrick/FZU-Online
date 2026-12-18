@@ -1,4 +1,5 @@
 import './landscape40.mjs'
+import {createVoice} from './voice26.mjs'
 import {mountInvite} from './invite40.mjs'
 import {openFitting} from './fitting28.mjs'
 import {packNames28,packBytes28,lightBytes29,zoneBytes30} from './packs28.mjs'
@@ -129,12 +130,18 @@ async function online(){
 online()
 function send(v){if(ws?.readyState===1)ws.send(JSON.stringify(v))}
 function act(type,params={}){send({type,...params})}
+const voice=createVoice(send,toast)
+voice.bindHud($('#voice40'),$('#talk40'),()=>show('voice'))
+matchMedia('(orientation: portrait)').addEventListener('change',e=>{
+ if(e.matches&&document.documentElement.classList.contains('phone40'))voice.quiet()
+})
 let lastText26=0
 function unread(value){
  $('#chat').classList.toggle('unread26',value)
  $('#chat').setAttribute('aria-label',value?'校园聊天，有新消息':'校园聊天')
 }
 function quit(message,closing=false){
+ voice.reset()
  passport?.stop();passport=null;unread(false);lastText26=0
  intent++;clearTimeout(retryTimer);clearTimeout(waitTimer)
  session='';outage=0;lastFishing='';runner?.stop();runner=null;play?.releasePack28()
@@ -188,6 +195,7 @@ function connect(message,token){
      if(saveError)toast(saveWarning)
      if(data.temporary)toast(({'full':'存档名额已满。','unreadable':'服务器暂时无法读取存档。','write-failed':'服务器暂时无法写入存档。'}[data.storage]||'存档正在使用或暂不可用。')+'本次为临时进度。')
      session=data.token;meId=data.id;outage=0;return}
+   if(data.type==='voice')return voice.receive(data)
    if(data.type==='storage'){
      const was=saveError
      saveError=data.storage==='write-failed'
@@ -209,6 +217,7 @@ function connect(message,token){
    const prev=state
    data=expandState(data);state=data
    if(!state||!me())return
+   voice.update(meId,state.players,state.team?.mine)
    $('#load').hidden=true
    if(!runner){
      $('#welcome').hidden=true;$('#game').hidden=false
@@ -271,8 +280,9 @@ function connect(message,token){
  }
  sock.onclose=()=>{
    if(token!==intent||sock!==ws)return
+   voice.reset()
    runner?.release()
-   if(modal.open&&panel==='chat')modal.close()
+   if(modal.open&&(panel==='chat'||panel==='voice'))modal.close()
    if(!session)return quit('暂时无法连接校园，请稍后重试')
    outage||=Date.now()
    if(Date.now()-outage>10500)return quit('连接超时，请重新加入')
@@ -548,6 +558,9 @@ function show(key){
  }else if(key==='emotes'){
    title='动作与互动'
    body='<section class="social24"><h3>双人互动</h3><div id="peerList24">'+handPanel(state,me(),{btn,esc,icon},true)+'</div></section>'+emoteWheel(btn,runner.facing())
+ }else if(key==='voice'){
+   title='校园语音'
+   body='<section id="voicePanel40"></section>'
  }else if(key==='chat'){
    title='校园聊天'
    body='<div id="messages" role="log" aria-label="校园消息"></div><form id="talk"><select aria-label="发送频道" id="channel40"><option value="world">世界</option><option value="nearby">附近</option></select><input id="speech" class="url" aria-label="消息内容" autocomplete="off" maxlength="96" placeholder="和同学聊聊…" required><button class="primary">发送</button></form><small>每条最多 48 字。世界消息全校可见，附近消息只发给身边的同学。</small>'
@@ -556,7 +569,7 @@ function show(key){
    body='<div id="invite40">正在获取同网地址…</div>'
  }else if(key==='help'){
    title='怎么玩'
-   body='<h3>福大护照 · O</h3><p>选择出发地即可进入同一个校园。打开左上角的福大护照，按提示探索十二个地点、收集印章、解锁穿搭，保存校园明信片。想随意走走，也可以先不接任务。</p><h3>移动与聊天</h3><p>电脑用 WASD 移动、Shift 跑、空格跳、拖动环顾、E 互动、M 地图、V 切换视角。手机横屏游玩，左手摇杆移动，右手滑动环顾。按 Enter 或点聊天气泡，选世界或附近频道发送文字。按 P 保存无界面照片。</p><h3>入楼与换装</h3><p>沿台阶走近正门，按 E 互动或 T 进楼，按 Q 出门。按 I 开试衣间。校园菜单里还有画质设置和一键脱困。室内为玩法示意场景。</p>'
+   body='<h3>福大护照 · O</h3><p>选择出发地即可进入同一个校园。打开左上角的福大护照，按提示探索十二个地点、收集印章、解锁穿搭，保存校园明信片。想随意走走，也可以先不接任务。</p><h3>移动与聊天</h3><p>电脑用 WASD 移动、Shift 跑、空格跳、拖动环顾、E 互动、M 地图、V 切换视角。手机横屏游玩，左手摇杆移动，右手滑动环顾。按 Enter 或点聊天气泡，选世界或附近频道发送文字。点左上角麦克风，选附近或小队语音。选「按住说话」后，按住 Y 或屏幕按钮发言。按 P 保存无界面照片。</p><h3>入楼与换装</h3><p>沿台阶走近正门，按 E 互动或 T 进楼，按 Q 出门。按 I 开试衣间。校园菜单里还有画质设置和一键脱困。室内为玩法示意场景。</p>'
    body+='<h3>交通</h3><p>室外按 B 借还单车。W 踩踏，A / D 转向，Shift 加速，S 或空格刹车。手机前推摇杆踩踏，左右转向。到小白车站按 Z 乘车，Q 中途下车。</p>'
    body+='<h3>旗山手帐 · J</h3><p>在校园生活点击左上角的手帐，前往湖边钓鱼、给三只校园猫喂食，或到晋江楼和图书馆探索第二层。靠近目标按 E 互动，T 可切换楼层，Q 出楼。建筑内部按玩法设计。</p>'
    body+='<h3>校园终端 · H</h3><p>接单后亲自跑腿，或从嘉锡大道、图书馆报名校园跑。小卖部出售雨伞、挂件、短租单车和日卡。明信片页列出六个取景任务。按 1–8 做动作，点击左上角笑脸或按 N 查看全部动作。按 K 可从正面查看人物。</p><h3>双人互动</h3><p>校园生活中，两位空手步行的玩家走到 3 米内，点击“牵手”再等对方同意。按 N 可选择握手、击掌、拥抱、合照、同坐、跟随和双人骑行。邀请方控制步伐，牵手可用 Shift 或“跑”加速，另一位可以转动视角。任何一方都能结束互动。遇到地形卡住，请先结束活动并在校园菜单选择“一键脱困”。断线、换场地或前方太窄会自动松手。</p><h3>室内生活</h3><p>在食堂窗口点餐、退到餐桌落座。教室可选前后排并限时答题。图书馆可开灯自习、找书，宿舍能上床、卧谈和复习。E 互动，G 快速体验。</p>'
@@ -597,8 +610,9 @@ function show(key){
    body+=row(btn('help','玩法说明','choice')+btn('sound',on?'关闭音效':'开启音效','choice')+btn('sky','时间天气','choice'))
    body+=row(btn('terminal','校园终端','choice','orders')+btn('journal','旗山手帐','choice')+btn('life','校园卡','choice'))
    body+=row(btn('spawn','回出生点','choice')+btn('unstuck','一键脱困','choice')+(!me().shuttle&&!state.errand?.job&&!me().inside&&!me().bike&&!me().fishing?btn('studio','自由摄影','choice'):''))
-   body+=btn('invite','邀请同学','choice')+btn('quit','离开校园','choice danger')+'<h3>附近同学</h3><div id="roster40">'+roster()+'</div>'
+   body+=btn('voice','校园语音','choice')+btn('invite','邀请同学','choice')+btn('quit','离开校园','choice danger')+'<h3>附近同学</h3><div id="roster40">'+roster()+'</div>'
  }
+ voice.releaseHold()
  panel=key;runner?.release();$('#toast').hidden=true
  $('#modal h2').textContent=title;$('#content').innerHTML=body+'<p id="feedback"></p>'
  if(key==='chat'){
@@ -614,6 +628,7 @@ function show(key){
      lastText26=Date.now();act('chat',{text,channel});input.value='';input.focus()
    }
  }
+ if(key==='voice')voice.mount($('#voicePanel40'))
  if(key==='invite')mountInvite($('#invite40'))
  if(key==='journal')updateBook(state)
  if(!modal.open)modal.showModal()
@@ -629,6 +644,7 @@ async function command(action,value){
    return act('hand',{action:action.slice(5),...JSON.parse(value)})
  }
  if(action==='emotes')return show('emotes')
+ if(action==='voice')return show('voice')
  if(action==='face24'){modal.close();return runner.face()}
  if(action==='shuttle'&&value){
    modal.close()
@@ -675,7 +691,7 @@ async function command(action,value){
    return
  }
  modal.close()
- if(action==='studio')return runner.studioMode(true)
+ if(action==='studio'){voice.quiet();return runner.studioMode(true)}
  if(action==='parkEnter'){runner.reset();return act('enter',{place:value,returnBike:true})}
  if(action==='bike')return act('bike',{action:me().bike?'return':'rent'})
  if(action==='emote')return act('emote',{id:gestures.find(r=>r[1]===value)?.[0]})
@@ -698,6 +714,7 @@ for(const [key,val] of Object.entries({menu:'room',roomBtn:'room',time:'sky',lif
 $('#passport40').addEventListener('click',()=>runner?.release(),true)
 window.addEventListener('keydown',e=>{
  if(!runner||document.querySelector('dialog[open]')||passport?.blocked()||e.repeat||e.defaultPrevented)return
+ if(e.code==='KeyY'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.isComposing&&!runner.studio())return voice.hold('key')
  if(e.code==='KeyO')return command('passport')
  if(e.code==='KeyI')return fitting()
  if(e.key==='Enter'&&!e.isComposing&&!e.target.closest?.('button,input')){e.preventDefault();return show('chat')}

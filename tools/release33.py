@@ -6,7 +6,7 @@ DIST=ROOT/'dist'
 TAG='v4.0.1'
 ARCHIVES={edition:f'FZU-Online-{TAG}-{edition}.zip' for edition in ('source','game')}
 SOURCE_URL=f"https://github.com/bikini-patrick/FZU-Online/releases/download/{TAG}/{ARCHIVES['source']}"
-RUNTIME=['LICENSE','server.mjs','package.json','package-lock.json','启动福大Online-V4.0.cmd',
+RUNTIME=['LICENSE','server.mjs','package.json','package-lock.json','启动福大Online-V4.0.cmd','启动语音版-V4.0.cmd','语音使用指南.md',
  'lib','public','tools/https26.mjs','node_modules/ws','licenses','NOTICE.md','SECURITY.md','开始游戏.md']
 SOURCE=['test','checks','model','community','docs','tools','.github','.gitattributes','.gitignore',
  'README.md','验证说明.md','本机构建-V4.0.cmd','CONTRIBUTING.md','CODE_OF_CONDUCT.md']
