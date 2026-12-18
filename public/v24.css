@@ -2,8 +2,6 @@
 @media(min-width:761px) and (max-height:855px){
  #setup{padding:15px 20px 18px}
  #setup .field{margin:10px 0 6px}
- #setup .switch button{height:36px}
- #setup .modes button{min-height:70px;padding:5px}
  #setup .name{height:39px}
  #setup #enter{margin-top:12px;min-height:42px}
  #setup #locations img{height:42px}
@@ -13,7 +11,6 @@
  #welcome{padding-block:60px 17px}
  #welcome header{top:8px}
  #setup .field{margin:6px 0 5px}
- #setup .modes button{min-height:64px}
  #setup #locations img{height:36px}
  #setup #portraits24{--portrait-height:53px;margin-top:7px}
 }
@@ -22,8 +19,6 @@
  .skyart{height:clamp(245px,73vw,475px)}
  #setup .field{margin:11px 0 6px}
 }
-@media(max-width:370px){#colors button{width:24px;height:24px}#setup .modes b{font-size:11px}}
-@media(min-width:761px) and (max-width:899px){#setup .modes b{font-size:13px}}
 #together24{max-width:100%;color:white;font-size:14px}
 #together24 strong,.social24 strong{max-width:10em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .offer24,.pair24{background:#0d4953ef;border:1px solid #dafff494;color:white;box-shadow:0 4px 16px #08264326}

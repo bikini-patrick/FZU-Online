@@ -37,15 +37,13 @@ test('两店验柜台、余额、连点和猫粮上限，按北京时间跨日�
  assert.throws(()=>claim(now+5000))
  assert.equal(p.life.term.daily.stop,0)
 })
-test('衣橱更新不可部分提交，宿舍配色重选免费，集齐后成就跨日保留',()=>{
+test('旧衣橱入口不能覆盖新穿搭，宿舍配色重选免费，集齐后成就跨日保留',()=>{
  const p=player()
  const wear=o=>marketAction(p,{action:'wear',...o},now)
  assert.throws(()=>wear({outfit:1}))
  p.inside='dorm'
  assert.throws(()=>wear({hair:2,color:6}))
  assert.equal(p.hair,0)
- wear({hair:1,outfit:1,color:3})
- assert.deepEqual([p.hair,p.outfit,p.color],[1,1,3])
  for(const id of [3,1,2,3,0,3])marketAction(p,{action:'theme',id},now)
  assert.equal(p.life.coins,34)
  const claim=at=>marketAction(p,{action:'claim',tab:'badges',id:'decorCount'},at)

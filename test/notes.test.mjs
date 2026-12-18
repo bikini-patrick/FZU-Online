@@ -4,7 +4,7 @@ import {Game} from '../lib/game.mjs'
 import {notifyPlayer} from '../lib/campus.mjs'
 
 function room(){
- const game=new Game({code:'123456'})
+ const game=new Game({mode:'free',code:'123456'})
  for(const id of ['a','b'])game.join({id,name:id},0)
  return game
 }

@@ -44,7 +44,7 @@ export function ballPoint(s,age){
  return [x+(endX-x)*u+cos(f.az)*forward,y+(endY-y)*u+sin(f.az)*forward,Math.max(z0,h)]
 }
 export function sportNext(state,p){
- if(!state?.sports||state.mode!=='free'||!nearField(p)||p.bike||p.shuttle||p.partner||p.fishing||p.seat||p.parcel||state.errand?.job||state.hand||state.now<state.sports.ready)return null
+ if(!state?.sports||state.mode!=='passport'||!nearField(p)||p.bike||p.shuttle||p.partner||p.fishing||p.seat||p.parcel||state.errand?.job||state.hand||state.now<state.sports.ready)return null
  return state.sports.aim?.stage||'aim'
 }
 export function sportHud(state,p,{btn,esc}){
@@ -262,7 +262,7 @@ export function createFields(g){
    }
  }
  return (vp,eye,opts,state,p)=>{
-   if(state.mode!=='free'||p.inside||!fields.some(f=>hypot(eye[0]-f.tx,eye[1]-f.ty)<85))return
+   if(state.mode!=='passport'||p.inside||!fields.some(f=>hypot(eye[0]-f.tx,eye[1]-f.ty)<85))return
    if(!buffers)buffers=setup()
    if(state.now!==previous){previous=state.now;stamp=performance.now()}
    const now=opts.serverNow??state.now+Math.min(100,performance.now()-stamp)

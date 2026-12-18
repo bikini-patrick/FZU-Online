@@ -1,3 +1,4 @@
+import {createDecoder} from '../public/network40.mjs'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {on,once} from 'node:events'
@@ -13,7 +14,7 @@ const close=(x,y)=>assert.ok(Math.abs(x-y)<1e-5,x+' ≠ '+y)
 const hand=(action,to,kind,until=12100)=>({type:'hand',action,to,kind,until})
 const input=(az,run=true)=>({type:'input',x:Math.cos(az),y:Math.sin(az),az,run})
 function room(map='library'){
-  const g=new Game({map,code:'123456'})
+  const g=new Game({mode:'free',map,code:'123456'})
   g.join({name:'阿明',id:'a',hair:1,outfit:2},0)
   g.join({name:'莉莉',id:'b',gender:'female',hair:2,outfit:1},0)
   g.join({name:'<叶子>',id:'c',hair:{},outfit:3},0)
@@ -133,7 +134,7 @@ test('室内和余额不足拒绝骑行，操作失败不发生扣款或位移',
  assert.throws(()=>g.action('a',hand('invite','b','ride'),5200),/室外/)
 })
 
-test('脱困只退到附近空地，室内不跳楼层，不能在比赛和任务中滥用',()=>{
+test('脱困只退到附近空地，室内不跳楼层，不能在任务中滥用',()=>{
  const g=room(),a=g.players.get('a')
  const before={...a}
  assert.match(g.action('a',{type:'unstuck',x:1024,y:1024},10),/空地/)
@@ -151,10 +152,6 @@ test('脱困只退到附近空地，室内不跳楼层，不能在比赛和任�
  Object.assign(a,{inside:'stacks',x:4,y:-2,z:0})
  assert.match(g.action('a',{type:'unstuck'},17000),/入口/)
  close(a.x,0);close(a.y,-4)
- for(const mode of ['hunt','hide','race']){
-   g.action('a',{type:'settings',mode},25000)
-   assert.throws(()=>g.action('a',{type:'unstuck'},26000),/校园生活/)
- }
 })
 
 test('局域网压缩与无扩展客户端同房，发型与服饰仍完整同步',async t=>{
@@ -168,9 +165,10 @@ test('局域网压缩与无扩展客户端同房，发型与服饰仍完整同�
    await once(socket,'open',{signal})
    assert.equal(socket.extensions.includes('permessage-deflate'),flag)
    const data=on(socket,'message',{signal})
+   const decode=createDecoder()
    const next=async predicate=>{
      while(true){
-       const m=JSON.parse((await data.next()).value[0])
+       const m=decode(JSON.parse((await data.next()).value[0]))
        if(m.type==='error')assert.fail(m.message)
        if(predicate(m))return m
      }

@@ -8,7 +8,6 @@
  #welcome{padding-top:59px;padding-bottom:20px}#welcome header{top:8px}
  #setup .field{margin:7px 0 5px}#setup .look25{margin-top:6px}
  #setup .look25 button{min-height:31px}#setup #locations img{height:36px}
- #setup .modes button{min-height:60px}
 }
 @media(max-width:375px){.look25 button{padding:0 8px;gap:5px}}
 

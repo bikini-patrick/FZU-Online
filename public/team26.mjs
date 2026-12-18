@@ -20,20 +20,20 @@ export function teamHint(state,p){
 }
 export function teamPanel(state,p,{btn,esc}){
  const {mine:t,open,cooldowns}=state.team??{mine:null,open:[],cooldowns:{}}
- const nick=id=>esc(state.players.find(q=>q.id===id)?.name??'同学')
+ const nick=(id,fallback)=>esc(state.players.find(q=>q.id===id)?.name??fallback??'同学')
  const act=(label,data,style='t26main')=>btn('team',label,style,JSON.stringify(data))
  const later=kind=>'<small class="t26wait">'+cooldowns[kind]+' 秒后</small>'
  let html=''
  if(!t){
    if(open.length){
      html+='<h3>正在招募</h3>'
-     for(const m of open)html+='<section><div><b>'+teamTasks[m.kind].name+' · '+m.count+'/8</b><small>队长 '+nick(m.leader)+'</small></div>'+
+     for(const m of open)html+='<section><div><b>'+teamTasks[m.kind].name+' · '+m.count+'/8</b><small>队长 '+nick(m.leader,m.leaderName)+'</small></div>'+
        (cooldowns[m.kind]?later(m.kind):act('加入',{action:'join',id:m.id}))+'</section>'
    }
    html+='<h3>发起合作 · 2–8 人</h3>'
    for(const [kind,a] of Object.entries(teamTasks))html+='<section><div><b>'+a.name+'</b><em>每人 +¥'+a.reward+'</em><small>'+a.tip+'</small></div>'+
      (cooldowns[kind]?later(kind):act('发起',{action:'create',kind}))+'</section>'
-   html+='<p>同一房间的同学可自愿加入。队长开始后有 6 分钟完成任务，同一项目完成后冷却 90 秒。</p>'
+   html+='<p>校园里的同学可自愿加入。队长开始后有 6 分钟完成任务，同一项目完成后冷却 90 秒。</p>'
  }else{
    const a=teamTasks[t.kind],captain=p.id===t.leader,id=t.id
    html+='<div class="t26header"><b>'+a.name+'</b><em>每人 +¥'+a.reward+'</em><small>'+
@@ -42,7 +42,7 @@ export function teamPanel(state,p,{btn,esc}){
    if(!t.active)html+='<p>已加入 '+t.members.length+'/8 人 · '+(captain?'全员到齐后由你开始':'等待队长开始')+'</p>'
    for(const m of t.members){
      const value=m.value>=a.goal?'完成':m.value+'/'+a.goal+' '+a.unit
-     html+='<section><div><b>'+nick(m.id)+'</b>'+(m.id===t.leader?'<em>队长</em>':'')+(m.id===p.id?'<em>我</em>':'')+
+     html+='<section><div><b>'+nick(m.id,m.name)+'</b>'+(m.id===t.leader?'<em>队长</em>':'')+(m.id===p.id?'<em>我</em>':'')+
        (t.active?'<progress max="'+a.goal+'" value="'+m.value+'"></progress>':'')+'</div>'+
        (t.active?'<small>'+value+'</small>':'')+
        (captain&&m.id!==p.id?act('移出',{action:'remove',id,to:m.id},'t26muted'):'')+'</section>'

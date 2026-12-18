@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="theme-color" content="#187b90"><title>福大 Online · 旗山校区 · V3.3</title>
+<meta name="theme-color" content="#187b90"><title>福大 Online · 旗山校区 · V4.0</title>
 <link rel="icon" href="data:,"><link rel="stylesheet" href="./style.css">
 <link rel="stylesheet" href="./v21.css">
 <link rel="stylesheet" href="./daily.css">
@@ -11,51 +11,50 @@
 <link rel="stylesheet" href="./portrait24.css"><link rel="stylesheet" href="./v24.css">
 <link rel="stylesheet" href="./social25.css"><link rel="stylesheet" href="./v25.css">
 <link rel="stylesheet" href="./team26.css"><link rel="stylesheet" href="./fields26.css"><link rel="stylesheet" href="./v26.css">
-<link rel="stylesheet" href="./voice26.css"><link rel="stylesheet" href="./chat26.css">
+<link rel="stylesheet" href="./chat26.css">
 <link rel="stylesheet" href="./fitting28.css"><link rel="stylesheet" href="./packs28.css">
+<link rel="stylesheet" href="./passport.css"><link rel="stylesheet" href="./welcome40.css">
+<link rel="stylesheet" href="./invite40.css"><link rel="stylesheet" href="./landscape40.css">
 </head>
 <body>
 <main id="welcome">
   <div class="skyart"></div>
-  <header><div class="status"><i></i><span id="online">连接中</span></div><button class="circle" id="settings" title="画质与操作" aria-label="画质与操作" data-i="sliders"></button><button class="circle" id="sound" title="音效" aria-label="音效"></button><button class="circle" id="help" title="玩法说明" aria-label="玩法说明" data-i="help"></button></header>
+  <header><div class="status"><i></i><span id="online">连接中</span></div><button class="circle" id="lanInvite" title="邀请同学" aria-label="邀请同学" data-i="invite"></button><button class="circle" id="settings" title="画质与操作" aria-label="画质与操作" data-i="sliders"></button><button class="circle" id="sound" title="音效" aria-label="音效"></button><button class="circle" id="help" title="玩法说明" aria-label="玩法说明" data-i="help"></button></header>
   <div class="logo">
     <h1><b>福大</b><em>Online</em><svg viewBox="0 0 100 90"><path d="M5 81Q54 69 31 54C14 46 25 77 59 41" fill="none" stroke="white" stroke-dasharray="6 6" stroke-width="3"/><path d="M28 24L98 4 68 63 57 37Z" fill="white"/><path d="M57 37L98 4 49 32 45 53 61 45" fill="#addffc"/></svg></h1>
     <div class="loc"><span data-i="pin"></span>福州大学 · 旗山校区</div>
   </div>
   <form id="setup" class="paper">
-    <div class="switch"><button type="button" id="newRoom" aria-pressed="true"><span data-i="plus"></span>创建房间</button><button id="joinRoom" type="button"><span data-i="users"></span>加入房间</button></div>
+    <div class="passHeading">
+      <span class="passIcon"><svg viewBox="0 0 32 36" fill="none" aria-hidden="true"><path d="M5 4 25 1v5M6 6h20a2 2 0 0 1 2 2v24a2 2 0 0 1-2 2H6a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3Z"/><circle cx="15.5" cy="18" r="7"/><ellipse cx="15.5" cy="18" rx="3" ry="7"/><path d="M9 18h13m-11 11h9"/></svg></span>
+      <div><h2>福大护照</h2><span>QISHAN CAMPUS</span></div>
+      <div id="collection40" aria-label="已收集的印章">0 / 12 章</div>
+    </div>
     <div class="field"><label for="name">玩家昵称</label><button type="button" id="shuffle" title="随机昵称"><span data-i="dice"></span>随机</button></div>
     <div class="name"><span data-i="user"></span><input id="name" maxlength="12" placeholder="给自己起个名字" required autocomplete="off"></div>
     <div id="portraits24" role="group" aria-label="选择角色"></div>
-    <div class="look25" role="group" aria-label="个人形象">
-      <button id="fitting28" type="button" title="试衣间 · 360° 查看形象"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 7 6-4c.5 5 7.5 5 8 0l6 4-3 6-2-1v9H7v-9l-2 1z"/></svg>试衣间</button>
-      <button type="button" id="hair25" title="切换发型"><small>发型</small><b></b><span aria-hidden="true">›</span></button>
-      <button type="button" id="outfit25" title="切换穿搭"><small>穿搭</small><b></b><span aria-hidden="true">›</span></button>
-    </div>
-    <div class="field colors"><b>角色配色</b><div id="colors"></div></div>
-    <div id="creation">
-     <div class="field">游戏模式</div>
-     <div class="modes"><button type="button" data-mode="free" aria-pressed="true"><span data-i="book"></span><b>校园生活</b><small>1–8 人</small></button><button type="button" data-mode="hide"><span data-i="box"></span><b>躲猫猫</b><small>2–8 人</small></button><button type="button" data-mode="race"><span data-i="bike"></span><b>骑行竞速</b><small>1–8 人</small></button><button type="button" data-mode="hunt" aria-pressed="false"><span data-i="hunt"></span><b>校园寻宝</b><small>2–8 人</small></button></div>
-     <div class="field" id="locTitle">出发地点</div><div id="locations"></div><div id="tracks" hidden></div>
-    </div>
-    <div id="joining" hidden><div class="field"><label for="code">六位房间号</label></div><input id="code" autocomplete="off" placeholder="000000" inputmode="numeric" maxlength="6"><p>请和房主连接同一局域网，输入房间号或打开房主分享的链接。</p></div>
-    <button class="primary" id="enter"><b>创建并进入</b><span data-i="go"></span></button>
+    <button id="fitting28" type="button" title="试衣间 · 360° 查看形象">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 7 6-4c.5 5 7.5 5 8 0l6 4-3 6-2-1v9H7v-9l-2 1z"/></svg>
+      试衣间<span id="outfit40"></span><span data-i="go"></span>
+    </button>
+    <div class="field" id="locTitle">出发地点</div>
+    <div id="locations" role="group" aria-labelledby="locTitle"></div>
+    <button class="primary" id="enter"><b>进入校园</b><span data-i="go"></span></button>
   </form>
-  <div class="edition"><span>V3.3 · 非官方校园游戏</span>　<a style="color:inherit;letter-spacing:0;text-underline-offset:3px" href="./credits.html" target="_blank" rel="noopener noreferrer">地图 © OpenStreetMap 贡献者 · 许可</a></div>
+  <div class="edition"><span>V4.0 局域网版 · 非官方校园游戏</span>　<a style="color:inherit;letter-spacing:0;text-underline-offset:3px" href="./credits.html" target="_blank" rel="noopener noreferrer">地图 © OpenStreetMap 贡献者 · 许可与隐私</a></div>
 </main>
 <main id="game" hidden>
  <canvas id="scene" tabindex="0"></canvas><div id="labels"></div>
  <div id="hud">
  <div class="hudLeft">
-  <div class="team"><button id="roomBtn"><span data-i="users"></span><span id="roomLabel"></span></button><button id="mic26" hidden></button><button id="chat" title="房间聊天 · Enter" aria-label="房间聊天" data-i="chat"></button><button id="emotes" title="动作与互动 N" aria-label="动作与互动" data-i="smile"></button><button id="invite" title="邀请好友" aria-label="邀请好友" data-i="invite"></button></div>
-  <div class="wallet22"><button id="life" class="team"></button><button id="journal" title="日常手帐 J" data-book="angler"><span data-i="book"></span>手帐</button><button id="hub26" title="校园生活 U">生活</button></div><button id="teamHint26" aria-label="我的小队"></button><div id="tally"></div>
+  <div class="team"><button id="roomBtn" title="在线人数与菜单"><span data-i="users"></span><span id="roomLabel"></span></button><button id="chat" title="校园聊天 · Enter" aria-label="校园聊天" data-i="chat"></button><button id="emotes" title="动作与互动 N" aria-label="动作与互动" data-i="smile"></button></div>
+  <div class="wallet22"><button id="life" class="team"></button><button id="journal" title="日常手帐 J" data-book="angler"><span data-i="book"></span>手帐</button><button id="hub26" title="校园生活 U">生活</button></div><button id="teamHint26" aria-label="我的小队"></button><button id="passport40" type="button">福大护照</button>
  </div>
  <button id="time" class="team"></button><span id="meter23" hidden></span>
  <div id="rightHud"><button id="mini" title="校园地图 M"><canvas id="radar" width="320" height="320"></canvas><strong>校园地图</strong></button>
- <div class="actions"><button id="menu" title="房间菜单" aria-label="房间菜单" class="circle" data-i="gear"></button><button id="view" title="切换视角 V" aria-label="切换视角" class="circle" data-i="eye"></button><button id="photo" class="circle" title="拍照 P" aria-label="拍照" data-i="photo"></button></div></div>
- <div id="speed" hidden></div><div id="startSign" hidden></div>
- <div id="blind" hidden><span data-i="eye"></span><strong>让大家先藏好</strong><b></b><p>倒计时结束后，靠近可疑物品进行抓捕。</p></div>
- <div id="sports26"></div><div id="centerHud"><div id="boundary" hidden>已到活动边界，请向场内移动</div><div id="bite22" hidden><b></b></div><div id="together24" role="group" aria-label="同学互动" hidden></div><div id="objective"></div><div id="quick"></div></div>
+ <div class="actions"><button id="menu" title="校园菜单" aria-label="校园菜单" class="circle" data-i="gear"></button><button id="view" title="切换视角 V" aria-label="切换视角" class="circle" data-i="eye"></button><button id="photo" class="circle" title="拍照 P" aria-label="拍照" data-i="photo"></button></div></div>
+ <div id="speed" hidden></div>
+ <div id="sports26"></div><div id="centerHud"><div id="bite22" hidden><b></b></div><div id="together24" role="group" aria-label="同学互动" hidden></div><button id="stamp40" type="button" hidden></button><div id="objective"></div><div id="quick"></div></div>
  <div id="keys">WASD 移动　 ·　 Shift 跑　 ·　 空格 跳　 ·　 拖动环顾　 ·　 M 地图　 ·　 V 视角</div>
  <div id="touch"><div id="pad"><i></i></div><button id="sprint">跑</button><button id="jump" data-i="jump" aria-label="跳跃"></button></div>
  </div>

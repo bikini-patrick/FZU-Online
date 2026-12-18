@@ -1,7 +1,6 @@
 import {shelves,themes,themeCost,dailyGoals,badges,countFor} from './market26.mjs'
 import {teamPanel} from './team26.mjs'
 const pages=[['today','今日'],['badges','成就'],['team','组队'],['closet','宿舍']]
-const colors=['#fc714b','#3585dc','#f1b232','#14856b','#7c5ac8','#fc92b9']
 const targets={steps:['avenue','大道'],fish:['lake','湖畔'],pets:['ginger','找猫'],stop:['food','食堂'],tries:['hoop','球场'],ship:['food','接单'],scored:['goal','球场'],teams:['team','组队'],fishCount:['pond','水岸'],deliveries:['food','接单'],credits:['study','自习'],decorCount:['dorm','回宿舍']}
 export function hubBody(tab,state,p,{btn,esc}){
  const a=state.life,t=a.term
@@ -25,17 +24,13 @@ export function hubBody(tab,state,p,{btn,esc}){
  else if(tab==='closet'){
    if(p.inside!=='dorm')view='<section class="row26"><div><b>64 号楼 · 衣橱与布置</b><small>进宿舍后可以换发型、穿搭和房间配色。</small></div>'+go('dorm','去宿舍')+'</section>'
    else{
-     const wear=(key,k)=>({action:'wear',[key]:k})
-     for(const [key,label,names] of [['hair','发型',p.gender==='female'?['马尾','短发','双丸子']:['短发','侧分','卷发']],['outfit','穿搭',['校服','运动','休闲']],['color','配色',colors]]){
-       const chips=names.map((word,k)=>act(key==='color'?'<i class="dye26" style="background:'+word+'" aria-label="'+['橘红','天蓝','金黄','薄荷','紫罗兰','樱粉'][k]+'"></i>':word,wear(key,k),p[key]===k?'on26':'')).join('')
-       view+='<div class="wear26"><b>'+label+'</b>'+chips+'</div>'
-     }
+     view+='<section class="row26"><div><b>我的衣橱</b><small>自由搭配，再试试护照奖励。</small></div>'+btn('fitting','试衣间','go26')+'</section>'
      view+='<h3>宿舍布置</h3>'
      for(const [i,title] of themes.entries()){
        const owned=t.owned.includes(i)
        view+='<section class="row26"><b><i class="fabric26" style="background:'+['#d7b080','#5187b1','#54886f','#d7888b'][i]+'"></i>'+title+'</b>'+(i===t.decor?'<em>使用中</em>':act(owned?'换上':'¥'+themeCost[i]+' 解锁',{action:'theme',id:i},owned?'go26':'get26'))+'</section>'
      }
-     view+='<p>宿舍布置只改变自己的视角。更换造型后，同房间的伙伴也能看到。</p>'
+     view+='<p>宿舍布置只改变自己的视角。更换造型后，附近的同学也能看到。</p>'
    }
  }else{
    const daily=tab==='today',list=daily?dailyGoals:badges,collected=daily?t.claimed:t.badges

@@ -1,13 +1,13 @@
-// 新入房时 prev 为空。同一会话短线重连保留 prev，按序号补齐漏看的个人通知。
+// 新进入时 prev 为空。同一会话短线重连保留 prev，按序号补齐漏看的个人通知。
 export function personalNotice(prev,data){
   const seen=prev?.note?.seq??0
-  if(prev?.mode!=='free'||data.mode!=='free'||!(data.note?.seq>seen))return ''
+  if(prev?.mode!=='passport'||data.mode!=='passport'||!(data.note?.seq>seen))return ''
   return (data.notes??[data.note]).filter(n=>n.seq>seen).map(n=>n.text).join(' · ')
 }
 
-// 全房事件、聊天和个人结算共用一个浮层。同一份状态只能写一次。
+// 校园事件、聊天和个人结算共用一个浮层。同一份状态只能写一次。
 export function stateNotice(prev,data,chat=''){
-  const event=prev&&prev.phase===data.phase&&prev.event?.id!==data.event?.id?data.event?.text:''
+  const event=prev&&prev.phase===data.phase&&prev.event?.id!==data.event?.id?(data.events?.map(e=>e.text).join(' · ')||data.event?.text):''
   return [event,personalNotice(prev,data),chat].filter(Boolean).join(' · ')
 }
 

@@ -16,13 +16,13 @@
 | 校园导览 | [分地点条目](community/README.md) | 修改单个 JSON，构建后验证地图和任务板 |
 | 建筑和路网 | [模型说明](model/README.md) | 标注尺寸依据，保留动线，检查碰撞、室内外切换和地图方向 |
 | 立面、植被、水面 | public/landscape.mjs、public/world.mjs | 白天、夜晚、雨天，标准和高档对照，检查远景闪烁 |
-| 角色动作 | public/avatar.mjs、body28.mjs、face28.mjs | 两人牵手上台阶、近看表情与远景开销 |
-| 局域网与玩法 | server.mjs、lib、public/client.mjs | 一台电脑开房，另一个客户端同步操作，测试重连和切换模式 |
+| 角色动作 | public/studentRig40.mjs、studentWear40.mjs、sheetMesh.mjs | 两人牵手上台阶、近看表情与远景开销 |
+| 局域网与玩法 | server.mjs、lib、public/client.mjs | 一台电脑开房，另一个客户端同步操作，测试重连和存档恢复 |
 | 烘焙 | [近景](tools/bake33/README.md)、[全校园](tools/bake30/README.md) | 同步提交脚本和清单，保存输入摘要与同刻同机位对照，损坏时回退 |
 
 使用 Node.js 24，源码目录若缺依赖，先执行 `npm ci --ignore-scripts`。已有本地依赖的候选包可直接 `npm run build`。只校验时运行 `npm run check`。校验读取已生成的资源并运行自动测试，地图重建和 Blender 烘焙为单独流程。
 
-浏览器测试需要本机 Chrome 与 Playwright，可在测试副本执行 `npm install --no-save --package-lock=false --ignore-scripts playwright`。用 PowerShell 7 运行 `pwsh -File checks/regression33.ps1`，再按 [验证说明](验证说明.md) 核验新功能。帧率对比请单独跑，避免录屏、渲染或其他 GPU 测试干扰。
+浏览器测试需要本机 Chrome 与 Playwright，可在测试副本执行 `npm install --no-save --package-lock=false --ignore-scripts playwright`。运行 `npm run check:browser`，再按 [验证说明](验证说明.md) 核验新功能。帧率对比请单独跑，避免录屏、渲染或其他 GPU 测试干扰。
 
 ## 合并规范
 

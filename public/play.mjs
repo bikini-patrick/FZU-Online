@@ -8,8 +8,6 @@ import {gestures} from './campus.mjs'
 import {roomById,catById} from './places22.mjs'
 import {spots} from './spots.mjs'
 import {prefs,dateLight} from './options.mjs'
-import {raceCourse} from './course.mjs'
-import {trackById} from './race.mjs'
 import {makeFinish} from './finish.mjs'
 import {ambience} from './ambience.mjs'
 import {g,loadCampus,makeMatrix} from './world.mjs'
@@ -19,7 +17,7 @@ import {createRooms} from './indoors.mjs'
 import {places,destinations,indoorHeight,npcs,wildlife} from './life.mjs'
 import {entrances,librarySteps,doorAt,campusHeight,isDining,activityId,outside} from './entrances.mjs'
 import {createSigns} from './signs.mjs'
-import {maps,move} from './rules.mjs'
+import {move} from './rules.mjs'
 const $=s=>document.querySelector(s), cvs=$('#scene'), labels=$('#labels'),pad=$('#pad')
 const {cos,sin,PI,hypot,min,max}=Math, clamp=(x,l,h)=>max(l,min(x,h)),dist=(a,b)=>hypot(a.x-b.x,a.y-b.y)
 const atlas=new Image()
@@ -33,8 +31,8 @@ atlas.onload=()=>{
 atlas.src='assets/map.svg'
 const mobile=matchMedia('(pointer:coarse)').matches
 const mini=$('#radar').getContext('2d')
-function radar(p,az,all,zone,track,pings,daily,goals,route){
- const range=zone?zone.r+15:110,k=160/range
+function radar(p,az,all,goals,route,checkpoint){
+ const range=110,k=160/range
  mini.fillStyle='#e2ead9';mini.fillRect(0,0,320,320)
  mini.save();mini.translate(160,160);mini.scale(k,k)
  if(p.inside){
@@ -44,26 +42,18 @@ function radar(p,az,all,zone,track,pings,daily,goals,route){
    if(floor)for(const [l,r,b,t] of floor.walls)mini.fillRect(l,-t,r-l,t-b)
    else{mini.fillRect(-7,-6,4.6,9);mini.fillRect(2.4,-6,4.6,9)}
    mini.fillStyle='#058971';mini.beginPath();mini.arc(0,-(floor?.point[1]??3),.6,0,7);mini.fill()
+   if(checkpoint){
+     mini.fillStyle='#df603e';mini.beginPath();mini.arc(checkpoint.x,-checkpoint.y,1.16,0,7);mini.fill()
+     mini.lineWidth=.34;mini.strokeStyle='#fff';mini.stroke()
+   }
  }else{
    if(atlas.naturalWidth)mini.drawImage(tile,-1100-p.x,-1100+p.y,2200,2200)
-   if(daily)for(const spot of spots){
+   for(const spot of spots){
      const x=spot.x-p.x,y=p.y-spot.y
      if(Math.hypot(x,y)>range)continue
      mini.fillStyle=spot.kind==='cat'?'#ed852b':'#098791'
      mini.beginPath();mini.arc(x,y,10/k,0,Math.PI*2);mini.fill()
      mini.lineWidth=3/k;mini.strokeStyle='#fff';mini.stroke()
-   }
-   if(track){
-     mini.beginPath()
-     for(const [x,y] of track.points)mini.lineTo(x-p.x,p.y-y)
-     mini.lineJoin='round'
-     mini.strokeStyle='#fff';mini.lineWidth=13/k;mini.stroke()
-     mini.strokeStyle='#f16b20';mini.lineWidth=8/k;mini.stroke()
-     const point=track.checks[p.cp]
-     if(point){
-       mini.beginPath();mini.arc(point[0]-p.x,p.y-point[1],track.radius,0,7)
-       mini.fillStyle='#008af8a1';mini.fill();mini.lineWidth=3/k;mini.strokeStyle='#143785';mini.stroke()
-     }
    }
    if(route.length){
      mini.beginPath()
@@ -77,34 +67,21 @@ function radar(p,az,all,zone,track,pings,daily,goals,route){
      mini.beginPath();mini.arc(dx*n,dy*n,14/k,0,PI*2);mini.fillStyle=goal.kind==='lap'?'#079b95':'#ef7122';mini.fill()
      mini.lineWidth=4/k;mini.strokeStyle='#fff';mini.stroke()
    }
-   if(pings)for(const [x,y] of pings){
-     mini.beginPath();mini.arc(x-p.x,p.y-y,16+4*Math.sin(performance.now()*.008),0,7)
-     mini.fillStyle='#ffa60077';mini.fill();mini.lineWidth=4/k;mini.strokeStyle='#ff7328';mini.stroke()
+   for(const q of all)if(q.id!==p.id&&q.inside===p.inside){
+     mini.beginPath();mini.arc(q.x-p.x,p.y-q.y,8/k,0,7);mini.fillStyle=COLORS[q.color];mini.fill()
+     mini.strokeStyle='#fff';mini.lineWidth=3/k;mini.stroke()
    }
-   if(zone){
-     mini.lineWidth=4/k;mini.strokeStyle='#f36d25';mini.beginPath();mini.arc(zone.x-p.x,p.y-zone.y,zone.r,0,PI*2);mini.stroke()
-   }else{
-     for(const q of all)if(q.id!==p.id&&q.inside===p.inside){
-       mini.beginPath();mini.arc(q.x-p.x,p.y-q.y,8/k,0,7);mini.fillStyle=COLORS[q.color];mini.fill()
-       mini.strokeStyle='#fff';mini.lineWidth=3/k;mini.stroke()
-     }
+   if(checkpoint){
+     const x=checkpoint.x-p.x,y=p.y-checkpoint.y,n=min(1,range*.84/max(1,hypot(x,y)))
+     mini.beginPath();mini.arc(x*n,y*n,16/k,0,PI*2);mini.fillStyle='#df603e';mini.fill()
+     mini.lineWidth=5/k;mini.strokeStyle='#fff';mini.stroke()
    }
  }
  mini.restore();mini.save();mini.translate(160,160);mini.rotate(-az)
  mini.beginPath();mini.moveTo(21,0);mini.lineTo(-15,-13);mini.lineTo(-9,0);mini.lineTo(-15,13);mini.closePath()
  mini.fillStyle='#0078c5';mini.strokeStyle='#fff';mini.lineWidth=4;mini.fill();mini.stroke();mini.restore()
 }
-function decoys(zone,height,seed){
- seed=(Math.abs(seed||331)%2147483646)+1
- const rand=()=>((seed=seed*16807%2147483647)/2147483647),a=[]
- for(let i=0;i<140&&a.length<28;i++){
-   const th=rand()*PI*2,d=6+rand()*(zone.r-10),x=zone.x+cos(th)*d,y=zone.y+sin(th)*d,z=height(x,y)
-   if(z<0||a.some(p=>hypot(p.x-x,p.y-y)<3))continue
-   a.push({id:'prop'+i,x,y,z,az:rand()*2*PI,jump:0,prop:['box','bush','bin'][Math.floor(rand()*3)]})
- }
- return a
-}
-let court,world,draw,room,grade,loadTask,course,finish,signs
+let court,world,draw,room,grade,loadTask,finish,signs
 let packs,packState
 export const currentPack28=()=>packState
 export function selectPack28(tier){
@@ -123,7 +100,7 @@ export function releasePack28(){
  packs=packState=null
 }
 export async function ready(progress,current=()=>true){
- if(!loadTask)loadTask=loadCampus(progress).then(w=>{world=w;world.height=campusHeight(w.height);draw=createActors(g,world.actorLight);signs=createSigns(g);grade=createSky(g);room=createRooms(g);course=raceCourse(g);court=createFields(g);finish=makeFinish(g)}).catch(e=>{loadTask=null;throw e})
+ if(!loadTask)loadTask=loadCampus(progress).then(w=>{world=w;world.height=campusHeight(w.height);draw=createActors(g,world.actorLight);signs=createSigns(g);grade=createSky(g);room=createRooms(g);court=createFields(g);finish=makeFinish(g)}).catch(e=>{loadTask=null;throw e})
  await loadTask
  if(!current())return
  if(packState?.phase!=='ready'||packState.wanted!==prefs.pack28||packState.reason){
@@ -131,7 +108,7 @@ export async function ready(progress,current=()=>true){
    await selectPack28(prefs.pack28)
  }
 }
-export function start(send,getState,myId,toast,getAudio,mouth28){
+export function start(send,getState,myId,toast,getAudio,getTarget=()=>null){
  const ambient=ambience(getAudio)
  const player=()=>getState()?.players.find(q=>q.id===myId)
  let brake=false,portraitView=null,restoreAt=0,sceneEye=null,studio=null,vertical=0,lastControl=0,prevBike=false
@@ -153,9 +130,18 @@ export function start(send,getState,myId,toast,getAudio,mouth28){
    first=false;front=!front;arm=null
    toast(front?'正面视角 · 按 K 或拖动画面退出':'已恢复跟随视角')
  }
- let shoot=false,active=true,last=performance.now(),lastMap=-1,frame,init='',previous,propMap,decor=[],friend=null,actors=new Map(),tags=[],pressed=new Set()
+ const photos=[]
+ let shoot=false,active=true,last=performance.now(),lastMap=-1,frame,init='',previous,friend=null,actors=new Map(),tags=[],pressed=new Set()
  const abort=new AbortController(),listen=(el,type,fn)=>el.addEventListener(type,fn,{signal:abort.signal})
- const blocked=()=>$('#modal').open||document.hidden||!$('#load').hidden
+ const blocked=()=>!!document.querySelector('dialog[open]')||document.hidden||!$('#load').hidden
+ listen(document,'focusin',e=>{
+   const dialog=e.target.closest('dialog')
+   if(!dialog)return
+   release()
+   if(dialog.id==='rotate40'){
+     virtualRun=false;sprint.setAttribute('aria-pressed','false');transmit()
+   }
+ })
  function centerPad(){
    stickX=stickY=0;touch=null;pad.firstElementChild.style.transform=''
    pad.style.left=pad.style.top=pad.style.bottom=''
@@ -170,10 +156,10 @@ export function start(send,getState,myId,toast,getAudio,mouth28){
    const state=getState(),p=player()
    if(blocked()||studio||p?.fishing||p?.shuttle||p?.partner&&(!p.leading||!['hand','ride','follow'].includes(p.duo||'hand')))f=r=0
    let run=(!p?.partner||p.leading)&&(virtualRun||pressed.has('ShiftLeft')||pressed.has('ShiftRight'))
-   if(run&&!p?.bike&&(state?.mode==='free'&&state.life.energy<=0||p?.penalty>0)){
+   if(run&&!p?.bike&&state.life.energy<=0){
      run=false
      if((r||f)&&performance.now()-lastControl>2800){
-       lastControl=performance.now();toast(p.penalty?'空抓后暂时无法冲刺':'体力不足，去食堂用餐或回宿舍休息吧')
+       lastControl=performance.now();toast('体力不足，去食堂用餐或回宿舍休息吧')
      }
    }
    if(p?.bike)return {type:'input',x:clamp(r,-1,1),y:clamp(f,-1,1),az:p.az,run,brake:!!(brake||pressed.has('Space')||blocked()||studio)}
@@ -183,7 +169,7 @@ export function start(send,getState,myId,toast,getAudio,mouth28){
  let was=false
  function transmit(){
    const p=player()
-   if(!p||p.role==='caught'||getState().phase==='end')return
+   if(!p)return
    const m=controls(),moving=!!(m.x||m.y||p.bike)
    if(moving||was)send(m)
    was=moving
@@ -212,7 +198,12 @@ export function start(send,getState,myId,toast,getAudio,mouth28){
    if(blocked())return
    if(e.pointerType==='touch'&&prefs.floatPad&&touch===null&&e.clientX<innerWidth*.38&&e.clientY>innerHeight*.61){
      const w=pad.offsetWidth
-     if(w){pad.style.left=clamp(e.clientX-w/2,9,innerWidth*.43-w)+'px';pad.style.top=clamp(e.clientY-w/2,innerHeight*.52,innerHeight-w-9)+'px';pad.style.bottom='auto'
+     if(w){
+       const style=getComputedStyle(pad)
+       const left=parseFloat(style.getPropertyValue('--left40'))||0
+       const bottom=parseFloat(style.getPropertyValue('--bottom40'))||0
+       pad.style.left=clamp(e.clientX-w/2,left+9,innerWidth*.43-w)+'px'
+       pad.style.top=clamp(e.clientY-w/2,innerHeight*.52,innerHeight-w-bottom-9)+'px';pad.style.bottom='auto'
        touch=e.pointerId;pad.setPointerCapture(e.pointerId);joy(e);return}
    }
    if(e.pointerType==='mouse'&&prefs.lock&&cvs.requestPointerLock&&!document.pointerLockElement){
@@ -233,11 +224,14 @@ export function start(send,getState,myId,toast,getAudio,mouth28){
  listen(pad,'pointerdown',e=>{if(touch!==null)return;touch=e.pointerId;pad.setPointerCapture(touch);joy(e)})
  function joy(e){
    if(e.pointerId!==touch)return
-   const b=pad.getBoundingClientRect(),x=e.clientX-b.x-b.width/2,y=e.clientY-b.y-b.height/2,k=max(36,hypot(x,y))
-   stickX=x/k;stickY=y/k;pad.firstElementChild.style.transform='translate('+36*stickX+'px,'+36*stickY+'px)'
+   const b=pad.getBoundingClientRect(),x=e.clientX-b.x-b.width/2,y=e.clientY-b.y-b.height/2
+   const radius=min(36,b.width*.325),k=max(radius,hypot(x,y))
+   stickX=x/k;stickY=y/k;pad.firstElementChild.style.transform='translate('+radius*stickX+'px,'+radius*stickY+'px)'
  }
  listen(pad,'pointermove',joy)
- listen(pad,'lostpointercapture',e=>{if(touch===e.pointerId){centerPad();transmit()}})
+ for(const type of ['pointerup','pointercancel','lostpointercapture']){
+   listen(pad,type,e=>{if(touch===e.pointerId){centerPad();transmit()}})
+ }
  listen($('#jump'),'pointerdown',e=>{
    if(player()?.bike){brake=true;e.currentTarget.setPointerCapture(e.pointerId);transmit()}
    else send({type:'jump'})
@@ -263,7 +257,7 @@ export function start(send,getState,myId,toast,getAudio,mouth28){
    tag.hidden=false;tag.className=spot?'spot':'';tag.textContent=name;tag.style.left=(50+50*X)+'%';tag.style.top=(50-50*Y)+'%'
  }
  const budget=frameBudget(prefs.quality,mobile)
- let seenNow=-1,seenAt=0
+ let seenNow=-1,seenAt=0,sample=100,from=new Map(),latest=new Map()
  const meter=$('#meter23')
  let meterAt=0,meterFrames=0,packDisplay=0
  function countFrame(t){
@@ -287,31 +281,34 @@ export function start(send,getState,myId,toast,getAudio,mouth28){
    const source=state.players.find(x=>x.id===myId)
    if(!source)return
    const elapsed=t-last;last=t
-   const dt=clamp(elapsed*.001,.001,.12),zone=maps.find(a=>a.id===state.map)
+   const dt=clamp(elapsed*.001,.001,.12)
    if(front&&(studio||source.bike||source.shuttle||source.seat||source.fishing||state.phase!=='lobby'))front=false
    if(source.partner!==previous?.partner){virtualRun=false;sprint.setAttribute('aria-pressed','false')}
    if(source.bike!==prevBike){virtualRun=false;prevBike=!!source.bike;sprint.setAttribute('aria-pressed','false')}
-   if(studio&&(state.mode!=='free'||source.inside||source.bike))studioMode(false)
-   if(state.now!==seenNow){seenNow=state.now;seenAt=t}
-   const localTime=(state.now+Math.max(0,Math.min(t-seenAt,100)))/1000
-   const {tier,scale}=budget(elapsed,prefs.quality,prefs.auto,shoot||blocked())
+   if(studio&&(source.inside||source.bike))studioMode(false)
+   if(state.now!==seenNow){
+     sample=clamp(state.now-seenNow,50,200)
+     seenNow=state.now;seenAt=t
+     from=latest;latest=new Map(state.players.map(u=>[u.id,u]))
+   }
+   const progress=clamp((t-seenAt)/sample,0,1)
+   const localTime=(state.now+progress*sample)/1000
+   const card=photos[0]
+   const {tier,scale}=budget(elapsed,prefs.quality,prefs.auto,shoot||!!card||blocked())
    if(tier!==prefs.quality){prefs.quality=tier;window.dispatchEvent(new Event('fzu-quality'))}
    const W=cvs.clientWidth,H=cvs.clientHeight
    if(!W||!H)return
-   const capturing=shoot&&state.mode==='free',q=capturing?3:prefs.quality
+   const capturing=shoot||!!card,q=capturing?3:prefs.quality
    const maxSide=(mobile?[880,1190,1520,1920]:[1190,1540,1920,2560])[q]
    const ratio=capturing?(mobile?1920:2560)/max(W,H):min(max(devicePixelRatio,q===3?1.16:1),[1,1.28,1.55,2][q],maxSide/max(W,H))*scale
    const w=Math.round(W*ratio),h=Math.round(H*ratio)
    if(capturing||Math.abs(w-cvs.width)>24||Math.abs(h-cvs.height)>24||Math.abs(w/h-cvs.width/cvs.height)>.025){cvs.width=w;cvs.height=h}
    ambient.tick(state,source,blocked())
-   const playing=['hide','seek','hunting'].includes(state.phase),blind=source.role==='seeker'&&state.phase==='hide'
-   if(blind){labels.replaceChildren();tags=[];shoot=false;return}
    const aState=state.players.filter(u=>u.inside===source.inside&&Number.isFinite(u.x))
-   for(const id of actors.keys())if(!aState.some(u=>u.id===id))actors.delete(id)
-   const me=source.role==='caught'?state.players.find(x=>x.role==='seeker')||source:source
-   const track=state.mode==='race'?trackById(state.track):null
-   const daySpot=state.mode==='free'&&!me.inside?spots.find(s=>Math.hypot(s.x-me.x,s.y-me.y)<3.9):null
-   const reset=[me.id,state.round,state.map,me.inside,state.phase==='lobby',state.mode,state.track].join(':')
+   for(const id of actors.keys())if(latest.get(id)?.inside!==source.inside||!latest.has(id))actors.delete(id)
+   const me=source
+   const daySpot=!me.inside?spots.find(s=>Math.hypot(s.x-me.x,s.y-me.y)<3.9):null
+   const reset=[me.id,state.map,me.inside].join(':')
    if(init!==reset||!previous||dist(previous,me)>(me.bike?14:6)){
      front=false
      az=me.az+(daySpot&&!first?(daySpot.kind==='cat'?1.07:.32):0)
@@ -347,11 +344,18 @@ export function start(send,getState,myId,toast,getAudio,mouth28){
    const height=me.inside?(x,y)=>indoorHeight(x,y,me.inside):world.height
    for(const u of aState){
      const old=actors.get(u.id),p={...u}
-     if(old&&dist(old,p)<2.5){
-       const k=1-Math.exp(-dt*(u.partner?18:u.id===myId?14:21))
-       if(u.id===myId&&!u.partner&&u.moving&&u.role!=='caught'){
+     // Blend remote movement over one authoritative sample, keeping the shared
+     // terrain checks. Never glide across a teleport, room change or AOI exit.
+     const start=from.get(u.id)
+     if(old&&u.id!==myId&&!u.partner&&start&&start.inside===p.inside&&dist(start,u)<(u.bike?4:2.5)){
+       smoothStep(start,p,progress,height)
+       p.jump=start.jump+(u.jump-start.jump)*progress
+       p.az=start.az+Math.atan2(sin(u.az-start.az),cos(u.az-start.az))*progress
+     }else if(old&&dist(old,p)<2.5){
+       const k=1-Math.exp(-dt*(u.partner?16:14))
+       if(u.id===myId&&!u.partner&&u.moving){
          const input=controls()
-         move(p,input,.046,height,playing?zone:null)
+         move(p,input,min(.12,(sample*.4+progress*sample)*.001),height)
          p.moving=u.moving;p.run=u.run
        }
        smoothStep(old,p,k,height)
@@ -369,11 +373,16 @@ export function start(send,getState,myId,toast,getAudio,mouth28){
    if((p.bike||p.shuttle||p.passenger)&&!studio&&!drag&&t>restoreAt)az+=Math.atan2(sin(p.az-az),cos(p.az-az))*(1-Math.exp(-dt*7))
    const widthRatio=W/H,v=p.inside?(widthRatio<1?.78:.635):tanFov(widthRatio),u=v*widthRatio
    const posed=!!p.partner&&['hug','shake','highfive'].includes(p.duo)
-   const yaw=front?p.az+(posed?PI/2:PI):az,tilt=front?-.07:pitch
+   // Postcards use a one-frame camera without affecting play, collision or the saved view.
+   const portrait=!!card?.portrait,pixel=!!card?.pixel
+   const gateShot=portrait&&!p.inside&&hypot(p.x-647.28,p.y-244.953)<6
+   const towards=gateShot?Math.atan2(p.y-240.0145,p.x-626.48433):me.az
+   const yaw=pixel?-PI*.91:portrait?towards+PI:front?p.az+(posed?PI/2:PI):az
+   const tilt=pixel?-1.14:gateShot?-.218:portrait?-.07:front?-.07:pitch
    const f=[cos(yaw)*cos(tilt),sin(yaw)*cos(tilt),sin(tilt)],right=[sin(yaw),-cos(yaw),0],up=[-cos(yaw)*sin(tilt),-sin(yaw)*sin(tilt),cos(tilt)]
    const seated=p.seat&&!studio
    const focusPet=daySpot?.kind==='cat'&&!p.bike&&!studio&&!first&&!front&&!p.partner
-   const target=[p.x,p.y,p.z+(first?(p.bike?1.75:1.57):p.bike?1.2:p.prop!=='none'?.8:1.1)+p.jump*.6]
+   const target=[p.x,p.y,p.z+(first?(p.bike?1.75:1.57):p.bike?1.2:1.1)+p.jump*.6]
    const peer=p.partner&&actors.get(p.partner)
    if(peer&&!first&&!studio){
      const k=.5*(1-clamp((dist(peer,p)-.88)/.58,0,1))
@@ -393,7 +402,10 @@ export function start(send,getState,myId,toast,getAudio,mouth28){
      target[0]=p.seat.x;target[1]=p.seat.y;target[2]=p.seat.z+(p.pose==='sleep'?.44:1)
    }
    let len=0
-   if(seated){
+   if(portrait||pixel){
+     target[2]=p.z+(pixel?.32:gateShot?1.30:1.02)+p.jump
+     len=paddedArm(target,f,right,pixel?(p.inside?3.65:gateShot?24:14):widthRatio<.78?3.55:3.4,height,p.inside)
+   }else if(seated){
      for(let l=.25;l<4.6;l+=.1){
        if(Math.abs(target[0]-l*f[0])>6.55||Math.abs(target[1]-l*f[1])>7.2||target[2]-l*f[2]>4.09||target[2]-l*f[2]<.45)break
        len=l
@@ -405,13 +417,13 @@ export function start(send,getState,myId,toast,getAudio,mouth28){
      len=arm.length
    }
    if(seated||p.shuttle||first||studio)arm=null
-   const showSelf=studio||seated||p.shuttle||arm?.visible
-   if(!seated&&!p.shuttle&&!studio){
+   const showSelf=portrait||pixel||studio||seated||p.shuttle||arm?.visible
+   if(!portrait&&!pixel&&!seated&&!p.shuttle&&!studio){
      const eyeHeight=p.z+(p.bike?1.75:1.57)+p.jump
      target[2]+=(eyeHeight-target[2])*(arm?.eyeMix??1)
    }
    let eye=target.map((n,j)=>n-len*f[j])
-   if(studio){
+   if(studio&&!portrait&&!pixel){
      const d=dt*(pressed.has('ShiftLeft')?17:6)
      const forward=+pressed.has('KeyW')-pressed.has('KeyS')-stickY,lateral=+pressed.has('KeyD')-pressed.has('KeyA')+stickX
      for(let j=0;j<3;j++)studio[j]+=d*(forward*f[j]+lateral*right[j])
@@ -419,7 +431,7 @@ export function start(send,getState,myId,toast,getAudio,mouth28){
      for(let j=0;j<2;j++)studio[j]=clamp(studio[j],-1000,1000)
      eye=studio.slice()
    }
-   sceneEye=eye
+   if(!card)sceneEye=eye
    const hour=state.hour,opts={...dateLight(hour),hour,weather:state.weather,time:t*.001,quality:q,inside:!!p.inside,film:prefs.film,nearShadow:prefs.nearShadow,bloom:prefs.bloom}
    opts.pack28=packs?.active
    opts.bake29=prefs.bake29
@@ -428,7 +440,6 @@ export function start(send,getState,myId,toast,getAudio,mouth28){
    }
    opts.bake30=opts.bakeGround30=!!(prefs.bake29&&prefs.all30&&opts.pack28?.tier)
    if(p.inside||!opts.bake30)packs?.active?.focus33?.clear()
-   opts.mouth28=prefs.lips28?mouth28:undefined
    opts.heightAt=height
    opts.site=p.inside
    opts.decor=state.life.term?.decor||0
@@ -438,7 +449,13 @@ export function start(send,getState,myId,toast,getAudio,mouth28){
    opts.lamps=state.players.filter(q=>q.inside==='study'&&q.seat).map(q=>q.seat)
    const goals=errandMarkers(state,p)
    const guide=p.shuttle?{route:busLine(p.line).points,steps:[]}:trailGuide(p.inside?null:state.errand?.job,p)
-   opts.beacons=state.phase==='hunting'?state.hunt.nearby:goals.filter(m=>dist(m,p)<78)
+   const dest=getTarget()
+   const checkpoint=dest&&(dest.inside||null)===(p.inside||null)&&Number.isFinite(dest.x)&&Number.isFinite(dest.y)
+     ?{...dest,z:dest.z??max(0,height(dest.x,dest.y))}:null
+   opts.beacons=goals.filter(m=>dist(m,p)<78)
+   if(checkpoint&&!card&&checkpoint.kind!=='cat'&&dist(checkpoint,p)<60&&
+     (checkpoint.kind==='book'||dist(checkpoint,p)>1.4))
+     opts.beacons.push({...checkpoint,kind:checkpoint.kind==='book'?'book':'passport'})
    for(const step of guide.steps){
      step.z=height(step.x,step.y)
      if(step.z>=0)opts.beacons.push(step)
@@ -452,7 +469,6 @@ export function start(send,getState,myId,toast,getAudio,mouth28){
      vp=world.render(eye,yaw,tilt,u,v,opts.sunDir,false,opts)
      court(vp,eye,opts,state,p)
      signs(vp,eye,opts)
-     if(track)course(vp,track,p.cp,height)
    }
    if(!capturing&&packState?.phase==='ready'){
      const reduced=opts.pack28?.tier<packState.tier
@@ -466,24 +482,34 @@ export function start(send,getState,myId,toast,getAudio,mouth28){
        window.dispatchEvent(new CustomEvent('fzu-resources',{detail:packState}))
      }
    }
-   const extra=p.inside||state.mode!=='free'?[]:npcs(localTime,height,{...opts,player:p,players:state.players}).filter(x=>dist(x,p)<47)
+   const extra=p.inside?[]:npcs(localTime,height,{...opts,player:p,players:state.players}).filter(x=>dist(x,p)<47)
    friend=extra.find(x=>!x.ambient&&dist(x,p)<5)
-   if(state.mode==='hide'&&propMap!==zone.id+state.seed){decor=decoys(zone,height,state.seed);propMap=zone.id+state.seed}
-   const group=aState.map(x=>actors.get(x.id)).filter(x=>x.role!=='caught'&&(showSelf||x.id!==p.id))
+   const group=aState.map(x=>{
+     const actor=actors.get(x.id)
+     // The server can turn us around on precisely this frame. Use its final
+     // yaw in the still only, without snapping the real-time animation.
+     return portrait&&x.id===p.id?{...actor,az:towards}:actor
+   }).filter(x=>portrait?(x.id===p.id||x.id===p.partner):showSelf||x.id!==p.id)
    if(aState.some(q=>q.partner))opts.partners=aState.map(u=>actors.get(u.id))
    opts.now=state.now
    opts.cats=[]
-   if(!p.inside&&state.mode==='free')opts.wildlife=wildlife(localTime,height,eye,opts)
-   if(!p.inside&&state.mode==='free')for(const spot of spots){
+   if(!p.inside&&checkpoint?.kind==='cat'&&dist(checkpoint,p)<40)
+     opts.cats.push({...checkpoint,id:'ginger',az:0,secret:true})
+   if(!p.inside&&!card)opts.wildlife=wildlife(localTime,height,eye,opts)
+   if(!p.inside)for(const spot of spots){
      if(spot.kind!=='cat'||Math.hypot(eye[0]-spot.tx,eye[1]-spot.ty)>40)continue
      opts.cats.push({...state.cats.find(v=>v.id===spot.id),x:spot.tx,y:spot.ty,z:spot.tz,az:spot.az+PI})
    }
    if(!showSelf&&p.fishing&&!studio)opts.angler=p
-   draw(vp,[...group,...(front?extra.filter(a=>dist(a,p)>4.5):extra),...(state.mode==='hide'?decor:[])],t*.001,eye,opts)
+   draw(vp,[...group,...(portrait?[]:front?extra.filter(a=>dist(a,p)>4.5):extra)],t*.001,eye,opts)
    grade(hour,state.weather,t*.001,!!p.inside,opts)
    finish(q,cvs.width,cvs.height,opts)
    if(!capturing){packDisplay=!p.inside&&opts.pack28?.focus33&&world.stats.focus33>0?3:opts.pack28?.tier||0;countFrame(t)}
-   if(state.mode!=='free')shoot=false
+   if(card){
+     photos.shift()
+     try{card.callback(cvs)}catch(err){console.warn('Postcard',err);toast('明信片生成失败，请再试一次')}
+     return
+   }
    if(shoot){
      shoot=false
      const visible=group.filter(a=>{
@@ -499,32 +525,26 @@ export function start(send,getState,myId,toast,getAudio,mouth28){
        const url=URL.createObjectURL(blob),a=document.createElement('a')
        a.download='旗山留影-'+Date.now()+'.jpg';a.href=url;a.click()
        setTimeout(()=>URL.revokeObjectURL(url),30000)
-       toast('已拍摄校园照片');if(getState()?.mode==='free')send(check)
+       toast('已拍摄校园照片');if(getState())send(check)
      },'image/jpeg',.96)
    }
    tagCount=0
    for(const m of opts.beacons){
-     if(m.kind==='trail'||m.kind==='hunt'&&dist(p,m)>15)continue
-     marker(vp,m.x,m.y,m.z+(m.kind==='lap'?3.85:2.35),m.kind==='hunt'?'校园卡':m.kind==='lap'?'跑步检查点':state.errand.job.parcel?'送达':'取件',true)
-   }
-   if(track&&track.checks[p.cp]){
-     const [x,y]=track.checks[p.cp]
-     const gap=Math.hypot(x-p.x,y-p.y),turn=Math.atan2(y-p.y,x-p.x)
-     const heading=$('#turn')
-     if(heading){
-       heading.style.transform='rotate('+(az-turn)+'rad)'
-       $('#gap').textContent=Math.round(gap)+' m'
+     if(m.kind==='trail')continue
+     if(m.kind==='passport'||m.kind==='book'){
+       marker(vp,m.x,m.y,m.z+2.55,m.name+' · '+Math.ceil(dist(m,p))+' m',true)
+       continue
      }
-     marker(vp,x,y,height(x,y)+4.95,p.cp===track.checks.length-1?'终点':'第 '+(p.cp+1)+' 门',true)
+     marker(vp,m.x,m.y,m.z+(m.kind==='lap'?3.85:2.35),m.kind==='lap'?'跑步检查点':state.errand.job?.parcel?'送达':'取件',true)
    }
-   if(!playing&&!front){
+   if(!front){
      for(const a of [...group,...extra]){
        if(a.ambient)continue
        if(a.id===p.id&&!a.emoji&&!a.bubble)continue
        const loc=a.seat||a,text=a.bubble||gestures.find(item=>item[0]===a.gesture)?.[2]
        marker(vp,loc.x,loc.y,loc.z+(a.pose==='sleep'?1.12:a.shuttle?2.64:a.bike?2.33:2.12)+a.jump,(a.emoji?a.emoji+' ':'')+(text?text+' · ':'')+a.name+(a.role==='npc'?' · NPC':''))
      }
-     if(state.mode==='free'&&!p.inside){
+     if(!p.inside){
        const here=doorAt(p)
        for(const d of entrances){
          const sign=d.id==='study'&&dist(d,p)>33?librarySteps:d
@@ -543,18 +563,20 @@ export function start(send,getState,myId,toast,getAudio,mouth28){
        const [ix,iy]=r.point||[0,3],d=hypot(p.x-ix,p.y-iy)
        if(d>(r.point?2.25:3))marker(vp,ix,iy,2.48,r.action+' · '+Math.ceil(d)+' m',true)
      }
-     for(const cat of opts.cats)marker(vp,cat.x,cat.y,cat.z+1.46,catById(cat.id).name+(cat.eating?' · 用餐中':''),true)
-     if(!p.inside&&state.mode==='free'&&!p.fishing)for(const s of spots){
+     for(const cat of opts.cats)marker(vp,cat.x,cat.y,cat.z+1.46,cat.secret?cat.name:catById(cat.id).name+(cat.eating?' · 用餐中':''),true)
+     if(!p.inside&&!p.fishing)for(const s of spots){
        if(s.kind==='fish'&&dist(p,s)>3.6)marker(vp,s.x,s.y,height(s.x,s.y)+1.85,'垂钓 · '+s.name,true)
      }
    }
    for(let i=tagCount;i<tags.length;i++)tags[i].hidden=true
    if(t-lastMap>140){
-     radar(p,yaw,state.players,playing?zone:null,track,state.phase==='hunting'?state.hunt.pulse:state.pings,state.mode==='free',goals,guide.route);lastMap=t
-     $('#boundary').hidden=!playing||dist(zone,p)<zone.r-2.8
+     radar(p,yaw,state.players,goals,guide.route,checkpoint);lastMap=t
    }
  }
  function tanFov(r){return r>=1?.56:.72}
  frame=requestAnimationFrame(paint)
- return {face,facing:()=>front,friend:()=>friend,release,studio:()=>!!studio,studioMode,photo(){shoot=true},reset:()=>{init=''},stop(){active=false;meter.hidden=true;studioMode(false);ambient.stop();abort.abort();clearInterval(net);cancelAnimationFrame(frame);labels.replaceChildren()}}
+ return {face,facing:()=>front,friend:()=>friend,release,studio:()=>!!studio,studioMode,
+   photo(options){if(options?.callback)photos.push(options);else shoot=true},
+   reset:()=>{init=''},
+   stop(){active=false;photos.length=0;meter.hidden=true;studioMode(false);ambient.stop();abort.abort();clearInterval(net);cancelAnimationFrame(frame);labels.replaceChildren()}}
 }

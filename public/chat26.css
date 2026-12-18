@@ -11,10 +11,6 @@
 #messages p b{color:#4c697f;font-size:12px}
 #content #talk .primary,#content #talk .url{margin:0;height:44px}
 #talk{margin-bottom:8px}
-#content .switch26{display:flex;gap:7px}
-#content .switch26 button{flex:1}
-#content .switch26 .selected{background:#174f68;color:white}
-@media(max-width:420px){#hud .team:has(#mic26:not([hidden])){gap:5px;padding-inline:6px}}
 @media(max-height:480px){#modal.roomChat26 #messages{min-height:42px;max-height:85px;margin:6px 0}}
 #modal.roomChat26 #feedback:empty{display:none}
 @media(max-height:480px){
@@ -26,6 +22,3 @@
  #modal.roomChat26 #messages{max-height:clamp(70px,25dvh,116px)}
  #modal.roomChat26 #talk{margin-bottom:5px}
 }
-.framing #hud>.hudLeft:has(#mic26:not([hidden])){display:flex}
-.framing #hud>.hudLeft>:not(.team:first-child),.framing #hud>.hudLeft>.team:first-child>:not(#mic26){display:none}
-.framing #hud #mic26:not([hidden]){min-height:28px;min-width:28px}

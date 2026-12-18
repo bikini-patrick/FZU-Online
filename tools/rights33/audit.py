@@ -4,11 +4,15 @@ import hashlib,json,sys,re
 from html import escape
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/'tools'))
-from release33 import RUNTIME,SOURCE,collect,require
+from release33 import RUNTIME,SOURCE,TAG,collect,require
 from rights33.tone import table
-from rights33.provenance import inspect as inspect_campus, ORIGINAL
+from rights33.provenance import inspect as inspect_campus, ORIGINAL, SCREENSHOTS, CATALOG
 
 INDEX='docs/rights-index.json'
+HISTORY='docs/rights-index-v3.3.0.json'
+REGISTRY='docs/rights-v3.3.0.json'
+HISTORY_SHA256='569860a0f6d2aa6a2884b3a2162c361f23e62df397682d77abb0aa5cc4d3524b'
+EDITION=TAG+'-lan'
 GROUPS={'original-assets','dependencies','environment','outlines','colour','code','bpy','campus-data','map-review','identity','visual-assets','art','documentation','community','records'}
 def load(p):return json.loads((ROOT/p).read_text('utf8'))
 def digest(p):
@@ -17,7 +21,9 @@ def digest(p):
 def scopes(n,bpy,materials):
     if n=='public/qr.mjs' or n.startswith('node_modules/'):return ['dependencies']
     if n in ORIGINAL:return ['original-assets']
-    if n in ('docs/演示图索引.json','docs/演示图复核.md'):return ['documentation','records']
+    if n in (REGISTRY,HISTORY,'docs/rights.json'):return ['records']
+    if n.startswith('docs/v40/refined/'):return ['documentation','visual-assets']
+    if n in ('docs/演示图索引.json','docs/演示图复核.md',SCREENSHOTS):return ['documentation','records']
     if n=='docs/校园资料来源.md':return ['identity','campus-data','documentation']
     if n.startswith('licenses/campus/'):return ['records','campus-data'] if n not in ('licenses/campus/art.md','licenses/campus/postcards.json') else ['records','art']
     if n in materials:return ['environment']
@@ -87,28 +93,30 @@ def snapshot():
     require(all(n in runtime for n in ('public/assets/world.bin','public/assets/nav.bin','public/assets/map.svg','public/tracks.mjs')), 'missing campus')
     require('model/data/fzu.osm' in files and 'model/rebuild.py' in files, 'missing campus source')
 
-    ready='licenses/review.json' in files
-    if ready:
-        review=load('licenses/review.json')
-        require(set(review)=={'public/'+n+'.mjs' for n in ('lettering23','sky','landscape','indoors','world','client')}|
-            {'model/data/'+n for n in ('letters.json.gz','dial.gz','gate.json.gz','fascia.gz','baseline.gz','quads.gz','campus.json.gz')}|
-            {'public/assets/daylight33.bin','public/assets/world.bin'},'incomplete replacement inventory')
-        require('public/assets/agx.bin' not in files and 'tools/agx23.py' not in files,'old LUT')
-        require(files['public/assets/daylight33.bin'].read_bytes()==table(),'daylight table')
-        expected.update(review)
-    else:
-        require('public/assets/daylight33.bin' not in files and 'public/assets/agx.bin' in files,'invalid build type')
+    require('licenses/review.json' in files,'missing historical replacement inventory')
+    review=load('licenses/review.json')
+    require(set(review)=={'public/'+n+'.mjs' for n in ('lettering23','sky','landscape','indoors','world','client')}|
+        {'model/data/'+n for n in ('letters.json.gz','dial.gz','gate.json.gz','fascia.gz','baseline.gz','quads.gz','campus.json.gz')}|
+        {'public/assets/daylight33.bin','public/assets/world.bin'},'incomplete replacement inventory')
+    require('public/assets/agx.bin' not in files and 'tools/agx23.py' not in files,'old LUT')
+    require(files['public/assets/daylight33.bin'].read_bytes()==table(),'daylight table')
+    # The UI was rewritten for LAN. Keep the historical digest in its own edition.
+    expected.update({n:v for n,v in review.items() if n!='public/client.mjs'})
+    client=files['public/client.mjs'].read_text('utf8')
+    require('日光室外色彩' in client and 'agx' not in client.lower(),'review client daylight control')
     for n,d in expected.items():
         require(n in files and digest(files[n])==d,'unverified input '+n)
     credit=files['public/credits.html'].read_text('utf8')
     require('credits.html' in files['public/index.html'].read_text('utf8') and 'OpenStreetMap contributors' in credit
             and 'opendatacommons.org/licenses/odbl/1-0/' in credit,'map credit')
     for n in expected:
-        if (n.endswith('-MIT.txt') and 'hash-without' not in n) or (ready and n.endswith('-OFL.txt')):
+        if (n.endswith('-MIT.txt') and 'hash-without' not in n) or n.endswith('-OFL.txt'):
             require(escape(files[n].read_text('utf8')) in credit,'missing browser notice '+n)
     require('bikini-Patrick' in credit and 'creativecommons.org/licenses/by/4.0/' in credit
             and escape(files['LICENSE'].read_text('utf8')) in credit, 'missing project credit')
-    require('licenses/project/TERMS.md' in files and 'MIT License' in files['LICENSE'].read_text('utf8'), 'missing terms')
+    terms=files['licenses/project/TERMS.md'].read_text('utf8')
+    require('MIT License' in files['LICENSE'].read_text('utf8') and all(s in terms and s in credit
+            for s in ('MIT','CC BY 4.0','GPL-3.0-or-later','V4.0','ODbL','OFL 1.1')), 'missing terms')
     inspect_campus(files)
     records=[]
     for n,p in sorted(files.items()):
@@ -116,16 +124,16 @@ def snapshot():
         groups=scopes(n,bpy,materials)
         require(groups and set(groups)<=GROUPS,'category '+n)
         records.append(dict(path=n,player=n in runtime,scope=groups,sha256=digest(p)))
-    return with_scope_digests(records,'review' if ready else 'original')
+    return with_scope_digests(records,EDITION)
 
 def with_scope_digests(records,edition):
     # Decisions and their registry refer to these digests. Exclude their own
-    # metadata to avoid a self-reference. The records decision covers all groups.
+    # metadata to avoid a self-reference. LAN has no embedded approvals.
     scope={}
     for group in sorted(GROUPS):
         rows=[(i['path'],i['player'],i['scope'],i['sha256']) for i in records
               if (group=='records' or group in i['scope'] or i['path']=='licenses/project/TERMS.md')
-              and i['path']!='docs/rights.json' and not i['path'].startswith('licenses/decisions/')]
+              and (edition==EDITION or (i['path']!='docs/rights.json' and not i['path'].startswith('licenses/decisions/')))]
         scope[group]=hashlib.sha256(json.dumps([edition,group,rows],separators=(',',':')).encode()).hexdigest()
     return {'edition':edition,'scope_sha256':scope,'files':records}
 
@@ -136,30 +144,82 @@ def approved(g,key,data):
             and g.get('approval_sha256')==digest(p)
             and g.get('approval_scope_sha256')==data['scope_sha256'][key])
 
+def historical_files():
+    # The registry, decisions and scope digests must all match the original
+    # inventory. Neither refresh option writes any part of this evidence.
+    require(digest(ROOT/HISTORY)==HISTORY_SHA256,'V3.3 inventory changed')
+    old=load(HISTORY)
+    require(old==with_scope_digests(old['files'],'review'),'V3.3 scope mismatch')
+    paths={r['path']:r['sha256'] for r in old['files']}
+    require(digest(ROOT/REGISTRY)==paths['docs/rights.json'],'V3.3 registry changed')
+    groups=load(REGISTRY)
+    require(set(groups)==GROUPS,'V3.3 incomplete scopes')
+    for key,g in groups.items():
+        require(g['evidence'] and set(g['evidence'])<=paths.keys(),'V3.3 evidence '+key)
+        if key in ('environment','dependencies') and g['status']=='verified':continue
+        if key in ('colour','outlines') and g['status']=='review-only':continue
+        require(approved(g,key,old),'V3.3 decision mismatch '+key)
+    return paths
+
+def lan_distribution(data):
+    old=historical_files()
+    current={r['path']:r['sha256'] for r in data['files']}
+    info=load('docs/rights.json')
+    require(info['edition']==data['edition']==EDITION and info['previous_registry']==REGISTRY
+            and info['previous_index']==HISTORY and info['current_index']==INDEX,'LAN evidence references')
+    require(set(info['notices'])<=current.keys() and SCREENSHOTS in info['notices'],'LAN notices')
+    require(load('package.json')['version']==load('package-lock.json')['version']==TAG[1:],'LAN version')
+    scripts=info['changed_campus_scripts']
+    require(set(scripts)=={'public/fields26.mjs','public/tracks.mjs'}
+            and all(current.get(n)==sha for n,sha in scripts.items()),'review changed campus scripts')
+    # Only locally rewritten sources, documentation, notices, and the separate
+    # LAN screenshot series can differ. Rebuilding the catalog cannot refresh
+    # approvals for assets, edited scenes, historical images or licensed inputs.
+    revised={CATALOG,'NOTICE.md','licenses/campus/README.md','licenses/project/TERMS.md',
+             'docs/rights.json','docs/演示图复核.md',REGISTRY,HISTORY,SCREENSHOTS,
+             'package-lock.json','package.json','.gitignore','.gitattributes',
+             '启动福大Online-V4.0.cmd','本机构建-V4.0.cmd'}|set(scripts)
+    revised.update(r['path'] for r in load(SCREENSHOTS)['files'])
+    removed={'V3.3体验指南.html','玩法图鉴.html','启动福大Online-V3.3.cmd','本机构建-V3.3.cmd',
+             'lib/hunt.mjs','lib/race.mjs','public/course.mjs','public/race.mjs'}
+    for name in ('browser.mjs','bike-test.mjs','campus22.mjs'):
+        n='checks/'+name
+        archived='checks/history33/'+name+'.txt'
+        require(current.get(archived)==old[n],'archived check changed '+n)
+        removed.add(n)
+        revised.add(archived)
+    require(old.keys()-current.keys()==removed,'review removed or restored files '+str((old.keys()-current.keys())^removed))
+    require(all(n in current for n in ('public/studentRig40.mjs','public/studentWear40.mjs',
+            'public/sheetMesh.mjs','lib/passport.mjs','checks/rig40.mjs')),'incomplete V4.0 sources')
+    for n,sha in current.items():
+        if old.get(n)==sha or n in revised:continue
+        if n.startswith(('licenses/','node_modules/','model/')) or n in (
+                'LICENSE','docs/授权确认.md','docs/公开地图核对.md','docs/校园资料来源.md',
+                'public/community33.mjs','public/manifest29.mjs','public/manifest30.mjs',
+                'public/manifest33.mjs','public/packs28/manifest.mjs','community/data.js'):
+            raise ValueError('Review protected source '+n)
+        require(n.endswith(('.mjs','.py','.css','.md','.html','.yml')),'Review new data or asset '+n)
+    data['delta_from_v3.3.0']={
+        'added':sorted(current.keys()-old.keys()),
+        'changed':sorted(n for n in current.keys()&old.keys() if current[n]!=old[n]),
+        'removed':sorted(removed)}
+
 def audit(update=False,public=False):
     data=snapshot()
-    groups=load('docs/rights.json')
-    require(set(groups)==GROUPS,'missing scope')
-    for key,g in groups.items():
-        require(g.get('status') in ('verified','review-only','pending','cleared') and g.get('evidence'),'missing evidence '+key)
-        for n in g['evidence']:
-            p=ROOT/n
-            require(n in {i['path'] for i in data['files']} and p.is_file(),'unlisted evidence '+n)
+    lan_distribution(data)
     if update:
         (ROOT/INDEX).write_text(json.dumps(data,ensure_ascii=False,indent=1)+'\n',encoding='utf8',newline='\n')
     else:require(load(INDEX)==data,'Inventory changed. Review sources before refreshing docs/rights-index.json')
     print('PASS offline audit',data['edition'],len(data['files']),'indexed + inventory itself,',
           sum(i['player'] for i in data['files']),'player files')
-    if not public:return
-    pending=[]
-    if data['edition']!='review':pending.append('原版旧字形、色表与着色器')
-    for k,g in groups.items():
-        if k in ('environment','dependencies') and g['status']=='verified':continue
-        if k in ('colour','outlines') and data['edition']=='review' and g['status']=='review-only':continue
-        if not approved(g,k,data):pending.append(k)
-    if not (ROOT/'licenses/project/TERMS.md').is_file():pending.append('缺权利人确认的最终条款')
-    if pending:raise SystemExit('未放行 — '+'、'.join(pending))
-    print('记录完整。仍需人工核对外部证据、数据提供方式、最终许可与实际包。此工具不会发布。')
+    if public:
+        for item in data['files']:
+            n=item['path']
+            if item['player'] and n.endswith(('.js','.mjs','.html','.css','.cmd')):
+                require(not re.search(r"""(?:['"/\\])(?:deploy|\.local|private)[/\\]""",
+                        (ROOT/n).read_text('utf-8-sig'),re.I),'non-LAN runtime path '+n)
+        print('PASS V4.0 LAN 文件与许可记录核对。历史批准仅核对 V3.3 原始范围，本检查不产生新批准或执行发布。')
+    return data
 
 if __name__=='__main__':
     if sys.argv[1:] not in ([],['--refresh']):raise SystemExit('Use --refresh only after review')

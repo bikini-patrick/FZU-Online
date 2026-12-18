@@ -1,8 +1,8 @@
-.modes {grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
-.modes button {display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;min-height:79px}
-.modes button span{height:26px;width:29px}
-.modes button:nth-child(4) span{background:#ece3ff;color:#684cb8}
-.modes button b{white-space:nowrap}
+
+
+
+
+
 #modal.campus22{width:min(490px,94vw);background:linear-gradient(152deg,#f2f9f5,#fffdf7 45%)}
 #content .deskTabs22{display:flex;background:#e5eee8;border-radius:12px;padding:4px;gap:3px;margin-bottom:16px}
 #content .deskTabs22 button{flex:auto;border-radius:9px;font-size:13px;padding:10px 4px;background:none;color:#45675c}
@@ -29,6 +29,6 @@
 #content .wheel22 button:hover{background:#ffea99;transform:translateY(-2px)}
 #content .terminalLink{display:flex;border-radius:12px;padding:11px 14px;justify-content:space-between;background:#f9ebcb;color:#825317;font-size:14px;width:100%;margin-top:13px}
 #content .terminalLink:after{content:'↗'}
-@media(max-width:420px){.modes button b{font-size:12px}#content .deskTabs22 button{font-size:12px}#modal.campus22{padding:16px 13px}.terminal22 .line{font-size:13px}#content .terminalLink{font-size:12px}}
-@media(max-height:480px){.modes button{min-height:72px}#modal.campus22{padding:13px 18px}#content .wheel22{width:min(230px,66dvh)}#modal.campus22 .modalTop{margin-bottom:6px}}
+@media(max-width:420px){#content .deskTabs22 button{font-size:12px}#modal.campus22{padding:16px 13px}.terminal22 .line{font-size:13px}#content .terminalLink{font-size:12px}}
+@media(max-height:480px){#modal.campus22{padding:13px 18px}#content .wheel22{width:min(230px,66dvh)}#modal.campus22 .modalTop{margin-bottom:6px}}
 

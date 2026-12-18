@@ -27,6 +27,7 @@ function simulation(start) {
   const task=(action,order)=>act('errand',{action,order})
   const state=(id=p.id)=>game.state(id,now)
   act('travel',{place:start})
+  game.action('b',{type:'travel',place:start},now)
   function walk(via,id) {
     const dest=site(id)
     for(const [x,y] of [...via,[dest.x,dest.y]]) {
@@ -242,7 +243,7 @@ test('六张明信片校验时间天气、场景、朝向和去重，不接受�
   assert.deepEqual(b.life.postcards,[])
 })
 
-test('HUD 任务标记和按钮随阶段切换，重置隐藏任务，非日常模式隔离',()=>{
+test('HUD 任务标记和按钮随阶段切换，重置隐藏任务',()=>{
   const {act,view,players:[p]}=setup()
   const hud=()=>errandHud({errand:view(p)},p,(_,label,key,hot,data)=>JSON.parse(data).action)
   assert.equal(hud(),null)
@@ -255,10 +256,4 @@ test('HUD 任务标记和按钮随阶段切换，重置隐藏任务，非日常�
   assert.match(hud().bar,/complete/)
   errandReset(p)
   assert.deepEqual(errandMarkers({errand:view(p)},p),[])
-  const sim=simulation('avenue')
-  sim.task('lap')
-  sim.act('settings',{mode:'hide'})
-  assert.equal(sim.p.job,null)
-  assert.throws(()=>sim.task('accept','parcel'))
 })
-

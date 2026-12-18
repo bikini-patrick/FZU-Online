@@ -27,7 +27,7 @@ test('端口被占后重试只启动一组房间定时器，关服后无残留',
     assert.ok(port>0&&port!==occupied.address().port)
     const running=[...active.values()].sort((a,b)=>a-b)
     await app.close()
-    assert.deepEqual(running,[50,10000,12000])
+    assert.deepEqual(running,[50,3000,10000])
     assert.equal(active.size,0)
   }finally{
     occupied.close()

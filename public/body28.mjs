@@ -1,3 +1,7 @@
+import {materials40,normalizeLook} from './wardrobe.mjs'
+import {stamp40} from './outfit40.mjs'
+import {makeRig40,solve40,sheet40} from './studentRig40.mjs'
+import {createStudentWear} from './studentWear40.mjs'
 // Local bind convention: metres, forward +X, up +Z. The same shape tables
 // generate the offline GLB and are a fallback when a download is unavailable.
 const {cos,sin,min,max,hypot,abs,PI}=Math
@@ -227,153 +231,81 @@ export function pairedStep33(cache,actor,peer,t){
   return step
 }
 
-export function createBody28({joint,point,blend,length,hinge,lineFrame,handHeart,bodyAction,restingRoot,loaded25,COLORS,monogram,pedalPoint,gripPoint,face,mesh,skin:skinMesh,add,getShape}){
- const lod=[],pairs=new Map()
- let lastSweep=0
- function wardrobe(tier){
-   if(!mesh||!skinMesh)return null
-   if(!lod[tier]){
-     const raw=bodyShapes28(tier,getShape)
-     // Taper into the jaw, widen into the collar, and darken under the chin.
-   raw.neck33=rings('neck33','skin',[
-     [0,.069,.072,-.011],[.028,.063,.061,-.009],[.063,.055,.051,-.006],
-     [.092,.054,.049,-.002],[.124,.058,.053,.001],[.169,.059,.055,.004]
-   ],16,null,(a,z)=>[1,1,.7+.22*sin(PI*z/.169)-.094*max(0,cos(a))*smooth((z-.07)/.06)])
-   lod[tier]=Object.fromEntries(Object.entries(raw).map(([k,g])=>[k,g.joints?skinMesh(g):mesh(g)]))
-   }
-   return lod[tier]
- }
- function gestureHand(wardrobe,part,lower,fore,target,root,s,female,skin,act,t,linked,grip,extended,salute,nails){
-   const size=female?.918:1
-   const shake=act==='shake'&&s===-1,peace=grip==='peace',wave=act==='wave'
-   const photo=grip==='photo',paired=linked||photo
-   const open=extended||peace
-   const hold=paired||shake||grip&&!open&&!['clap','sleep','sit','laugh','hug'].includes(act)
-   const flat=act==='clap'||act==='hug'||salute
-   let palm
-   if(paired){
-     palm=joint(root,0,0,0,-.12,0,s*1.49)
-     if(linked){
-     // A palm pad on either side of the shared target keeps the connected-hand
-     // distance stable across peers and while the walking cycle reverses.
-     const contact=joint(root,0,0,0,-.18,0,s*.14)
-     for(let i=0;i<3;i++)contact[i+9]=target[i]
-     part(contact,0,-s*.014,0,.086,.048,.087,skin,-1)
-     }
-   }else if(peace||extended&&!salute){
-     palm=joint(root,0,0,0,.01,PI+(wave?.35*sin(12*t):peace?-.08*s:.12*s),s*.055)
-   }else if(salute)palm=joint(root,0,0,0,.02,PI*.5,.07)
-   else if(shake)palm=joint(root,0,0,0,-PI/2,0,s*.4)
-   else if(grip==='bar')palm=joint(joint(root,0,0,0,-1.52,0,s*.07),0,0,0,0,0,PI)
-   else if(hold)palm=joint(lower,0,0,0,-.14,0,-s*.69)
-   else palm=joint(lower,0,0,0,-.035,0,-s*1.28)
-   for(let i=0;i<3;i++)palm[9+i]=target[i]-(paired?.018*s*root[3+i]:0)+(grip==='bar'?.027*root[6+i]-.026*root[i]:0)
-   const foreSize=fore/.30
-   const stem=joint(lower,0,0,-fore)
-   wardrobe.palm28([palette(stem,0,size,size,foreSize),palette(palm,0,size,size,size)],skin,.022)
-   for(let k=0;k<5;k++){
-     const thumb=!k,up=peace&&(k===1||k===2)
-     const closed=hold||peace&&!up
-     const amount=thumb?(closed?.58:.16):closed?(paired?.69:grip==='bar'?.97:.89):flat?.065:open?.026:.14+(k-1)*.052
-     const base=thumb?[.015,.027*s,-.002]:[.001,spread[k]*s,-knuckles[k]]
-     const d=k===0?1.16:k===4?.88:1
-     const tip=digits[k]/.075*size
-     const angle=thumb?(closed?.25:.67)*s:up?(k===1?.255:-.28)*s:closed||salute?0:(open?.13:.036)*(2.5-k)*s
-     const f0=joint(palm,base[0]*size,base[1]*size,base[2]*size,-amount,angle)
-     const f1=joint(f0,0,0,-.031*tip,-amount*(thumb?.41:1.18),thumb?-.34*s:0)
-     const f2=joint(f1,0,0,-.023*tip,-amount*.73)
-     wardrobe.digit28([palette(f0,0,d*size,d*size,tip),palette(f1,.031,d*size,d*size,tip),palette(f2,.054,d*size,d*size,tip)],skin,.022)
-     if(nails&&!closed)part(f2,-.007*d*size,0,-.011*tip,.002,.009*d*size,.012*tip,'#f6d2bf',.0009,.08)
-   }
- }
-
-
-function arm(part,cut,root,chest,s,a,target,hue,skin,female,act,detail,t,linked,grip,outfit,cast,gear,nails) {
-  const heart=act==='heart',salute=act==='salute'&&s===-1;
-  const extended=act==='highfive'&&s===-1||act==='stretch'||act==='wave'&&s===-1||act==='cheer'||salute;
-  const flex=heart||salute||act==='laugh'||act==='clap';
-  const pole=[0,1,2].map(i=>root[i]*(-.61)+(flex?1.3:linked?.055:.45)*root[i+3]*s-root[i+6]*(linked?.32:1.0));
-  const elbows=loaded25?.bones;
-  const upperArm=elbows?elbows['Shoulder.L'][2]-elbows['Forearm.L'][2]:.3
-  const elbow=hinge(a,target,pole,upperArm*(female?.95:1.01));
-  const rig=gear&&bends28(chest,a,elbow,target,.3,female?.9:1)
-  const upper=rig?.upper??lineFrame(a,elbow),lower=rig?.lower??lineFrame(elbow,target);
-  const len=length(a,elbow), fore=length(elbow,target);
-  if(cast){cast(a,elbow,.126);cast(elbow,target,.097)}
-  const r=female?.061:.069, sleeve=outfit===1?ink:outfit===2?hue:female?hue:cream;
-  if(gear){
-    gear.sleeve28(rig.bones,sleeve,.021)
-    if(extended||salute||act==='picture'||act==='hug'){
-      const seam=joint(chest,-.002,s*(female?.152:.168),female?.415:.431)
-      part(seam,0,0,0,.144,.152,.124,sleeve,-1)
+// A continuous four-ring skin spans both legs. Fit each ring around the
+// two IK targets in the body's frame so sitting and pedalling follow the knees.
+function drapeShape(short){
+  // Twelve alternating ridges and valleys give 24 visible panels. No texture.
+  const rows=[-1,-.976,-.67,-1/3,-.055,0].map(z=>[z,1,1])
+  return rings(short?'short-skirt40':'uniform-skirt40','pleats',rows,24,z=>{
+    const x=-z*3,b=Math.min(2,Math.floor(x))
+    return [b,b+1,x-b]
+  },(a,z)=>{
+    const wave=.5-.5*cos(a*12),f=1-wave*(.018-.073*z)
+    return [f,f,1.086-wave*(.245-.054*z)]
+  })
+}
+function drape(mesh,root,chest,hips,knees,ankles,dress,stride,floor,seated,mounted){
+  const short=dress.bottom===3,fold=seated||floor
+  const middle=(a,b,k)=>a.map((n,i)=>n+(b[i]-n)*k)
+  const palette=[]
+  const x=root.slice(0,3),y=root.slice(3,6),z=root.slice(6,9)
+  const waist=chest.slice(9).map((n,i)=>n+chest[6+i]*.128)
+  for(let i=0;i<4;i++){
+    const t=i/3,base=short?(fold?1.06:.86)*t:1.50*t
+    const cycle=short?[0,.28,.62,.89]:[0,.37,.81,1.35]
+    const at=base+(cycle[i]-base)*mounted
+    const pts=hips.map((h,j)=>at<=1?middle(h,knees[j],at):middle(knees[j],ankles[j],at-1))
+    const mid=middle(pts[0],pts[1],.5)
+    if(!short&&i===3){
+      const raise=.013*stride+(floor?.034:.015*Number(fold))
+      for(let j=0;j<3;j++)mid[j]+=z[j]*raise
     }
-  }else{
-  cut.leg(upper,sleeve,r,r,len);
-  part(upper,0,0,.015,1.995*r,2*r,1.87*r,sleeve,-1);
-  part(lower,0,0,.004,1.72*r,1.74*r,1.78*r,sleeve,-1);
-  cut.leg(lower,sleeve,r*.87,r*.87,fore*.823);
-  }
-  const cuff=gear?.823:.794
-  part(lower,0,0,-cuff*fore,1.51*r,1.51*r,.058,female?cream:hue,-2);
-  if(detail){
-    part(lower,0,0,-cuff*fore+.019,1.567*r,1.567*r,.008,ink,-2)
-    if(gear)part(lower,0,0,-cuff*fore+.011,1.565*r,1.565*r,.004,female?hue:cream,-2)
-    part(joint(upper,0,0,-.55*len,.054),0,0,0,1.953*r,1.95*r,.017,female?cream:hue,-2);
-    part(joint(upper,0,0,-.62*len,.054),0,0,0,1.918*r,1.928*r,.009,female?cream:hue,-2);
-  }
-  if(gear&&!heart)return gestureHand(gear,part,lower,fore,target,root,s,female,skin,act,t,linked,grip,extended,salute,nails)
-  part(lower,0,0,-.923*fore,.062,.058,.097,skin,-1);
-  if(heart)return handHeart(part,chest,s,skin,t);
-  if(act==='shake'&&s===-1){
-    const q=joint(root,0,0,0,-.19,0,.093);
-    for(let i=0;i<3;i++)q[9+i]=target[i];
-    part(q,0,-.012,0,.121,.061,.083,skin,-1);
-    for(let i=0;i<4;i++)part(q,.042,.009,.023-.016*i,.049,.062,.016,skin,-1);
-    part(q,.021,-.012,.039,.069,.035,.025,skin,-1);
-    return;
-  }
-  if(act==='picture'&&grip==='peace'){
-    const q=joint(root,0,0,0,-.055,0,s*.1);
-    for(let i=0;i<3;i++)q[9+i]=target[i];
-    part(q,0,0,0,.051,.078,.105,skin,-1);
-    for(const k of [-1,1]){
-      part(joint(q,0,.022*k,.044,0,-.25*k),0,0,.026,.018,.018,.082,skin,-1);
-      part(q,.014,.016*k,-.012,.031,.023,.052,skin,-1)
+    const delta=sub(pts[1],pts[0])
+    // On a bike the calves point back, not down. Rotate the opening
+    // perpendicular to their shared axis, keeping the rear hem above the pedals.
+    const shin=sub(middle(ankles[0],ankles[1],.5),middle(knees[0],knees[1],.5))
+    const openAngle=Math.atan2(dot(x,shin),-dot(z,shin))
+    const tilt=mounted?[0,1.04,.13,short?.92:openAngle][i]*mounted:
+      fold?[0,1.20,.70,floor||short?1.28:openAngle][i]:0
+    const front=x.map((n,k)=>n*cos(tilt)+z[k]*sin(tilt))
+    const up=z.map((n,k)=>n*cos(tilt)-x[k]*sin(tilt))
+    const spread=abs(dot(front,delta))
+    const free=i===0?.105:.108+.075*t+spread*.59+stride*.025*t
+    // Temporary ease for the leg passing over the saddle. The two
+    // end poses and the resting 52 cm hem stay unchanged.
+    const ease=i?mounted*(1-mounted):0
+    const rx=free+mounted*([.105,.135,.168,.142][i]-free)+.136*ease
+    const ry=i===0?.15:.151+.109*t+max(0,abs(dot(y,delta))-.18)*.52+.13*ease
+    const center=i===0?waist:mid
+    // Follow the relative height of the left and right legs, especially
+    // when the two pedals are 22 cm apart vertically.
+    const lateral=y.map((n,j)=>n*ry+z[j]*(i?dot(z,delta)*.60:0))
+    if(i&&mounted){
+      const half=.5*abs(dot(y,delta))
+      const size=half+.109
+      for(let j=0;j<3;j++)lateral[j]+=mounted*(delta[j]*size*.5/max(.052,half)-lateral[j])
     }
-    return;
+    const f=[...front.map(n=>n*rx),...lateral,...up.map(n=>n*.38),...center]
+    for(let j=0;j<3;j++)f[9+j]+=f[6+j]*t
+    palette.push(f)
   }
-  if(salute){
-    const q=joint(chest,.092,-.116,.711,-.06,.11);
-    part(q,0,0,0,.059,.103,.039,skin,-1);
-    for(let i=0;i<4;i++)part(q,.023-i*.014,.06,.004,.013,.089-i*.006,.014,skin,-1);
-    return;
-  }
-  if(extended){
-    const q=joint(root,0,0,0,0,act==='wave'?.35*sin(12*t):.19*s);
-    for(let i=0;i<3;i++)q[i+9]=target[i];
-    part(q,0,0,0,.043,.081,.099,skin,-1);
-    for(let i=0;i<4;i++){
-      const d=i-1.5;
-      part(joint(q,0,d*.018,.031,0,-.127*d),0,0,.029,.017,.016,.077-.009*d*d,skin,-1);
-    }
-    part(joint(q,.008,-.039*s,.008,0,.65*s),0,0,0,.024,.026,.074,skin,-1);
-    return;
-  }
-  if(linked){
-    const q=joint(root,0,0,0,-.18,0,s*.14);
-    for(let i=0;i<3;i++)q[i+9]=target[i];
-    part(q,0,-s*.014,0,.086,.048,.087,skin,-1);
-    for(let i=0;i<4;i++)part(q,.031-i*.019,s*.008,-.029,.019,.056,.043,skin,-1);
-    part(q,.032,s*.008,.027,.032,.059,.033,skin,-1);
-    return;
-  }
-  const l=grip?.86:1;
-  part(lower,0,0,-fore,.067,.074,.113*l,skin,-1);
-  if(!detail)return;
-  part(lower,.026,0,-fore+.003,.03,.062,.045,skin,-1);
-  for(let i=0;i<4;i++)part(lower,.003,(i-1.5)*.015,-fore-.042*l,.039,.016,.052*l,skin,-1);
+  mesh(palette,dress.bottomColor,.0)
 }
 
+export function createBody28({joint,point,blend,length,hinge,lineFrame,handHeart,bodyAction,restingRoot,loaded25,COLORS,monogram,pedalPoint,gripPoint,face,mesh,skin:skinMesh,add,getShape}){
+ const pairs=new Map(),skirts=[]
+ const wear=createStudentWear({joint,mesh})
+ const {rig:parts,arm}=makeRig40(joint,mesh)
+ function style40(actor,pose,female){
+   const look=actor.look
+   const key=look?null:[female,actor.hair,actor.outfit,actor.color].join('/')
+   if(!pose.dress||pose.look!==look||pose.appearance!==key){
+     pose.look=look;pose.appearance=key
+     pose.dress=materials40(look||normalizeLook(null,{gender:female?'female':'male',hair:actor.hair,outfit:actor.outfit,color:actor.color}))
+   }
+   return pose.dress
+ }
+ let lastSweep=0
 // Both render paths evaluate exactly the same world-space hand position. Do
 // not stretch an arm across the scene while the two players are approaching.
 function clasp(actor,peer,t,phase=t*7.8) {
@@ -386,18 +318,18 @@ function clasp(actor,peer,t,phase=t*7.8) {
 }
 
 function student(part,root,actor,pose,time,detail,rig,campus,cut,fine,peer,contact,eye,cast,extra={}) {
-  const tier=extra.tier===2?2:extra.tier===1?1:0
-  const gear=fine&&!actor.ambient?wardrobe(tier):null
-  const nails=!!gear&&tier>0&&hypot(eye[0]-root[9],eye[1]-root[10])<3.3
+  const fixed=!!extra.sheet
+  const gear=fine&&!actor.ambient
   const duo=peer&&!actor.pairing&&!peer.pairing?actor.duo:'';
   const bench=duo==='bench',passenger=duo==='ride'&&!actor.leading;
-  const outfit=actor.outfit||0, sporty=outfit===1,casual=outfit===2;
   const hugging=duo==='hug',pic=duo==='picture',faceToFace=hugging||duo==='shake'||duo==='highfive';
   if(bench&&actor.leading)campus.bench(root,actor.handSide);
   if(passenger)root=joint(root,0,0,0,0,peer.lean||0);
-  const female=actor.gender==='female'||(!actor.gender&&actor.role==='npc'&&actor.color%2===1);
-  const hue=actor.mint?'#16c6d4':COLORS[actor.color]||COLORS[0];
-  const skin=female?'#ffceb0':'#f3b58e', pants=casual?'#5675a0':sporty?'#1c273a':female?'#45648a':'#26364f';
+  const female=actor.look?actor.look.gender==='female':actor.gender==='female'||(!actor.gender&&actor.ambient&&actor.color%2===1)
+  const dress=style40(actor,pose,female)
+  const skirt=dress.bottom===2||dress.bottom===3,shorts=dress.bottom===4
+  const hips=skirt?[]:null,knees=skirt?[]:null,ankles=skirt?[]:null
+  const skin='#ffd9c0',pants=dress.bottomColor;
   const {seed,mounted}=pose
   if(pairs.size&&(time-lastSweep>1||time<lastSweep)){
     for(const [id,p] of pairs)if(time-p.time>3||time<p.time)pairs.delete(id)
@@ -423,11 +355,11 @@ function student(part,root,actor,pose,time,detail,rig,campus,cut,fine,peer,conta
   const speed=gaitPose.speed*strideAmount, sprint=gaitPose.sprint*strideAmount;
   const hipX=-.185*mounted, transfer=sin(mounted*PI);
   const air=seated||sleep?0:min(1,max(0,actor.jump||0)*3);
-  const breath=sin(time*1.89+seed+.25*sin(time*.62+seed))
+  const breath=fixed?0:sin(time*1.89+seed+.25*sin(time*.62+seed))
   const stride=speed*(1-air), swing=sin(phase)*stride;
   const sofa=actor.inside==='dorm'&&actor.seat?.y>6;
-  const bones=loaded25?.bones
-  const standing=female?.855:(bones?.Pelvis[2]??.918), limb=(standing-(bones?.['Foot.L'][2]??.099))*.5;
+  const standing=sheet40.ankle+sheet40.thigh+sheet40.shin
+  const shirtBase=sheet40[female?'female':'male']-sheet40.head-sheet40.neck-sheet40.torso
   const hipHeight=passenger?.87:bench?.563:actor.shuttle?.852:floor?.127:seated?(sofa?.701:(actor.inside==='food'||actor.inside==='rose')?.55:.589):
     standing+(.81-standing)*mounted+.048*transfer-(.052+.06*sprint)*swing*swing-.035*air;
   const ridePitch=mounted*(.385+.027*pose.sprint+.095*pose.braking+.008*cos(2*pose.crank));
@@ -436,58 +368,17 @@ function student(part,root,actor,pose,time,detail,rig,campus,cut,fine,peer,conta
   const bend=act==='stretch'?.102*sin(time*2.38):0;
   const body=joint(root,hipX,0,hipHeight,ridePitch+.055*speed+.14*sprint+pitch+.113*stair,.026*swing+.013*mounted*cos(pose.crank)+bend,-.095*swing);
   const relaxed=(1-speed)*(seated||floor||mounted||sleep?0:1)
-  const chest=joint(body,0,0,(loaded25?.idle(time+seed)??0)+.0028*breath*relaxed,-.009*breath*relaxed,.004*cos(time*1.25+seed)*relaxed)
-  const scale=female?.914:1, height=female?.966:1;
-  part(body,0,0,-.041,.173,.284,.147,pants,.068);
-  if(gear)gear.jacket28(chest,sporty?ink:casual?cream:hue,.021,scale,scale,height)
-  else cut.jacket(chest,sporty?ink:casual?cream:hue,scale,scale,height);
-  if(sporty){
-    for(const s of [-1,1]){
-      const panel=joint(chest,-.003,.175*s*scale,.22*height,0,-.012*s)
-      part(panel,0,0,0,.155,.036,.427,hue,.018)
-      if(detail)for(let i=0;i<2;i++)part(joint(chest,.105,.075*s,.338+.023*i,0,.38*s,.305*s),0,0,0,.043,.189,.018,i?hue:cream,.009)
-    }
-  }
-  if(casual){
-    part(chest,-.105,0,.45,.168,.346,.156,hue,-1)
-    for(const s of [-1,1]){
-      part(joint(chest,.124*scale,.037*s,.391,0,.11*s),0,0,0,.019,.012,.178,hue,.006)
-      part(chest,.132*scale,.046*s,.296,.016,.012,.024,gold,.006)
-    }
-    part(chest,.118*scale,0,.117,.032,.205,.109,hue,.016)
-    part(chest,.135*scale,0,.117,.01,.148,.079,ink,.004)
-    monogram(part,joint(chest,.14*scale,0,.117),.006,0,.053)
-  }
-  cut.hem(joint(chest,0,0,-.033),ink,.14*scale,.194*scale,.031);
-  cut.hem(joint(chest,0,0,-.042),cream,.141*scale,.195*scale,.005);
-  if(gear)gear.neck33(joint(chest,0,0,.48*height),skin,.018,scale,scale,height)
-  else part(chest,0,0,.54*height,.11,.105,.188,skin,-2);
-  part(chest,-.017,0,.498*height,.256*scale,.279*scale,.108,casual||sporty?hue:female?cream:ink,-1);
-  part(chest,.058,0,.482*height,.124,.157,.057,cream,-1);
-  for(const s of [-1,1]){
-    part(joint(chest,-.086,s*.077,.457*height,0,s*.19),0,0,0,.151,.173,.131,female?cream:hue,-1);
-    if(!detail)continue;
-    if(outfit!==0)continue;
-    const collar=joint(chest,.081,s*.072,.47*height,0,-.58*s);
-    part(collar,0,0,0,.072,.063,.127,female?cream:ink,-1);
-    const pocket=joint(chest,.109*scale,s*.096*scale,.107,-.123,.4*s,-.48*s);
-    part(pocket,0,0,0,.011,.016,.128,ink,.005);
-    part(pocket,.005,s*.009,0,.011,.007,.133,cream,.003);
-  }
-  if(detail&&!casual){
-    for(const [z,offset,pitch] of [[.053,.13,-.126],[.153,.122,.007],[.255,.129,.07],[.353,.131,-.044],[.438,.116,-.29]]){
-      const zip=joint(chest,offset*scale,0,z*height,pitch);
-      part(zip,0,0,0,.012,.015,.109*height,ink,.004);
-      part(zip,.006,0,0,.006,.006,.109*height,cream,.002);
-    }
-    part(chest,.13*scale,0,.404*height,.023,.019,.043,gold,.005,.14);
-    const patch=joint(chest,(sporty?.111:.122)*scale,.071*scale,(sporty?.419:.345)*height,.019,0,.284);
-    part(patch,0,0,0,.014,.063,.073,ink,-1);
-    monogram(part,patch,.01,0,.044);
-  }
+  const chest=joint(body,0,0,shirtBase-standing+.002*breath*relaxed,-.007*breath*relaxed,fixed?0:.003*cos(time*1.25+seed)*relaxed)
+  // The two shirt bases differ by 8 cm. End the yoke inside the belt
+  // instead of letting the waist peek through the white shirt.
+  if(!skirt)parts.hips(female?joint(body,0,0,-.046):body,pants,0,1,1,female?.36:.46)
+  wear.torso(chest,dress,female,detail)
+  parts.belt(chest,pants)
+  const collar=joint(chest,0,0,.48)
+  parts.neck(collar,skin);if(detail)parts.socket(collar,skin)
   const sharedRain=actor.sharedUmbrella||joined&&actor.umbrella&&peer.umbrella;
-  const hands=(!mounted&&!rig&&((act&&!faceToFace&&!pic)||actor.umbrella)&&(!sharedRain||actor.leading))?
-    campus.activity(root,chest,actor,time,pic?'':act,detail,sharedRain):null;
+  const hands=act==='stamp'?stamp40(part,joint,point,chest,time):(!mounted&&!rig&&((act&&!faceToFace&&!pic)||actor.umbrella)&&(!sharedRain||actor.leading))?
+    campus.activity(root,act==='write'?joint(chest,0,0,standing-shirtBase):chest,actor,time,pic?'':act,detail,sharedRain):null;
 
   for(const s of [-1,1]) {
     // Two-link legs anchor the sneaker to the floor or the pedal. The near
@@ -496,57 +387,38 @@ function student(part,root,actor,pose,time,detail,rig,campus,cut,fine,peer,conta
     const pedal=pedalPoint(pose,s);
     const gait=stride*(.42*sin(phase)+.58*2/PI*Math.asin(sin(phase)))
     const footX=kick&&s===-1?kick:passenger?.089:floor?.673:seated?(actor.shuttle?.39:.412):s*(gait*(.304+.091*sprint)+air*.2)+mounted*(pedal[0]-.067);
-    const footY=s*(passenger?.203:.099+.077*mounted+.079*transfer+(floor?.067:0));
+    const footY=s*(passenger?.203:.09+.077*mounted+.079*transfer+(floor?.067:0));
     const ground=gear&&!mounted&&!seated&&!sleep&&!actor.jump&&!actor.inside&&!kick&&!floor&&typeof extra.heightAt==='function'
     const sole=ground&&extra.distance<5.5?solePose33(root,footX,footY,extra.heightAt):null
     const slopeOffset=sole?sole.z:ground?floorOffset28(root,footX,footY,extra.heightAt):.124*s*swing*stair
-    const footZ=kick&&s===-1?.103+.72*kick*kick:passenger?.338:bench?.103:seated?max(.104,hipHeight-.36):.103+lift+slopeOffset+air*(s===1?.117:.171)+mounted*(pedal[2]+.007)+transfer*(s===1?.186:.064);
-    const ankle=point(root,footX,footY,footZ), hip=point(root,hipX,s*(.091+.012*mounted),hipHeight);
+    const footZ=kick&&s===-1?.07+.68*kick*kick:passenger?.338:bench?.07:seated?max(.07,hipHeight-.519):.07+lift+slopeOffset+air*(s===1?.117:.171)+mounted*(pedal[2]+.007)+transfer*(s===1?.186:.064);
+    const goal=point(root,footX,footY,footZ),hip=point(root,hipX,s*(.09+.012*mounted),hipHeight);
     const pole=[0,1,2].map(i=>root[i]+s*(floor?.52:.073+.21*mounted)*root[i+3]+(floor?.61:0)*root[i+6]);
-    const knee=hinge(hip,ankle,pole,limb);
-    const thigh=lineFrame(hip,knee),shin=lineFrame(knee,ankle);
+    const [knee,ankle]=solve40(hip,goal,pole,.38,.36)
+    const {upper:thigh,lower:shin}=bends28(root,hip,knee,ankle,.38,1)
     if(cast){cast(hip,knee,.174);cast(knee,ankle,.132)}
     const solePitch=sole?sole.pitch*(1-smooth(lift/.105)):0
-    const boot=joint(root,footX,footY,footZ,solePitch+lift*1.04+.06*mounted*s*cos(pose.crank)+air*(s===1?-.18:.51),0,s*.048);
-    if(contact&&!floor&&!mounted&&!seated&&!sleep&&footZ-(ground?slopeOffset:0)<.24)
-      add(contact,joint(root,footX,footY,.016+(ground?slopeOffset:0),solePitch),.045,0,0,.456,.231,.01,'#14172c',0,.65*max(.0,1.-(footZ-.103-(ground?slopeOffset:0))*7.));
-    const r=female?.077:.085;
-    if(gear){
-      const legs=bends28(root,hip,knee,ankle,.41,r/.085)
-      gear.pants28(legs.bones,pants,.018)
-      gear.shoe28(boot,cream,.052)
+    const boot=joint(root,0,0,0,solePitch+lift*.72+.06*mounted*s*cos(pose.crank)+air*(s===1?-.18:.51),0,fixed?0:s*.048)
+    boot.splice(9,3,...ankle)
+    if(skirt){hips.push(hip);knees.push(knee);ankles.push(ankle)}
+    if(skirt||shorts){
+      if(shorts)parts.shorts(thigh,pants)
+      // The long skirt occludes the entire thigh. Trim hidden sections at
+      // the pattern boundary, even when the rider's raised knee folds back.
+      if(dress.bottom===2)parts.calf(shin,skin)
+      else{parts.thigh(thigh,skin);parts.shin(shin,skin)}
+      parts.sock(shin,'#fffefa')
     }else{
-    cut.leg(thigh,pants,r*1.06,r,length(hip,knee));
-    cut.leg(shin,pants,r*.847,r*.84,length(knee,ankle)*.91);
-    part(shin,0,0,.009,r*1.7,r*1.7,.15,pants,-1);
-    part(boot,.043,0,-.038,.275,.137,.116,cream,.052);
+      parts.pants(thigh,pants)
+      parts.pantLeg(shin,pants)
+      if(dress.bottom===1)parts.denim(shin,'#97a8b9')
     }
-    part(boot,0,0,.024,.109,.112,.115,cream,-2);
-    part(boot,.044,0,-.083,.286,.141,.04,ink,.019);
-    part(boot,.044,0,-.068,.288,.145,.031,cream,.015);
-    part(boot,-.063,0,-.018,.058,.134,.063,hue,.027);
-    if(detail){
-      part(shin,0,0,-.875*length(knee,ankle),.122,.119,.048,ink,-2);
-      part(joint(boot,.021,s*.064,-.031,.38),0,0,0,.107,.014,.024,hue,.006);
-      part(boot,.034,0,.009,.114,.09,.042,'#a6b4c9',-1);
-      for(let j=0;j<3;j++){
-        const lace=joint(boot,.024+.023*j,0,.031-.006*j,0,0,gear?.15*(j%2?1:-1):0)
-        part(lace,0,0,0,.01,.078,.009,cream,.004);
-        if(gear)for(const side of [-1,1])part(lace,0,side*.039,-.004,.013,.012,.01,ink,-1)
-      }
-      if(gear){
-        part(boot,-.087,0,-.013,.015,.036,.061,ink,.005)
-        part(boot,-.095,0,-.01,.008,.027,.014,cream,.002)
-        for(let j=0;j<5;j++)part(boot,-.026+.028*j,s*.07,-.077,.008,.006,.018,'#7789a2',.002)
-      }
-    }
-
-    const pivot=bones?.[s===1?'Shoulder.L':'Shoulder.R']
-    const shoulder=point(chest,pivot?.[0]??-.002,(pivot?.[1]??s*.194)*scale,(pivot?pivot[2]-bones.Chest[2]:.431)*height);
-    const walking=joint(chest,-.002,s*.194*scale,.431*height,
-      s*(swing*(.59+.36*sprint)+air*.52)-.099,s*(.101+.063*speed+.84*air));
-    const elbow=joint(walking,0,0,female?-.284:-.30,-.148-.39*speed-.54*sprint-.21*air);
-    let target=point(elbow,0,0,female?-.282:-.298);
+    wear.shoe(boot,dress,s,detail)
+    const shoulder=point(chest,0,s*.21,.42)
+    const walking=joint(chest,0,s*.21,.42,
+      s*(swing*(.59+.36*sprint)+air*.52),s*(sheet40.abduction+.063*speed+.84*air))
+    const elbow=joint(walking,0,0,-.26,-.39*speed-.54*sprint-.21*air)
+    let target=point(elbow,0,0,-.24)
     const linked=joined&&s===actor.handSide;
     let grip=mounted||actor.shuttle?'bar':!!(rig||hands?.[s]);
     if(sport==='hoop'){
@@ -555,6 +427,8 @@ function student(part,root,actor,pose,time,detail,rig,campus,cut,fine,peer,conta
       target=blend(target,at,actor.aim26?1:min(1,t*1.8))
     }else if(kick)target=point(root,-kick*s*.46,s*(.275+Math.abs(kick)*.45),.899+Math.abs(kick)*.48)
     else if(linked)target=joined;
+    else if(floor)target=point(root,-.17,s*.348,.095)
+    else if(seated&&!bench&&!passenger&&!actor.shuttle&&!hands?.[s])target=point(root,.246,s*.19,hipHeight+.145)
     else if(hugging)target=point(root,.478,s*.155,s===1?1.278:1.126);
     else if((duo==='highfive'||duo==='shake')&&s===-1){
       const high=duo==='highfive';
@@ -572,60 +446,36 @@ function student(part,root,actor,pose,time,detail,rig,campus,cut,fine,peer,conta
         grip='photo'
       }else target=point(root,.174,s*.348,1.08)
     }
+    else if(act==='peace'&&s===-1){
+      target=point(chest,.191,-.245,.55+.018*sin(time*3));grip='peace'
+    }
     else if(rig)target=point(rig.root,...(s===1?rig.crank:rig.hand));
     else if(mounted>0)target=blend(target,gripPoint(joint,root,pose,s),mounted);
     else if(hands?.[s])target=hands[s];
-    arm(part,cut,root,chest,s,shoulder,target,hue,skin,female,act,detail,time,linked,grip,outfit,cast,gear,nails);
-    if(detail&&!seated&&!sleep&&!hugging&&duo!=='ride'){
-      const strap=joint(chest,0,s*.132*scale,.377*height,.014,-s*.109);
-      part(strap,-.01,0,.079,.243,.049,.072,ink,.025);
-      part(strap,.088,0,-.03,.042,.052,.226,ink,.019);
-      part(strap,.11,0,-.068,.013,.05,.049,'#738699',.006,.17);
-      part(joint(strap,.066,s*.002,-.177,.443),0,0,0,.038,.048,.161,ink,.014);
-      part(joint(strap,-.009,s*.031,-.248,.89,.354*s),0,0,0,.033,.038,.18,ink,.014);
-    }
+    arm(root,chest,s,shoulder,target,skin,act,fine,time,linked,grip,dress,cast,bends28,
+      (side,color,t)=>handHeart(part,chest,side,color,t))
+  }
+  if(skirt){
+    const k=Number(dress.bottom===3)
+    skirts[k]??=skinMesh(drapeShape(!!k))
+    drape(skirts[k],root,chest,hips,knees,ankles,dress,stride,floor,seated,mounted)
   }
   if(!seated&&!sleep&&duo!=='ride'&&!hugging){
-    // Shoulder straps constrain the pack. A damped, lagged lateral and
-    // vertical response gives the load inertia without drifting off the torso.
-    const lag=sin(phase-.43)*stride
-    const pack=joint(chest,(bones?.Bag[0]??-.194)-.006*stride,.014*lag,.237+.017*stride*cos(phase*2-.56)+.002*breath,-.055-.047*lag,.043*lag);
-    if(gear){
-      for(const sign of [-1,1]){
-        part(pack,-.098,sign*.149,.014,.015,.012,.267,'#5b7191',.005)
-        part(pack,-.031,sign*.045,.221,.045,.021,.069,ink,.008)
-      }
-      part(pack,-.035,0,.25,.043,.099,.018,ink,.008)
-      for(let j=0;j<9;j++)part(pack,-.13,-.096+.024*j,.087,.008,.006,.012,'#f4cc88',.003,.16)
-      for(let j=0;j<6;j++)part(pack,-.15,-.085+.034*j,-.135,.006,.019,.005,'#ffeac2',.002)
-    }
-    part(pack,0,0,0,.189,.333,.435,ink,.086);
-    part(pack,-.053,0,0,.121,.316,.392,denim,.055);
-    part(pack,-.109,0,-.055,.059,.296,.242,ink,.027);
-    part(pack,-.123,0,-.052,.053,.259,.217,hue,.025);
-    monogram(part,pack,-.154,-.05,.119);
-    if(detail){
-      part(pack,-.114,0,.086,.029,.247,.017,gold,.008);
-      part(pack,-.128,-.094,.062,.019,.019,.058,gold,.009,.22);
-      part(pack,-.114,0,.132,.017,.103,.032,ink,.008);
-      part(pack,-.122,0,.132,.013,.071,.011,cream,.006);
-      part(pack,-.011,.168,-.041,.081,.072,.159,'#79d8ec',.036,.12);
-      part(pack,-.011,.168,.043,.057,.051,.037,cream,.017);
-      part(pack,-.011,.168,-.095,.112,.087,.112,ink,.041);
-    }
+    const pack=wear.bag(chest,dress,detail)
     if(actor.parcel||actor.charm)campus.accessories(pack,actor,time,swing);
     if(actor.umbrella&&((act&&!pic)||mounted||rig))campus.umbrella(pack,time,detail,true);
   }
   const nod=extra.mouth&&!(act||sleep)?.018*sin(time*6.8)*extra.mouth:act==='write'?.265:act==='dine'||act==='eat'?.086+.089*cos(time*6):act==='laugh'?-.17:0;
-  const glance=hugging?.38:!act&&!speed&&!seated&&!joined?.19*sin(time*.87+seed)*max(0,cos(time*.52+seed)):0
-  const head=joint(chest,bones?.Head[0]??.012,hugging?.079:0,female?.673:bones?bones.Head[2]-bones.Chest[2]:.692,-.035-.11*sprint+.016*breath-.87*ridePitch+nod,
-    -.035*swing-.46*pose.lean,glance+.067*swing+.54*pose.turn+(sleep?.318:joined?.087*actor.handSide:0));
-  const closure=sleep||act==='laugh'?1:eyelid33(time,seed)
+  const glance=fixed?0:hugging?.38:!act&&!speed&&!seated&&!joined?.19*sin(time*.87+seed)*max(0,cos(time*.52+seed)):0
+  const head=joint(chest,0,hugging?.079:0,.74,-.11*sprint+.016*breath-.87*ridePitch+nod,
+    -.035*swing-.46*pose.lean,glance+.067*swing+.54*pose.turn+(sleep?.318:joined?.087*actor.handSide:0))
+  const closure=fixed?0:sleep||act==='laugh'?1:eyelid33(time,seed)
   const blink=closure>(gear?.91:.55)
   const vx=eye[0]-head[9],vy=eye[1]-head[10],vz=eye[2]-head[11];
-  const back=vx*head[0]+vy*head[1]+vz*head[2]<-.74*Math.hypot(vx,vy,vz);
-  if(cast){cast(point(chest),point(chest,0,0,.433),.39);cast(point(head,0,0,-.075),point(head,0,0,.083),.242)}
-  face(part,cut,head,female,skin,hue,blink,!!duo||['laugh','heart','cheer','wave'].includes(act),detail,fine,time,swing,back,actor.hair,closure?{...extra,closure}:extra);
+  const back=vx*head[0]+vy*head[1]+vz*head[2]<-.74*Math.hypot(vx,vy,vz)*Math.hypot(...head.slice(0,3));
+  if(cast){cast(point(chest),point(chest,0,0,.433),.39);cast(point(head,0,0,-.075),point(head,0,0,.106),.398)}
+  face(part,cut,head,female,skin,dress,blink,!!duo||['peace','stamp','laugh','heart','cheer','wave'].includes(act),detail,fine,time,swing,back,closure,extra.mouth,ridePitch)
+
 }
 
   return {student,clasp}

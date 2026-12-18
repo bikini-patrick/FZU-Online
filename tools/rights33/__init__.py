@@ -1,1 +1,1 @@
-"""Private distribution review helpers."""
+"""Offline evidence and LAN distribution checks."""

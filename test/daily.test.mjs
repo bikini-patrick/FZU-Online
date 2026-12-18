@@ -37,6 +37,7 @@ for (const place of ['lake','pond']) {
     act('travel', 'ginger')
     assert.throws(() => act('cast', place), /走近/)
     act('travel', place)
+    act('travel',place,'b')
     act('jump')
     assert.throws(() => act('cast', place), /落地/)
     wait(720)
@@ -64,6 +65,7 @@ for (const place of ['lake','pond']) {
     const start = p.life.coins, spot = spots.find(s => s.id === place)
     const view = id => state(id).players.find(q => q.id === 'a').fishing
     const records = {}
+    act('travel',place,'b')
     act('travel', place)
     // 单个钓点只有三种鱼，四次必然有至少一个重复种类。
     for (let i = 0; i < 4; i++) {
@@ -164,7 +166,8 @@ test('晋江楼门厅与展厅分别阻挡家具，进出、切层和首次互�
   const start = p.life.coins
   for (const [id,limit] of [['foyer',4.4],['gallery',2.3]]) {
     assert.equal(p.inside, id)
-    assert.equal(state('b').players.find(q => q.id === 'a').inside, id)
+    assert.equal(state('b').players.some(q => q.id === 'a'), false) // independent indoor AOI
+    assert.equal(state().players[0].inside,id)
     assert.throws(() => act('use'), /走到/)
     assert.throws(() => act('cast','lake'), /室外/)
     assert.throws(() => act('feed','snow'), /室外/)
@@ -257,22 +260,6 @@ test('磁盘存档恢复图鉴、喂养记录、冷却、借书进度，不恢�
   restored.act('read')
   assert.deepEqual(restored.p.life.journal.books, [0,1])
 })
-
-for (const mode of ['hide','race']) {
-  test(mode + ' 切换模式清除鱼竿，不接受校园生活操作', () => {
-    const { game, act, p, state } = room()
-    act('travel','lake')
-    act('cast','lake')
-    const before = structuredClone(p.life)
-    game.action('a', {type:'settings',mode}, 1000)
-    assert.equal(p.hook, null)
-    assert.deepEqual(state().cats, [])
-    for (const type of ['cast','cancelCast','reel','feed','pet','refill','read','floor','travel','enter','use','exit']) {
-      assert.throws(() => act(type,'lake'), /校园生活/)
-    }
-    assert.deepEqual(p.life, before)
-  })
-}
 
 test('满房同钓时八人都有独立站位和浮漂，取消只影响本人', () => {
   for (const place of ['lake','pond']) {

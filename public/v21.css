@@ -1,21 +1,6 @@
-/* Three modes in the same compact lobby */
-.modes,#tracks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
-.modes button{grid-template-columns:30px auto;min-height:64px;gap:1px 5px;justify-content:center;padding:6px 2px;font-size:13px}
-.modes button span{width:29px;height:33px;border-radius:10px;font-size:16px}
-.modes button:nth-child(3) span{color:#3458be;background:#e0eaff}
-.modes small{font-size:11px}
-.modes button[aria-pressed=true]{box-shadow:inset 0 0 0 1px #50a6e420}
-#tracks .choice{flex-direction:column;min-height:73px;padding:6px 2px;font-size:12px;line-height:1.36;gap:5px}
-#tracks small{color:var(--gray);font-size:12px;font-weight:600}
-#tracks button[aria-pressed=true]{background:#1674b9;color:#fff}
-#tracks button[aria-pressed=true] small{color:white}
-#speed,#startSign{position:absolute;border-radius:1em;background:#0a253eed;box-shadow:0 6px 24px #0b304a20;color:white;font-weight:700;font-variant-numeric:tabular-nums;left:50%;transform:translateX(-50%)}
+#speed{position:absolute;border-radius:1em;background:#0a253eed;box-shadow:0 6px 24px #0b304a20;color:white;font-weight:700;font-variant-numeric:tabular-nums;left:50%;transform:translateX(-50%)}
 #speed{top:71px;display:flex;align-items:center;gap:6px;padding:6px 14px;font-size:12px;white-space:nowrap}
 #velocity{font-size:21px;color:#ffd667;font-weight:900;line-height:1.3}
-#turn{display:inline-flex;font-size:21px;align-items:center;justify-content:center;color:#50f1da;line-height:1;width:24px;height:24px}
-#gap{min-width:31px;text-align:center}
-#startSign{top:31%;font:900 clamp(36px,8vw,94px) system-ui;line-height:1;width:1.5em;height:1.5em;border:4px solid #fff8;display:grid;place-items:center;color:#ffde71;background:#0e3356dd}
-#hud.racing #time{font-variant-numeric:tabular-nums;letter-spacing:1px}
 #studio{position:fixed;bottom:max(20px,env(safe-area-inset-bottom));right:19px;display:flex;align-items:center;gap:8px;touch-action:none}
 #studio button{border-radius:20px;color:white;font-size:13px;padding:10px 13px;background:#102d42dd;touch-action:none}
 #studio #shutter{width:52px;height:52px;border-radius:50%;font-size:18px;background:#f46a28;border:3px solid white}
@@ -26,8 +11,6 @@
 #hud button{touch-action:manipulation}
 #load strong{font-variant-numeric:tabular-nums}
 @media(min-width:761px){#setup{width:clamp(401px,31vw,460px)}}
-@media(max-width:390px){.modes button{font-size:12px;grid-template-columns:23px auto;gap:0 4px}.modes button span{width:23px;height:27px;font-size:13px}.modes{gap:5px}}
-@media(max-width:350px){.modes button{display:flex;flex-direction:column}.modes button span{display:none}}
 @media(pointer:coarse),(max-width:780px){
  #speed{top:54px;font-size:11px;padding:4px 11px}#velocity{font-size:17px}
  #quick>button{padding-left:10px;padding-right:10px}#pad{touch-action:none}

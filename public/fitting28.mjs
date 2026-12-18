@@ -1,11 +1,13 @@
-import {COLORS, createActors} from './avatar.mjs'
+import {WARDROBE, collections, canWear, isUnlocked, colorKey, defaultLook, normalizeLook, slots, legacyLook} from './wardrobe.mjs'
+import {createActors} from './avatar.mjs'
 import {icon} from './icons.mjs'
 import {createPack28,packNames28} from './packs28.mjs'
 
 const views=['全身','近看']
-const dyes=['橘红','天蓝','金黄','薄荷','紫罗兰','樱粉']
-const hairNames=g=>g==='female'?['马尾','短发','双丸子']:['短发','侧分','卷发']
-const actions=['放松','挥手','比心','说话']
+const labels=['发型','上衣','下装','鞋子','背包','配饰']
+const hairTones=['墨黑','深棕','栗棕','奶茶','亚麻金','雾蓝']
+const dyes=['原色','橘红','天蓝','金黄','薄荷','紫罗兰','樱粉','奶白','藏青']
+const actions=['放松','挥手','比心','说话','比耶','盖章','坐下']
 const path=d=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+d+'"/></svg>'
 const group=(key,title,labels)=>
   '<div class="fit-block" role="group" aria-label="'+title+'"><b>'+title+'</b><div class="fit-options">'+labels.map((label,i)=>
@@ -32,9 +34,12 @@ const campus=`<svg class="fit-campus" viewBox="0 0 600 460" preserveAspectRatio=
  <path d="M0 390Q236 326 623 352V460H0Z" fill="#e1ecd5"/>
 </svg>`
 
-export function openFitting({gender,hair=0,outfit=0,color=0,tier=0,onApply}){
+export function openFitting({gender,hair,outfit,color,tier=0,onApply,look,progress={}}){
   if(document.getElementById('fit28'))return
-  const state={gender:gender==='female'?1:0,hair,outfit,color,frame:0,pose:0}
+  let style=normalizeLook(look,{gender,hair,outfit,color},progress)
+  const state={gender:Number(style.gender==='female'),frame:0,pose:0,tab:0}
+  const choices=slot=>WARDROBE[slot].filter(it=>slot!=='hair'||it.id[5]===style.gender[0])
+  const pick=items=>items[Math.floor(Math.random()*items.length)]
   const dialog=document.createElement('dialog')
   dialog.id='fit28'
   dialog.setAttribute('aria-labelledby','fit-title')
@@ -57,13 +62,15 @@ export function openFitting({gender,hair=0,outfit=0,color=0,tier=0,onApply}){
      </div>
      <div class="fit-list">
        ${group('gender','角色',['男生','女生'])}
-       ${group('hair','发型',hairNames(gender))}
-       ${group('outfit','穿搭',['校服','运动','休闲'])}
-       ${group('color','配色',dyes)}
+       ${group('tab','造型',labels)}
+       <div class="fit-options fit-catalogue" role="group" aria-label="单品"></div>
+       <div class="fit-options fit-dyes" role="group" aria-label="换色"></div>
+       <div class="fit-block fit-collections"><b>限定配色</b><div class="fit-options"></div></div>
        ${group('pose','动作',actions)}
      </div>
      <div class="fit-foot">
-      <button type="button" data-fit28="restore" title="还原试穿前的造型">还原</button>
+      <button type="button" data-fit28="random">随机搭配</button>
+      <button type="button" data-fit28="restore">恢复默认</button>
       <button type="button" data-fit28="apply">使用造型 ${icon('check')}</button>
      </div>
     </div>`
@@ -74,30 +81,36 @@ export function openFitting({gender,hair=0,outfit=0,color=0,tier=0,onApply}){
   function syncStatus(){
     if(resource)status.textContent=(state.pose===3?'口型演示':'实时预览')+' · '+resource
   }
-  const restore={...state}
   const options=[...dialog.querySelectorAll('button[data-id]')].filter(b=>b.dataset.fit28!=='rotate')
-  for(const b of options)if(b.dataset.fit28==='color')b.style.backgroundColor=COLORS[b.dataset.id]
   function sync(){
-    const labels=hairNames(state.gender?'female':'male')
-    for(const b of options){
-      const {fit28,id}=b.dataset
-      b.setAttribute('aria-pressed',String(state[fit28]===Number(id)))
-      if(fit28==='hair'){
-        b.textContent=labels[id]
-        b.setAttribute('aria-label',labels[id])
-      }
-    }
+    for(const b of options)b.setAttribute('aria-pressed',String(state[b.dataset.fit28]===Number(b.dataset.id)))
+    const slot=slots[state.tab],items=choices(slot),it=items.find(item=>item.id===style[slot])
+    const key=colorKey(slot),active=document.activeElement
+    const restoreFocus=active?.matches('#fit28 .fit-list [data-fit28]')?[active.dataset.fit28,active.dataset.id]:null
+    one('.fit-catalogue').innerHTML=items.map((item,i)=>{
+      const locked=!isUnlocked(item,progress)
+      const note=locked?'<small>锁 · '+(item.id==='acc_3'?'食堂':'嘉锡大道')+'打卡</small>':''
+      return '<button type="button" data-fit28="item" data-id="'+i+'" data-look="'+item.id+'" aria-pressed="'+(item===it)+'" '+(locked?'disabled':'')+'>'+item.name+note+'</button>'
+    }).join('')
+    one('.fit-dyes').innerHTML=(slot==='hair'?hairTones:dyes).map((title,i)=>
+      '<button type="button" data-fit28="color" data-id="'+i+'" title="'+title+'" aria-label="'+title+'" style="background:'+it.colors[i]+'" aria-pressed="'+(style[key]===i)+'">'+icon('check')+'</button>').join('')
+    one('.fit-dyes').hidden=it.id==='acc_0'
+    one('.fit-collections .fit-options').innerHTML=collections.map((set,i)=>{
+      const lock=!canWear(set,progress)
+      const applied=slots.slice(1).every(s=>style[colorKey(s)]===i+9)
+      return '<button type="button" data-fit28="palette" data-id="'+i+'" aria-pressed="'+applied+'" '+(lock?'disabled':'')+'><i style="background:'+set.colors[0]+'"></i>'+set.name+(lock?'<small>'+(set.item?'校园商店':'护照第 '+(i+1)+' 页')+'</small>':'')+'</button>'
+    }).join('')
+    if(restoreFocus)one('[data-fit28="'+restoreFocus[0]+'"][data-id="'+restoreFocus[1]+'"]')?.focus({preventScroll:true})
     stage.classList.toggle('close-up',!!state.frame)
     syncStatus()
   }
   const lifetime=new AbortController()
   const listen=(el,k,fn)=>el.addEventListener(k,fn,{signal:lifetime.signal})
-  let gl,draw,packs,raf,startTimer,ended=false,unavailable=false
-  let angle=-.25,target=angle,zoom=0,drag=null,previous=0,clock=1.12
+  let gl,draw,packs,raf,ended=false,unavailable=false
+  let angle=.34,target=angle,zoom=0,drag=null,previous=0,clock=1.12
   const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
   function release(){
     cancelAnimationFrame(raf)
-    clearTimeout(startTimer)
     packs?.dispose()
     gl?.getExtension('WEBGL_lose_context')?.loseContext()
     gl=draw=packs=null
@@ -109,7 +122,7 @@ export function openFitting({gender,hair=0,outfit=0,color=0,tier=0,onApply}){
     dialog.close()
     dialog.remove()
     release()
-    if(commit)onApply({gender:state.gender?'female':'male',hair:state.hair,outfit:state.outfit,color:state.color})
+    if(commit)onApply(legacyLook(style))
   }
   function failed(){
     if(ended||unavailable)return
@@ -126,9 +139,30 @@ export function openFitting({gender,hair=0,outfit=0,color=0,tier=0,onApply}){
     if(!button)return
     const key=button.dataset.fit28,id=Number(button.dataset.id)
     if(key==='close'||key==='apply')return finish(key==='apply')
+    style={...style}
     if(key==='front')target=Math.round(angle/(Math.PI*2))*Math.PI*2
     else if(key==='rotate')target+=id*Math.PI/4
-    else if(key==='restore'){Object.assign(state,restore);target=-.25}
+    else if(key==='restore'){style=defaultLook(style.gender);target=.34;state.pose=state.frame=0}
+    else if(key==='random'){
+      for(const slot of slots){
+        const item=pick(choices(slot).filter(it=>isUnlocked(it,progress)))
+        style[slot]=item.id
+        style[colorKey(slot)]=Math.floor(Math.random()*(slot==='hair'?6:9))
+      }
+    }else if(key==='gender'){
+      state.gender=id
+      style.gender=id?'female':'male'
+      style.hair=defaultLook(style.gender).hair
+    }else if(key==='item'){
+      const slot=slots[state.tab],item=choices(slot)[id]
+      if(!isUnlocked(item,progress))return
+      style[slot]=item.id
+      style[colorKey(slot)]=0
+    }else if(key==='color')style[colorKey(slots[state.tab])]=id
+    else if(key==='palette'){
+      if(!canWear(collections[id],progress))return
+      for(const slot of slots.slice(1))style[colorKey(slot)]=id+9
+    }
     else{
       state[key]=id
       if(key==='pose'&&id){
@@ -164,16 +198,17 @@ export function openFitting({gender,hair=0,outfit=0,color=0,tier=0,onApply}){
       angle+=(target-angle)*blend
       if(!reduced||state.pose)clock+=dt
       // Supersample on lower-density screens when the user opts into a larger pack.
-      const minRatio=[1,1.35,1.7][packs.active.tier]
+      const minRatio=[1.65,1.73,1.85][packs.active.tier]
       const ratio=Math.min(Math.max(devicePixelRatio||1,minRatio),2,1120/Math.max(canvas.clientWidth,canvas.clientHeight))
       const width=Math.max(1,Math.round(canvas.clientWidth*ratio)),height=Math.max(1,Math.round(canvas.clientHeight*ratio))
       if(canvas.width!==width||canvas.height!==height){canvas.width=width;canvas.height=height}
       const female=!!state.gender,c=Math.cos(angle),s=Math.sin(angle)
-      const bounds=Math.max(female?2.11:2.23,(state.pose===1?1.45:1.02)*height/width)
-      const center=(female?.855:.89)*(1-zoom)+(female?1.442:1.525)*zoom
-      const k=2/(bounds*(1-zoom)+Math.max(.63,.42*height/width)*zoom),w=k*height/width
+      const bounds=Math.max(female?2.016:2.118,(state.pose===1?1.45:1.02)*height/width)
+      const floor=state.pose===6
+      const center=(floor?.68:female?.801:.843)*(1-zoom)+(female?1.346:1.426)*zoom-(floor?.74*zoom:0)
+      const k=2/(bounds*(1-zoom)+Math.max(.8,.67*height/width)*zoom),w=k*height/width
       const vp=new Float32Array([-s*w,0,-c*.25,0,c*w,0,-s*.25,0,0,k,0,0,0,-center*k,0,1])
-      const actor={id:'fitting',gender:female?'female':'male',hair:state.hair,outfit:state.outfit,color:state.color,x:0,y:0,z:0,az:0,gesture:['','wave','heart',''][state.pose]}
+      const actor={id:'fitting',...legacyLook(style),x:0,y:0,z:0,az:0,gesture:['','wave','heart','','peace','stamp','sit'][state.pose]}
       // Simulated articulation only. The fitting room never asks for audio permission.
       const mouth=state.pose===3?Math.max(0,.45+.30*Math.sin(14*clock)+.24*Math.sin(21*clock)+.12*Math.cos(3.2*clock)):0
       gl.viewport(0,0,width,height)
@@ -181,7 +216,7 @@ export function openFitting({gender,hair=0,outfit=0,color=0,tier=0,onApply}){
       gl.depthFunc(gl.LEQUAL)
       gl.clearColor(0,0,0,0)
       gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT)
-      draw(vp,[actor],clock,[c*2,s*2,center],{quality:3,sunDir:[.76,-.39,.91],pack28:packs.active,mouth28:()=>mouth})
+      draw(vp,[actor],clock,[c*2,s*2,center],{quality:3,fitting:true,sunDir:[.76,-.39,.91],pack28:packs.active,mouth28:()=>mouth})
     }
   }
   function animate(now){
@@ -200,18 +235,17 @@ export function openFitting({gender,hair=0,outfit=0,color=0,tier=0,onApply}){
     if(!gl)return failed()
     packs=createPack28(gl,()=>{},{portrait:true})
     draw=createActors(gl)
-    // Give the packed geometry a head start, but keep previews usable on a slow LAN.
-    function start(){
-      clearTimeout(startTimer)
-      if(!previous)animate(performance.now())
-    }
-    startTimer=setTimeout(start,350)
+    // Start with the local procedural meshes. The selected material pack may
+    // still be in flight and must not leave the preview empty on first open.
+    resource='轻量'
+    syncStatus()
+    animate(performance.now())
+    if(unavailable)return
     packs.select(Math.min(2,tier)).then(()=>{
       if(ended||unavailable)return
       resource=packs.active.shapes?packNames28[packs.active.tier]:'轻量'
       syncStatus()
-      start()
-    }).catch(()=>{if(!ended&&!unavailable){resource='轻量';syncStatus();start()}})
+    }).catch(()=>{if(!ended&&!unavailable){resource='轻量';syncStatus()}})
   }catch{failed()}
 }
 

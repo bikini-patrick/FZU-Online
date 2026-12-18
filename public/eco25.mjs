@@ -1,4 +1,4 @@
-// 景观角色不参与任务、碰撞和存档。所有客户端从房间时间和固定路线推演。
+// 景观角色不参与任务、碰撞和存档。所有客户端从校园时间和固定路线推演。
 import {tracks} from './tracks.mjs'
 import {spots} from './spots.mjs'
 import {entrances} from './entrances.mjs'
@@ -98,7 +98,7 @@ export function traffic(time,height,opts,locals){
      add('queue'+i+'-'+j,41+j,{x:d.x-depth*d.c+side*d.s,y:d.y-depth*d.s-side*d.c,az:d.az},'queue',0)
    }
  }
- // 本地车流使用与竞速相同的道路中心线，按弧长二分查找当前路段。
+ // 本地车流使用道路中心线，按弧长二分查找当前路段。
  for(const [i,r] of roads.entries()){
    if(!inRange(r))continue
    const count=Math.ceil(2*r.length/54),lane=r.id==='avenue'?.86:1.42

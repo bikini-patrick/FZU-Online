@@ -1,9 +1,9 @@
-// 这里只负责展示与选人。通行、距离、是否空手等条件最终由房间判定。
+// 这里只负责展示与选人。通行、距离、是否空手等条件最终由服务端判定。
 export const duoLabels=Object.freeze({
  hand:'牵手',highfive:'击掌',shake:'握手',hug:'拥抱',picture:'合照',bench:'同坐',follow:'跟随',ride:'双人骑行'
 })
 export function nearby(state,p) {
- if(state.mode!=='free'||!p.canHold||state.hand)return []
+ if(state.mode!=='passport'||!p.canHold||state.hand)return []
  return state.players.filter(q=>q.id!==p.id&&q.canHold&&q.inside===p.inside&&
    Math.abs(p.z-q.z)<=.65&&Math.hypot(q.x-p.x,q.y-p.y,q.z-p.z)<=3)
 }
@@ -13,7 +13,7 @@ export function handPanel(state,p,{btn,esc,icon},expanded=false) {
  const button=(key,who,label,style='',kind=undefined)=>btn('hand-'+key,label,style,JSON.stringify({to:who.id,until:hand?.until,kind}))
  const name=q=>{
    const label=esc(q.name)
-   return '<strong title="'+label+'">'+(q.name.match(/·[2-8]$/)&&[...q.name].length>6?esc([...q.name].slice(0,3).join('')+'…'+q.name.slice(-2)):label)+'</strong>'
+   return '<strong title="'+label+'">'+(q.name.match(/·\d{1,2}$/)&&[...q.name].length>6?esc([...q.name].slice(0,3).join('')+'…'+q.name.slice(q.name.lastIndexOf('·'))):label)+'</strong>'
  }
  if(hand){
    const q=state.players.find(q=>q.id===hand.peer)
@@ -39,7 +39,7 @@ export function handPanel(state,p,{btn,esc,icon},expanded=false) {
      btn('emotes','更多互动','offer24 extra25')+'</div>':btn('emotes',icon('users')+'同学互动 · '+people.length+' 人','offer24')
  }
  if(!p.canHold)return '<p>双方空手步行时可以互动。先结束手上的活动吧。</p>'
- if(!people.length)return '<p>和同一房间的同学走到 3 米内，即可邀请牵手、拥抱或合照。</p>'
+ if(!people.length)return '<p>和校园里的同学走到 3 米内，即可邀请牵手、拥抱或合照。</p>'
  const actions=Object.entries(duoLabels).filter(([kind])=>kind!=='ride'||!p.inside)
  return '<div class="duos25">'+people.map(q=>'<section><div class="peer25">'+name(q)+'</div><div class="choices25">'+
    actions.map(([kind,label])=>button('invite',q,label,'duo25-'+kind,kind)).join('')+'</div></section>').join('')+'</div>'+

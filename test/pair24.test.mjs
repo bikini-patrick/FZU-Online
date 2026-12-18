@@ -1,3 +1,4 @@
+import {createDecoder} from '../public/network40.mjs'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {on,once} from 'node:events'
@@ -92,19 +93,13 @@ test('四个出生点均能自然靠拢，跟随方不能覆盖移动或冲刺�
   }
 })
 
-test('两组可并行，不能干预别组，休闲以外模式禁止牵手，寻找者盲态不泄露形象',()=>{
+test('两组可并行，不能干预别组',()=>{
   const g=room()
   link(g,100,'a','d')
   link(g,200,'b','c')
   assert.throws(()=>g.action('d',hand('leave','b'),202))
   g.action('a',hand('leave','d'),203)
   assert.equal(g.state('b',203).hand.peer,'c')
-  g.action('a',{type:'settings',mode:'hide'},204)
-  assert.equal(g.state('b',204).hand,null)
-  assert.ok(g.state('a',204).players.every(p=>!('canHold' in p)))
-  assert.throws(()=>g.action('c',hand('invite','d'),205),/校园生活/)
-  g.action('a',{type:'start'},206)
-  assert.deepEqual(Object.keys(g.state('a',207).players[1]).sort(),['color','id','name','role','score'])
 })
 
 test('同场地、步行、可达距离均复核，邀请期间跑远、跳起和骑车不能再接受',()=>{
@@ -143,7 +138,7 @@ test('牵手时避免占手冲突，成功切换位置或离房立即清理，�
   }
   assert.throws(()=>g.action('b',{type:'travel',place:'invalid'},120))
   assert.equal(g.state('b',121).hand.kind,'linked')
-  for(const msg of [{type:'travel',place:'study'},{type:'enter',place:'study'},{type:'spawn'},{type:'reset'},{type:'leave'}]){
+  for(const msg of [{type:'travel',place:'study'},{type:'enter',place:'study'},{type:'spawn'},{type:'leave'}]){
     const h=room()
     link(h)
     if(msg.type==='leave')h.leave('a',200)
@@ -175,9 +170,10 @@ test('局域网两端同步，断线重连保留形象，牵手不自动恢复',
     await once(socket,'open',{signal})
     const messages=on(socket,'message',{signal})
     const send=msg=>socket.send(JSON.stringify(msg))
+    const decode=createDecoder()
     const read=async predicate=>{
       while(true){
-        const msg=JSON.parse((await messages.next()).value[0])
+        const msg=decode(JSON.parse((await messages.next()).value[0]))
         if(predicate(msg))return msg
         if(msg.type==='error')assert.fail(msg.message)
       }
@@ -195,8 +191,8 @@ test('局域网两端同步，断线重连保留形象，牵手不自动恢复',
   assert.equal(state.players[1].partner,a.id)
   await b.read(m=>m.hand?.kind==='linked')
   a.socket.terminate()
-  const disconnected=await b.read(m=>m.hand===null && m.players.length===2)
-  assert.deepEqual(disconnected.players.map(p=>p.canHold),[false,true])
+  const disconnected=await b.read(m=>m.hand===null && m.players.length===1)
+  assert.deepEqual(disconnected.players.map(p=>p.canHold),[true])
   b.send(hand('invite',a.id))
   assert.match((await b.read(m=>m.type==='error')).message,/在线/)
   const c=await connect({type:'resume',token:a.token})

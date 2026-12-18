@@ -1,196 +1,24 @@
 {
-  "dependencies": {
-    "status": "verified",
-    "review": "随包的 ws、内嵌队列、UTF-8 检查及浏览器 QR 模块。完整二维码 npm 目录不随包。",
-    "evidence": [
-      "licenses/software/evidence.json",
-      "licenses/software/README.md",
-      "public/credits.html"
-    ]
+  "edition": "v4.0.0-lan",
+  "scope": "本版为局域网游戏及配套源码。没有新增人工批准记录。V3.3 的批准摘要只与当时的分组及文件清单比对。当前分组摘要用于检查本版文件一致性，不代表人工批准。",
+  "previous_registry": "docs/rights-v3.3.0.json",
+  "previous_index": "docs/rights-index-v3.3.0.json",
+  "current_index": "docs/rights-index.json",
+  "notices": [
+    "NOTICE.md",
+    "licenses/project/TERMS.md",
+    "licenses/campus/README.md",
+    "licenses/campus/files.json",
+    "public/credits.html",
+    "docs/演示图复核.md",
+    "docs/演示图索引-v4.0.0.json"
+  ],
+  "original_work": "局域网联机、福大护照、交互、程序化角色实现及原创文档沿用 MIT。新角色造型及服饰中有权许可的原创美术沿用 CC BY 4.0。12 份 Blender 脚本按 GPL-3.0-or-later 提供。其他来源遵循各自条款。",
+  "screenshots": "V4.0 的十张演示图单列，展示程序化角色与模拟玩家。保留画面内素材的原有许可。历史 338 张图仍以原索引核对。",
+  "campus": "原有地图、OSM 摘录、三维场景、字形和烘焙资源按历史摘要核对。新版本中的道路中心线和运动场脚本另列摘要，随同版源码和配对数据提供，不扩大对历史地图的确认范围。",
+  "changed_campus_scripts": {
+    "public/tracks.mjs": "3f3aff8b4a2e3f3d35d94509bd76504e0c7c6bee353e431827ca048508c5686f",
+    "public/fields26.mjs": "64cc6ca94a3f37964e5e5f5ca6b5720f126220d3d18ba15a95c01468e3b489fd"
   },
-  "environment": {
-    "status": "verified",
-    "review": "9 份 Poly Haven 原件，限原件与其已核处理。",
-    "evidence": [
-      "licenses/polyhaven.json"
-    ]
-  },
-  "outlines": {
-    "status": "review-only",
-    "review": "仅复核副本新生成的独立字形。固定旧网格及影像仍归 identity。",
-    "evidence": [
-      "licenses/fonts/sources.json",
-      "licenses/fonts/README.md",
-      "tools/rights33/glyphs.py"
-    ]
-  },
-  "colour": {
-    "status": "review-only",
-    "review": "仅核对复核副本的新日光曲线及三段替代噪声。原创代码采用 MIT。",
-    "evidence": [
-      "tools/rights33/tone.py",
-      "tools/rights33/prepare.py",
-      "licenses/software/README.md",
-      "licenses/project/TERMS.md"
-    ]
-  },
-  "code": {
-    "status": "cleared",
-    "review": "bikini-Patrick 的原创游戏代码、工具及文字按 MIT 授权。第三方实现、地理数据与美术另列。",
-    "evidence": [
-      "docs/授权核对.md",
-      "public/finish.mjs",
-      "licenses/project/TERMS.md",
-      "licenses/decisions/code.md",
-      "LICENSE"
-    ],
-    "approval_sha256": "ac489c247a941ce1868c0429f7b4403c21c89882afbf1fa8380afd21e1856910",
-    "approval_scope_sha256": "904dd9acdda183372069d07831f97727bfc1b013cbebc9d96a6640a603c9b7a2"
-  },
-  "bpy": {
-    "status": "cleared",
-    "review": "作者确认 12 份直接调用 Blender API 的脚本中的原创代码采用 GPL-3.0-or-later。组合分发需同时核对所调用模块与数据。",
-    "evidence": [
-      "licenses/software/evidence.json",
-      "model/README.md",
-      "licenses/project/TERMS.md",
-      "licenses/decisions/bpy.md",
-      "licenses/project/GPL-3.0.txt"
-    ],
-    "approval_sha256": "49d0a9b6d56ef10864ee2b90a3593a1a1f9e1fb29fbbc96c3d41d0ef03cd46ce",
-    "approval_scope_sha256": "e4afacc0e5b40a008846c807efdb5c27581944320669a97e8f25aceb92840f92"
-  },
-  "campus-data": {
-    "status": "cleared",
-    "review": "同意本版校园建模数据、图纸所涉可编辑成果的开放再分发与商用。OpenStreetMap 摘录与适用的衍生数据库遵循 ODbL 1.0，配套数据在同版完整源码归档中提供。",
-    "evidence": [
-      "model/src/academic.py",
-      "model/src/residential.py",
-      "model/src/precincts.py",
-      "model/src/east_routes.py",
-      "NOTICE.md",
-      "licenses/project/TERMS.md",
-      "docs/真实校园资源.md",
-      "docs/校园资料来源.md",
-      "licenses/campus/README.md",
-      "licenses/campus/files.json",
-      "licenses/campus/ODbL-1.0.txt",
-      "licenses/campus/map.html",
-      "licenses/decisions/campus-data.md"
-    ],
-    "approval_sha256": "daaa6dc9c59db4f732d2d5f8b9ee070d723173c88afaaa19da712890e2561b63",
-    "approval_scope_sha256": "84e13e660e41e0628728b5c5721e4397cda69684a6d27837af2f54f97ad2b8fe"
-  },
-  "map-review": {
-    "status": "cleared",
-    "review": "已核实本版校园地图、真实坐标数据、三维场景与 GitHub 境外公开条件。本记录仅为维护者确认，不代替或虚构行政证明。",
-    "evidence": [
-      "docs/授权核对.md",
-      "public/assets/map.svg",
-      "docs/公开地图核对.md",
-      "licenses/campus/files.json",
-      "licenses/decisions/map-review.md"
-    ],
-    "approval_sha256": "a581a3983e6b0c300cb0ee233633e15988edb99f0e410ac7fd65db0a28e0734d",
-    "approval_scope_sha256": "cd16ef0ee79c954e03730904ab05fcfaa6bf477286ca42e0894484de7c2019b1"
-  },
-  "identity": {
-    "status": "cleared",
-    "review": "已核实本版游戏及其配套模型中涉及的题字、建筑和图纸的可再分发与商用范围。学校名称用于说明原型，不代表学校官方作品或另授品牌权。",
-    "evidence": [
-      "model/src/gallery.py",
-      "model/src/eastgate.py",
-      "tools/rights33/mesh.py",
-      "docs/校园资料来源.md",
-      "docs/演示图复核.md",
-      "licenses/decisions/identity.md"
-    ],
-    "approval_sha256": "4fdadce72051ac2eadc4bd73927e454842149d67d1df96a3b9007d5c753fc3b5",
-    "approval_scope_sha256": "dacab9357b075629806096f700aef9a1244cc57dafec25c641ec44859d7de6a8"
-  },
-  "visual-assets": {
-    "status": "cleared",
-    "review": "已确认本版真实校园模型、游戏美术、光照与相关衍生展示可随配套游戏公开。原创美术按 CC BY 4.0，地图、环境素材和其他权利分别处理。",
-    "evidence": [
-      "tools/avatar28/build.mjs",
-      "model/README.md",
-      "docs/授权核对.md",
-      "licenses/project/TERMS.md",
-      "licenses/decisions/visual-assets.md",
-      "licenses/project/CC-BY-4.0.txt",
-      "docs/校园资料来源.md",
-      "licenses/campus/art.md",
-      "licenses/decisions/visual-assets.md"
-    ],
-    "approval_sha256": "ea471a36cfd9075011ece23e2bed126c4f27ad00096c17fb7d89d2c90e51f5f3",
-    "approval_scope_sha256": "4cc8fac8ab6644a0593c21af5194518dc62422057293558ab871471d1da6f2f1"
-  },
-  "art": {
-    "status": "cleared",
-    "review": "已确认大厅插画有权按项目许可使用。四份明信片来自项目既有渲染，涉及题字与模型的公开范围已经核实。保留生成标记和各自来源。",
-    "evidence": [
-      "checks/大厅插画.md",
-      "public/assets/campus.png",
-      "docs/授权核对.md",
-      "licenses/project/TERMS.md",
-      "licenses/campus/art.md",
-      "licenses/campus/postcards.json",
-      "licenses/decisions/art.md"
-    ],
-    "approval_sha256": "03a38cb3ebda4c0a12cf104416aca292eefdcb1e80aa7a9909f69bc425c51108",
-    "approval_scope_sha256": "173a6b76e273d61c5dbee73ff4da46c97a004a38876b60bf325725783afed248"
-  },
-  "documentation": {
-    "status": "cleared",
-    "review": "已确认本版测试截图无另需保密的玩家资料。项目原创文字按 MIT。截图及图鉴画面内各组成部分按各自许可处理。",
-    "evidence": [
-      "checks/comms26.mjs",
-      "docs/授权核对.md",
-      "licenses/project/TERMS.md",
-      "docs/演示图复核.md",
-      "docs/演示图索引.json",
-      "licenses/decisions/documentation.md"
-    ],
-    "approval_sha256": "358b9b3bc4c3787ca9109ad6f49a48a0fc8f381834f37057fc9ff45349a7a37f",
-    "approval_scope_sha256": "37af7d1c9999895a24fef57ca9b9ab9e6048f37108580e2e31b14893321d0e7b"
-  },
-  "community": {
-    "status": "cleared",
-    "review": "共创工具和原创文字按 MIT。地点资料按数据来源分别处理，新增投稿须确认来源。",
-    "evidence": [
-      "CONTRIBUTING.md",
-      ".github/PULL_REQUEST_TEMPLATE.md",
-      "licenses/project/TERMS.md",
-      "licenses/decisions/community.md"
-    ],
-    "approval_sha256": "8f270a57255fbb511989f30d357a09a1dbfd1321ad108c69d3180137700f0f4e",
-    "approval_scope_sha256": "8bd44504d23da4bf4b4556b17727af8a62edd993e0334c09f0377a97b5b739b9"
-  },
-  "records": {
-    "status": "cleared",
-    "review": "已确认在 bikini-patrick/FZU-Online 发布本版游戏完整源码和配套资源。对应的数据和场景收录于同版本 source.zip。独立建模私库、网站及未收录的其他工程不在本次范围。",
-    "evidence": [
-      "NOTICE.md",
-      "docs/授权核对.md",
-      "licenses/project/TERMS.md",
-      "docs/授权确认.md",
-      "docs/公开地图核对.md",
-      "tools/rights33/provenance.py",
-      "licenses/decisions/records.md"
-    ],
-    "approval_sha256": "489bb50f615ff93b09ba1660f739829384df54872e0caecae7dd7bff366ca488",
-    "approval_scope_sha256": "0e509c200d3950b0911a55614436c5048eb293f7fe62e1764b0234507b53c8d2"
-  },
-  "original-assets": {
-    "status": "cleared",
-    "review": "仅限 4 个 GLB、3 张角色贴图、2 张程序化地表和 9 份室内光照数据中有权授权的原创美术，作者选定 CC BY 4.0。",
-    "evidence": [
-      "licenses/project/TERMS.md",
-      "licenses/project/CC-BY-4.0.txt",
-      "licenses/decisions/original-assets.md",
-      "licenses/campus/files.json"
-    ],
-    "approval_sha256": "5d9d845f66b15ca8318acb0b5124579ea6bb6aecb61fa8a47a5a00c91ec7f8a0",
-    "approval_scope_sha256": "91024aec2d2188b6d1495630e7731609dce359031aca561bec0fd83e396be5cd"
-  }
+  "replacement_inventory": "licenses/review.json 记录 V3.3 替换结果。除已改版的客户端之外，字形、色表、着色器与世界文件均须匹配原摘要。客户端核对日光选项、地图署名和本版文件摘要。"
 }

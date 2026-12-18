@@ -1,21 +1,21 @@
 {
- "edition": "review",
+ "edition": "v4.0.0-lan",
  "scope_sha256": {
-  "art": "173a6b76e273d61c5dbee73ff4da46c97a004a38876b60bf325725783afed248",
-  "bpy": "e4afacc0e5b40a008846c807efdb5c27581944320669a97e8f25aceb92840f92",
-  "campus-data": "84e13e660e41e0628728b5c5721e4397cda69684a6d27837af2f54f97ad2b8fe",
-  "code": "904dd9acdda183372069d07831f97727bfc1b013cbebc9d96a6640a603c9b7a2",
-  "colour": "85ba1d69116ea8244eb03ee31ab177b2e455d7faa4d83dc843be3d9683d7cebc",
-  "community": "8bd44504d23da4bf4b4556b17727af8a62edd993e0334c09f0377a97b5b739b9",
-  "dependencies": "aae0611a35fa619d9594e32c6e8f0ccc8801aa7471f23d5e595a1713cd636070",
-  "documentation": "37af7d1c9999895a24fef57ca9b9ab9e6048f37108580e2e31b14893321d0e7b",
-  "environment": "b2beccf94a59abf78223a5c633ebc11cc71d3869623d3494d24e559abb5830af",
-  "identity": "dacab9357b075629806096f700aef9a1244cc57dafec25c641ec44859d7de6a8",
-  "map-review": "cd16ef0ee79c954e03730904ab05fcfaa6bf477286ca42e0894484de7c2019b1",
-  "original-assets": "91024aec2d2188b6d1495630e7731609dce359031aca561bec0fd83e396be5cd",
-  "outlines": "8bbc33591897a19924d9619fc87cd570b989e41dc4abaca5c90cac946eac9f67",
-  "records": "0e509c200d3950b0911a55614436c5048eb293f7fe62e1764b0234507b53c8d2",
-  "visual-assets": "4cc8fac8ab6644a0593c21af5194518dc62422057293558ab871471d1da6f2f1"
+  "art": "7c20fd30ed79cb3ecd5194459fd56f8fee5c508a195a4bf1c1bba2226b7bfb35",
+  "bpy": "19a81befaf90a6677b14fd9e8b802ef801d5f15aac54edfdaf7fc7bd4716c8f3",
+  "campus-data": "b0ab7d213cbc2375a1c0ec06bd397d2b9f5c54652b99e7346c8773d95f6c060a",
+  "code": "f6f12e689567691ce27497c90b3354f5e7ab359f03a8e4807e6c7b15e514a66f",
+  "colour": "ae4e685aa0c64f71a39178ac3afef9d477a4814c9ef296d5ca728ea2f3a295e6",
+  "community": "15fb53a6a550cc1f3a2c654099af2a672779fe2e151e23c519e6f5855e4fd731",
+  "dependencies": "33252db1f8cf66d4c1ddf356f1df7ea01856ca073ed03cc3bf4db90dd5be1caa",
+  "documentation": "304f8c96a208e2102ea438cd6c2e78c95aa08609adc0071c6683fcd936cb4d6b",
+  "environment": "2729d50c07119fc432cd7a64ac046e4bdf5b743e33df10d59d800d6f16a161cf",
+  "identity": "5fcf01575398f5c183e79a102b14368813705085edde15e2941e48a419061c70",
+  "map-review": "1208534ca02752db2457f7b4ddf7ede5bf7949d50e0aac7dcbee87da902254fa",
+  "original-assets": "578fa04b5c2857ff4422c5c043f7952b85c9c8b41dfc1df0dacc1b5d9655771d",
+  "outlines": "936cd98310c339668788c7a241fdcac0e0025fedaef3991eb5ea947b781e5ea2",
+  "records": "a93ef1e81ce365852bcf07a7a3e102e44a315b19b5f3e7f7f45f80069b654815",
+  "visual-assets": "6beacda73f8b83b19337e91e52e35c80c88c6dac8644a63687bf93280eeb201c"
  },
  "files": [
   {
@@ -80,7 +80,7 @@
    "scope": [
     "documentation"
    ],
-   "sha256": "4dddf20532b1ab2c96b4df6ed9efb53b75bb98a34317ff9e0e2baa2ccb9a3165"
+   "sha256": "cfda59eaa3b6479177b7b6cc5d110ce8529d8e7ab4b2f7b143226f672dfdc66b"
   },
   {
    "path": "LICENSE",
@@ -96,7 +96,7 @@
    "scope": [
     "records"
    ],
-   "sha256": "04bb1c72d4ea7bd77125d240db7b758df74297dd657cf99e8778db1455914a64"
+   "sha256": "eef573cd34bdad59808a4bc84d19c7a9b519d8f472172efd9e44d4f37ecf7031"
   },
   {
    "path": "README.md",
@@ -104,7 +104,7 @@
    "scope": [
     "documentation"
    ],
-   "sha256": "b4fc93d71c2004938a78981608be3285c2d0d47ba896b832633b44ad16bac255"
+   "sha256": "1bf966a61f70ff0216c33dad12cceb72f539122ac8dc37d8f54645b068281758"
   },
   {
    "path": "SECURITY.md",
@@ -112,15 +112,7 @@
    "scope": [
     "documentation"
    ],
-   "sha256": "126db31c1b52718f32e98ccc9008614acdf119c713c662ec676b8a96883aa6df"
-  },
-  {
-   "path": "V3.3体验指南.html",
-   "player": false,
-   "scope": [
-    "documentation"
-   ],
-   "sha256": "138a9d4130cba5280eb92b49b47f820eeec1d0c2ef66333a3a4b2a4f9fce0c38"
+   "sha256": "a888b85ea4d119c0568f8242a6258987d5daea93d82304ae2720cde724776b3e"
   },
   {
    "path": "checks/actions-touch24.jpg",
@@ -397,14 +389,6 @@
    "sha256": "0a0b934144a55c721d94a66bfe54de8a6cefb27c85f3036210762b0701cf45a4"
   },
   {
-   "path": "checks/bike-test.mjs",
-   "player": false,
-   "scope": [
-    "code"
-   ],
-   "sha256": "3062fc5a04691307eed2f4d083a9d16ffca0ebd84aeff990eed4ce5c36121aa0"
-  },
-  {
    "path": "checks/blind.jpg",
    "player": false,
    "scope": [
@@ -581,12 +565,12 @@
    "sha256": "044366c4e3ae598b9bf4eb6e179a9f601e9b7d9f3275f8b107c70d6f8315136b"
   },
   {
-   "path": "checks/browser.mjs",
+   "path": "checks/browser40.mjs",
    "player": false,
    "scope": [
     "code"
    ],
-   "sha256": "2133c069d161f85daaee3ae8fb99e20962a347c810e6401a7510c5e621969285"
+   "sha256": "34fa1b5466425d95d7f928f481e4e2a322d88e0818519ffa9a0a14cf81a5c7bd"
   },
   {
    "path": "checks/campus-shot.jpg",
@@ -597,14 +581,6 @@
     "visual-assets"
    ],
    "sha256": "b1fac56834d084034647550abe886d05d50411af617dfbec54241f5f961f36b2"
-  },
-  {
-   "path": "checks/campus22.mjs",
-   "player": false,
-   "scope": [
-    "code"
-   ],
-   "sha256": "7556f2d7d38e80d22c49cb4135b39850afb2f339de775375c96e72ff1624fcde"
   },
   {
    "path": "checks/cards22.jpg",
@@ -1804,7 +1780,7 @@
    "scope": [
     "code"
    ],
-   "sha256": "fd119f1a263bbd8b4370c86d9e68ced8aa2459e1ef2c553f55a7007431ae3744"
+   "sha256": "34d30f41925fb0d1a0bfbdd4275587df3a54400c4fe7c32d670aa2da9267a873"
   },
   {
    "path": "checks/dine22.jpg",
@@ -2307,6 +2283,38 @@
    "sha256": "8ce3ca1417d8e34a88db76ffaffc7fce9244b6c07e65ea4b50af7a705c288ec2"
   },
   {
+   "path": "checks/history33/README.md",
+   "player": false,
+   "scope": [
+    "documentation"
+   ],
+   "sha256": "9f80395aaad4e1e55e2ea079cdee5d748c7059876f3bad4896557b14ba400958"
+  },
+  {
+   "path": "checks/history33/bike-test.mjs.txt",
+   "player": false,
+   "scope": [
+    "documentation"
+   ],
+   "sha256": "3062fc5a04691307eed2f4d083a9d16ffca0ebd84aeff990eed4ce5c36121aa0"
+  },
+  {
+   "path": "checks/history33/browser.mjs.txt",
+   "player": false,
+   "scope": [
+    "documentation"
+   ],
+   "sha256": "2133c069d161f85daaee3ae8fb99e20962a347c810e6401a7510c5e621969285"
+  },
+  {
+   "path": "checks/history33/campus22.mjs.txt",
+   "player": false,
+   "scope": [
+    "documentation"
+   ],
+   "sha256": "7556f2d7d38e80d22c49cb4135b39850afb2f339de775375c96e72ff1624fcde"
+  },
+  {
    "path": "checks/hoop-ball26.jpg",
    "player": false,
    "scope": [
@@ -2578,7 +2586,7 @@
    "scope": [
     "code"
    ],
-   "sha256": "0f9b4847a92407ec9763946b56de167b0ac6ecf107b4171cf7b569ad716f6cf3"
+   "sha256": "9d8af1b77cad376a3370d33ccc991de0dc1383b23b73e9d110e737bbad62d681"
   },
   {
    "path": "checks/life.jpg",
@@ -2621,6 +2629,14 @@
     "code"
    ],
    "sha256": "7862c8747df8cd2423b43e65152c76324e4f0ad3514c7e81cc176185067bd449"
+  },
+  {
+   "path": "checks/load40.mjs",
+   "player": false,
+   "scope": [
+    "code"
+   ],
+   "sha256": "a5fd1b20253ee6dbd55294756eb178067e8f4bbb6b7eeeaffbe0ce7094ef32da"
   },
   {
    "path": "checks/lobby.jpg",
@@ -3137,6 +3153,14 @@
    "sha256": "bc6dcd7ac585c4e552af6be475a4e4250f306fdc65f91268cdb7b9483fc30ace"
   },
   {
+   "path": "checks/rig40.mjs",
+   "player": false,
+   "scope": [
+    "code"
+   ],
+   "sha256": "72588899a218ce4e1942e6e92203a33ce1ce89aa6675b610124372fd53b7b7f3"
+  },
+  {
    "path": "checks/rights33.py",
    "player": false,
    "scope": [
@@ -3411,6 +3435,14 @@
     "visual-assets"
    ],
    "sha256": "315a3190ec16b805bac9083527624c534a8a9d703f6705787eceba4024cb2ace"
+  },
+  {
+   "path": "checks/sheet40.mjs",
+   "player": false,
+   "scope": [
+    "code"
+   ],
+   "sha256": "e3215518887df787df12735c17092bd57b512e5ad03def88e00f76c5a0089645"
   },
   {
    "path": "checks/shop22.jpg",
@@ -4089,12 +4121,118 @@
    "sha256": "abf9d178e07a9df8cd2f6122aba604ab4ce456e9f2021cd7370c2494e2bb73a1"
   },
   {
+   "path": "docs/rights-index-v3.3.0.json",
+   "player": false,
+   "scope": [
+    "records"
+   ],
+   "sha256": "569860a0f6d2aa6a2884b3a2162c361f23e62df397682d77abb0aa5cc4d3524b"
+  },
+  {
+   "path": "docs/rights-v3.3.0.json",
+   "player": false,
+   "scope": [
+    "records"
+   ],
+   "sha256": "9dde3164970b5e932aa873cc12d55e0aafbb2115986743d8c9c50aa3f15dcc59"
+  },
+  {
    "path": "docs/rights.json",
    "player": false,
    "scope": [
-    "code"
+    "records"
    ],
-   "sha256": "9dde3164970b5e932aa873cc12d55e0aafbb2115986743d8c9c50aa3f15dcc59"
+   "sha256": "9866a59231ab200b269863232bb3e55e9846ae2bd5f6f22a27419593efb2a787"
+  },
+  {
+   "path": "docs/v40/refined/desk.jpg",
+   "player": false,
+   "scope": [
+    "documentation",
+    "visual-assets"
+   ],
+   "sha256": "673534982a61391733ad6acc8d1e621466b2b83b2da064f6bf856dfe3e0e3d89"
+  },
+  {
+   "path": "docs/v40/refined/female.png",
+   "player": false,
+   "scope": [
+    "documentation",
+    "visual-assets"
+   ],
+   "sha256": "a4ebbcff64f9730c211d28e4f26cc9593f828b4fcb504ec7a10410d7f74e017e"
+  },
+  {
+   "path": "docs/v40/refined/gate.jpg",
+   "player": false,
+   "scope": [
+    "documentation",
+    "visual-assets"
+   ],
+   "sha256": "518da2bb5eab5b0330bd7ddbbc372f15cec93c241d1285c30d2abd2e04b3f0c9"
+  },
+  {
+   "path": "docs/v40/refined/landscape.jpg",
+   "player": false,
+   "scope": [
+    "documentation",
+    "visual-assets"
+   ],
+   "sha256": "6bbdfb6e174082e75c5f38f0e329854c829e3324ba63d7c91f6e70b067c37e7b"
+  },
+  {
+   "path": "docs/v40/refined/male.png",
+   "player": false,
+   "scope": [
+    "documentation",
+    "visual-assets"
+   ],
+   "sha256": "4142bc1f76376dcb18141c5187d24d3474b3edce028adc1a7b8b94636d979ac5"
+  },
+  {
+   "path": "docs/v40/refined/mobile.jpg",
+   "player": false,
+   "scope": [
+    "documentation",
+    "visual-assets"
+   ],
+   "sha256": "32cc555d8afd85ae3a09e87ec3bd28072a43be780900be8f7f449432b4e06c2b"
+  },
+  {
+   "path": "docs/v40/refined/mobileGame.jpg",
+   "player": false,
+   "scope": [
+    "documentation",
+    "visual-assets"
+   ],
+   "sha256": "ec681261cf5210e7ef059d5cb60c15e43fffe53977ad89dbdb361f3498faeff3"
+  },
+  {
+   "path": "docs/v40/refined/motion.png",
+   "player": false,
+   "scope": [
+    "documentation",
+    "visual-assets"
+   ],
+   "sha256": "6ce48061856e21acec26c212ee90a9822efc343dbebc2729b6c41913c1f31928"
+  },
+  {
+   "path": "docs/v40/refined/passport.jpg",
+   "player": false,
+   "scope": [
+    "documentation",
+    "visual-assets"
+   ],
+   "sha256": "a22b4ed6df9148b9587332e99a95b4d44d88579ad77a9f2c7a2746a22c9642ee"
+  },
+  {
+   "path": "docs/v40/refined/wardrobe.jpg",
+   "player": false,
+   "scope": [
+    "documentation",
+    "visual-assets"
+   ],
+   "sha256": "e12f47a44ba133c556168703abf3f6e344dae33d407ae3b8f4d58cbfcf9544f7"
   },
   {
    "path": "docs/公开地图核对.md",
@@ -4134,7 +4272,7 @@
    "scope": [
     "documentation"
    ],
-   "sha256": "ac01f158c3740c5b74eba40d1958f6f1f34d70b5209555fac8cac06cf832e76b"
+   "sha256": "ecdce0925745cac830cd28414823d204bf932739821429c8428158ade1daf773"
   },
   {
    "path": "docs/授权确认.md",
@@ -4161,7 +4299,16 @@
     "documentation",
     "records"
    ],
-   "sha256": "331f2cb428ec5595a4e38bac4252d83ff2b81046bd08627bc374aa44ebd51908"
+   "sha256": "83f2f649224cbb9264ce25b3832b1a5639c3a0f8152a54f552973b38a9f82ff7"
+  },
+  {
+   "path": "docs/演示图索引-v4.0.0.json",
+   "player": false,
+   "scope": [
+    "documentation",
+    "records"
+   ],
+   "sha256": "b40a54cc5db0dc46bcb2f1eef5f26b72fd7a68ed9af4ea1d6e3d3d9a9e1d87a6"
   },
   {
    "path": "docs/演示图索引.json",
@@ -4181,12 +4328,20 @@
    "sha256": "d36dfb81bba075e54b8c9822bec160d0be730f84942367d6fb8ada9face5684f"
   },
   {
+   "path": "lib/bike.mjs",
+   "player": true,
+   "scope": [
+    "code"
+   ],
+   "sha256": "1ce9014137b5fa0fcfe5c872e172f9233695f29a4c0a63f3055db5b4b50238d8"
+  },
+  {
    "path": "lib/campus.mjs",
    "player": true,
    "scope": [
     "code"
    ],
-   "sha256": "6bbf56c91dd48b947e491275cfe031010eef7a7b96ba6ff9a87353690af692fa"
+   "sha256": "62c52a0f050c90c0eafc375a557f75ed308ed1744452d640ede7bac5ea721b47"
   },
   {
    "path": "lib/daily.mjs",
@@ -4194,7 +4349,7 @@
    "scope": [
     "code"
    ],
-   "sha256": "7881183ef748f68646feae7db1bf51bb9c5f4869d30b5761360017cf1bfde08f"
+   "sha256": "98e80a7cc5e78b016e821d10a708ba8e1fa4207155c34c188a8a1b4a029d8be3"
   },
   {
    "path": "lib/errands.mjs",
@@ -4210,15 +4365,7 @@
    "scope": [
     "code"
    ],
-   "sha256": "cfd9e0cd3c6491183bb0b54c1c7b2c2602a9599b826def685a0035ae51fa14f3"
-  },
-  {
-   "path": "lib/hunt.mjs",
-   "player": true,
-   "scope": [
-    "code"
-   ],
-   "sha256": "048c07f5eebf0a39afc0261952d9b24a37ec639f5073fcd618bf5efee0833787"
+   "sha256": "b85a7410c1b3e023ee9633767f6e7b47a9111e3a39404d3f61d11bf05a45520e"
   },
   {
    "path": "lib/lessons.mjs",
@@ -4226,7 +4373,7 @@
    "scope": [
     "code"
    ],
-   "sha256": "a6b1c2b5cba8e2a7fce56c2d3b1cefb906a14b1f6ece03aa6a1c55902551f96a"
+   "sha256": "f15e41fa7e892c24110e6aa3d4796ca246212e8e8fabea574ef4cab8bdd3d9c1"
   },
   {
    "path": "lib/life.mjs",
@@ -4234,7 +4381,7 @@
    "scope": [
     "code"
    ],
-   "sha256": "c0af1987c7d1822254e3b51d207fe8c9adf3eb21f6d8f10749896e380cc58640"
+   "sha256": "0c1e3373209bcb8c64e04ec4416aabe9f75ca8dcfae9ffe3696a227855c587f9"
   },
   {
    "path": "lib/market26.mjs",
@@ -4242,7 +4389,7 @@
    "scope": [
     "code"
    ],
-   "sha256": "b0bc6b1fd30e227038083ddff83f75a9646db7e98f445044608d63cb77d2e227"
+   "sha256": "9c57314480e14c9b070173d3451e8175af5069b72b9f0047ee322b4171fb1a5a"
   },
   {
    "path": "lib/pair24.mjs",
@@ -4250,7 +4397,15 @@
    "scope": [
     "code"
    ],
-   "sha256": "eba2a7bbb3b4298b915e36b449a12d332c2025c0a971423b4358d10d55b72255"
+   "sha256": "f438f20cc51be41bcd6d4c5587329209d52665f52870810fa2e8d82bd024e39e"
+  },
+  {
+   "path": "lib/passport.mjs",
+   "player": true,
+   "scope": [
+    "code"
+   ],
+   "sha256": "f896597d994af521093956a8e88cb89d117a8352ac847dd0705e94f23d617db0"
   },
   {
    "path": "lib/progress.mjs",
@@ -4258,15 +4413,7 @@
    "scope": [
     "code"
    ],
-   "sha256": "b267c002a106b35ab77c36909634daf03c695d0e33a0febd24b045497b57b2e1"
-  },
-  {
-   "path": "lib/race.mjs",
-   "player": true,
-   "scope": [
-    "code"
-   ],
-   "sha256": "deab970cfc4f316cfbada9fb24eb8b166be207e0bb1ef3cbdf75f845c793f9c0"
+   "sha256": "1923456e9df9bf360a2df69a67b3cafd5c4bdbf6471b259a25f4425f33d8c2fb"
   },
   {
    "path": "lib/save-lock.mjs",
@@ -4290,7 +4437,7 @@
    "scope": [
     "code"
    ],
-   "sha256": "7bfae6cbfff0b03e0124fca41cdbcffbb3da2703afdbebd7f2a60e8fc03e1600"
+   "sha256": "b3704c66b36f82575885053ffa1188ccf1208b778e75e2d9294fd6e28a94fb43"
   },
   {
    "path": "lib/team26.mjs",
@@ -4298,7 +4445,7 @@
    "scope": [
     "code"
    ],
-   "sha256": "5cc7dd3930dc709d4b21992acba1b5901b2c412f45f00e14794209c31cda9e57"
+   "sha256": "133c478254fd719ffd262049598071b359dc31bd16a8349f164571f518d5a37c"
   },
   {
    "path": "lib/voice26.mjs",
@@ -4324,7 +4471,7 @@
     "records",
     "campus-data"
    ],
-   "sha256": "445b0c82e9bdf7d63f69b04b3ddae0f05d58da716bc39bf43644a2a6167a1d68"
+   "sha256": "8823c63c0c311bd4695716b77449b54c2593d252e259489d4e9fafc91c3f978f"
   },
   {
    "path": "licenses/campus/art.md",
@@ -4342,7 +4489,7 @@
     "records",
     "campus-data"
    ],
-   "sha256": "c4d702ba57a0560f698a013b12ee25387dffbc88d5a74448967118d4c029624a"
+   "sha256": "f64411fa2700d227814a19b3b25a56f35411a8402864c9beb3e4a4e1859633d2"
   },
   {
    "path": "licenses/campus/map.html",
@@ -4512,7 +4659,7 @@
    "scope": [
     "records"
    ],
-   "sha256": "c87156ee7768b8651388b7665d250e6a05c8723066191b332c860206fe8c83ed"
+   "sha256": "b088d54e81772f3867ab33339ca2c6310916708134192f63317da7ffeead7852"
   },
   {
    "path": "licenses/review.json",
@@ -5454,7 +5601,7 @@
    "scope": [
     "code"
    ],
-   "sha256": "5a9235f4f9ce11942fbd510b3f3d719317c157fb9f5392cb1049947fe7d991c5"
+   "sha256": "b74e6eeab8e3baeb7bd73d2fac58636904ac45d285dadf856ad57d8ac6199e60"
   },
   {
    "path": "package.json",
@@ -5462,7 +5609,7 @@
    "scope": [
     "code"
    ],
-   "sha256": "22c28c7e59a7e6c8f9b3ba95b81edd73285e8c149ec3c16059037ddc5b0eb873"
+   "sha256": "c6826b7c93463106912e0d2bfaa43bee78a0e8b8092913a0ad6e31bd4e0e3ad0"
   },
   {
    "path": "public/ambience.mjs",
@@ -5470,7 +5617,7 @@
    "scope": [
     "code"
    ],
-   "sha256": "b465d59776ac7f0324d0c9edb0bbe66d78c7ff7f1228480019a522abc1497e69"
+   "sha256": "40b6df4b882f7202999d9e82436d3a88e2c70469618e8f72a72777613c1fc217"
   },
   {
    "path": "public/animals.mjs",
@@ -5597,7 +5744,7 @@
    "scope": [
     "code"
    ],
-   "sha256": "55adaaf0e5b85a1d21980411828255e5e5a9068927aef0b8bf893cb8f77a32a2"
+   "sha256": "e5529182002dc91bb799483c4d8c3e80ec1b46328c8472444d6abe889c8c07f7"
   },
   {
    "path": "public/bakes29/hd.webp",
@@ -5767,7 +5914,7 @@
    "scope": [
     "code"
    ],
-   "sha256": "d9ebf20b6812590e07bd424e240c6dc07eb16ed0f2513f1c2aadb5d57b526781"
+   "sha256": "c525e89170c1c4f396282befbe08bbf0f43155b5c2e19aeaff946bbbb3bdaed9"
   },
   {
    "path": "public/buildings.mjs",
@@ -5791,7 +5938,7 @@
    "scope": [
     "code"
    ],
-   "sha256": "9fc1f5381a3d1a9fc6210f5c4ba03811b38b4756e682074cdc66a3543a1db058"
+   "sha256": "f6d5bd3ef5f7bcb576a54277f45590ad7fa5ac1c9429fd926690a80417ec2042"
   },
   {
    "path": "public/campus.mjs",
@@ -5799,7 +5946,7 @@
    "scope": [
     "code"
    ],
-   "sha256": "e2cbd98213f3291ea6317ab4a6aa8d984bd5345f371fac3db1b09d3c09338ed2"
+   "sha256": "48414a2dfcef98fdf0a222c2c455cbb68de2e874bf4732178595ac101559356a"
   },
   {
    "path": "public/chat26.css",
@@ -5807,7 +5954,15 @@
    "scope": [
     "code"
    ],
-   "sha256": "52f72cf4d255f9908ba2f5283475903347e6bbc770965c5945834a3852737daf"
+   "sha256": "aa5d725183ea5890cf8aa7fa3f5ac2055ddc5346081128162d554230e326588c"
+  },
+  {
+   "path": "public/checkin.mjs",
+   "player": true,
+   "scope": [
+    "code"
+   ],
+   "sha256": "df15e04ea77aac86687cadc4586837862158d00d937e81876643ee1e9ce8bdb7"
   },
   {
    "path": "public/client.mjs",
@@ -5815,7 +5970,7 @@
    "scope": [
     "code"
    ],
-   "sha256": "55fb42dfddb771591e5128f6fc7697e486fa2362b4c986533c6f7f6ac2c6667b"
+   "sha256": "2fccaa24c750df1cf928a16b0d79567a16e1382f40d888c427029e662510bc9d"
   },
   {
    "path": "public/community33.mjs",
@@ -5827,20 +5982,12 @@
    "sha256": "d8627bbb04c742fbaa3245e7e9d07f7416ce63c1a447bbf5a1abffb31c7306b5"
   },
   {
-   "path": "public/course.mjs",
-   "player": true,
-   "scope": [
-    "code"
-   ],
-   "sha256": "641b7d0efdb27ba9a0e4cfe962921d0f8be1c45ca5f07aacb97d522e79c9e73e"
-  },
-  {
    "path": "public/credits.html",
    "player": true,
    "scope": [
     "documentation"
    ],
-   "sha256": "4b72c37b8cba7836bbd2c501ec4e2f6bc6ba4335dd088d0c2469aa50ea7226f2"
+   "sha256": "fbfca0d0f7962eeb4b52191bbd9d8f3fff862d90e9e8e7feff433b691bb39f49"
   },
   {
    "path": "public/daily.css",
@@ -5856,7 +6003,7 @@
    "scope": [
     "code"
    ],
-   "sha256": "2eea715c39da0a598c1481e092756496e23a10ed455a78ac4825041c299d0f05"
+   "sha256": "e6b22dc69b2224bf08fe0594d0fe99665bab178d0d500bec93a7a4fcdabde273"
   },
   {
    "path": "public/entrances.mjs",
@@ -5872,7 +6019,7 @@
    "scope": [
     "code"
    ],
-   "sha256": "277a2a152a03d734f9666633ead8d4ff0d8039bba40e0dc2f868a7d5745aca16"
+   "sha256": "2ecebf15794b33958034821442ad2f635f7a039b9d742ffebb67460ad1aa695c"
   },
   {
    "path": "public/face28.mjs",
@@ -5880,7 +6027,7 @@
    "scope": [
     "code"
    ],
-   "sha256": "fca64d890c267d73456541849d0a0e0f3b6dfd7d3f2f9e0de225b1f8198e3be3"
+   "sha256": "49ad09578e0c573e415f504e09db15844e0c9728c817e5d443c316c2dfa01cf3"
   },
   {
    "path": "public/fields26.css",
@@ -5897,7 +6044,7 @@
     "code",
     "campus-data"
    ],
-   "sha256": "b291528a550cf95dc99ec508ce27f8fa33165db720b137d46a651cf5c1eed928"
+   "sha256": "64cc6ca94a3f37964e5e5f5ca6b5720f126220d3d18ba15a95c01468e3b489fd"
   },
   {
    "path": "public/finish.mjs",
@@ -5913,7 +6060,7 @@
    "scope": [
     "code"
    ],
-   "sha256": "d8f5c23d2b9b3ace74ca0f0c827f77569335fc8e454ea80ebf31491c33584aba"
+   "sha256": "6f107a10feff72209e9c41145236e996dc27d515875d36345828c8fd08fcc59e"
   },
   {
    "path": "public/fitting28.mjs",
@@ -5921,7 +6068,7 @@
    "scope": [
     "code"
    ],
-   "sha256": "1d8a06ab305ce71698afbb7b878c55f763b3b7861c915bf5d2f2a12bf9000af3"
+   "sha256": "c56e02c73cd39eb4548c269251575db34939a77e5b61c7e0c9fd5fbb7a7737e3"
   },
   {
    "path": "public/focus33.mjs",
@@ -5937,7 +6084,7 @@
    "scope": [
     "code"
    ],
-   "sha256": "ff91e05287f7657cd438b9de6bb5064528853d5bcb5590c80041c9b122a65b18"
+   "sha256": "443ca6eebc7b39c0286414ef319188090eedde6580a03f7a6e3c97c5e6da2d3a"
   },
   {
    "path": "public/icons.mjs",
@@ -5945,7 +6092,7 @@
    "scope": [
     "code"
    ],
-   "sha256": "21766d67be4524c2fbcc6bdb352bdc02e779726848fc27f95c10d277550fb3ff"
+   "sha256": "f755a3d8f347befa13b5ae4189a47fdcb958e77dd084153d29680d294e75cc74"
   },
   {
    "path": "public/index.html",
@@ -5953,7 +6100,7 @@
    "scope": [
     "documentation"
    ],
-   "sha256": "82ef335b7faa11e439f1c427c35945fcc322bb96904f9c3659aa07e920d1be20"
+   "sha256": "8baf94ed780ac5f7efc8c9132728b80905fd50c85164fbdab7a952527a228b7d"
   },
   {
    "path": "public/indoors.mjs",
@@ -5965,6 +6112,22 @@
    "sha256": "f42d2f37190f754714a45806bb581eca1c9ad548c3eac480f5c44edadfcb82c2"
   },
   {
+   "path": "public/invite40.css",
+   "player": true,
+   "scope": [
+    "code"
+   ],
+   "sha256": "9bb73c7e96882a757fd2ca9ac4d9dc9a64212d4014fde9ca7102b3366e8a0742"
+  },
+  {
+   "path": "public/invite40.mjs",
+   "player": true,
+   "scope": [
+    "code"
+   ],
+   "sha256": "e0b6f880bf2338eaa7e3240cbd4049ce518be5ac92b8761c96ee9acb9e48cc98"
+  },
+  {
    "path": "public/landscape.mjs",
    "player": true,
    "scope": [
@@ -5972,6 +6135,22 @@
     "code"
    ],
    "sha256": "4030cf7b9c5b11807cbbbdfe55162e91645f1920291567f46f97218b3e04eebb"
+  },
+  {
+   "path": "public/landscape40.css",
+   "player": true,
+   "scope": [
+    "code"
+   ],
+   "sha256": "f0a31563f78b30b878148d937c0191957585abb52b4f9df90b1b9c2477b30635"
+  },
+  {
+   "path": "public/landscape40.mjs",
+   "player": true,
+   "scope": [
+    "code"
+   ],
+   "sha256": "a645c0f45df26ac339b9a794fd4a0de0947fcc8470f871fd4bd8e48f9e4fb050"
   },
   {
    "path": "public/lessons.css",
@@ -6047,6 +6226,14 @@
    "sha256": "0c23f51f0aacfc4a7225638e6745d25542f384fab7fac93791323d3c39edd04f"
   },
   {
+   "path": "public/network40.mjs",
+   "player": true,
+   "scope": [
+    "code"
+   ],
+   "sha256": "e17aeb11ee4183bcc8da4e2283e0ab38c7a4862e47ac193ca7d66318ba94ca1b"
+  },
+  {
    "path": "public/notebook.mjs",
    "player": true,
    "scope": [
@@ -6060,7 +6247,15 @@
    "scope": [
     "code"
    ],
-   "sha256": "13630caddbe986b00dd19c60b87995016baeb9f8e2ed41db9ab32b7d94be86c5"
+   "sha256": "f32d7bd92ea929fdfe010ab7c65bab20a169eadc2f88788ecb0b6b1dc990f309"
+  },
+  {
+   "path": "public/outfit40.mjs",
+   "player": true,
+   "scope": [
+    "code"
+   ],
+   "sha256": "775d21936b475453f14823be5fd2b49f5f2eb22ff99ab63f7b5ccbfcd4ef084a"
   },
   {
    "path": "public/packs28.css",
@@ -6151,6 +6346,22 @@
    "sha256": "869210038fe3855e335862784bee86c241319b00dc002ae54f9cbd3f42fc3b7c"
   },
   {
+   "path": "public/passport.css",
+   "player": true,
+   "scope": [
+    "code"
+   ],
+   "sha256": "abdf665fec380b07ca44d04505f9034932556268be50909afa30a2ea364904f7"
+  },
+  {
+   "path": "public/passport.mjs",
+   "player": true,
+   "scope": [
+    "code"
+   ],
+   "sha256": "24e45f90668a8a53f50fa6e79b8195f10c14ca2844bd9f3b75535113ebc98cbe"
+  },
+  {
    "path": "public/places22.mjs",
    "player": true,
    "scope": [
@@ -6164,7 +6375,7 @@
    "scope": [
     "code"
    ],
-   "sha256": "cda1c26e675444bc53ad9048b2dab59ce4d9fdb93c79b73ac6a095f3bb08ad8e"
+   "sha256": "59dffa261069e15b46b289b77d87471c935ed2c71030fd8ac51466ad4b2e8f89"
   },
   {
    "path": "public/portrait24.css",
@@ -6180,7 +6391,7 @@
    "scope": [
     "code"
    ],
-   "sha256": "cafc964c76b93fbcc60844736254f0ef8d9693cea08338d48322aa5dcaf66c6f"
+   "sha256": "650f46aa3adbcee6e0b111165ab83b6131aaadfeae2937a99255ad971d4a4423"
   },
   {
    "path": "public/props22.mjs",
@@ -6188,7 +6399,7 @@
    "scope": [
     "code"
    ],
-   "sha256": "9e4fc7f0c41c60061f4d6849d4504d42805d15f64ca0b0e7c50703c208593987"
+   "sha256": "07289ca7c14811b7bc12fbe71cdcd86b0f93c3338504fafa310942099ea62870"
   },
   {
    "path": "public/qr.mjs",
@@ -6199,12 +6410,12 @@
    "sha256": "ea91d7118a5395289170da848b7c6758b996163bfbccf312591ab65a4911b7c0"
   },
   {
-   "path": "public/race.mjs",
+   "path": "public/ride.mjs",
    "player": true,
    "scope": [
     "code"
    ],
-   "sha256": "a66a80839ed40befaad21e48c0e680ba6a2bddedd28f007389014719ce9f2b2c"
+   "sha256": "e0e6d331720c9b107e686057535b75537d63599bdc2ec5fac31039504f8ba8b5"
   },
   {
    "path": "public/rider.mjs",
@@ -6300,7 +6511,15 @@
    "scope": [
     "code"
    ],
-   "sha256": "8da3b62215928912e56dcea0455d363c375c7b83f2335eb48109409652221f24"
+   "sha256": "e11f836fe9486ccfba57acdfa5648e44cbdb428138f739a2cc9c4146a1b7ce3b"
+  },
+  {
+   "path": "public/sheetMesh.mjs",
+   "player": true,
+   "scope": [
+    "code"
+   ],
+   "sha256": "411c306ae16a74e914338f18f3c8626966eb36a20cb82d370ab1af1a3c241234"
   },
   {
    "path": "public/shuttle.mjs",
@@ -6324,7 +6543,7 @@
    "scope": [
     "code"
    ],
-   "sha256": "90e47eedfcd68a40bd63e0eb8faea5a08bce45d574a2396e4acf12afa4b38bf7"
+   "sha256": "2cbabdd4325a1d0c113bd64b9bcddb10629e4f79e3da350733cbf12643dca5c4"
   },
   {
    "path": "public/sky.mjs",
@@ -6341,7 +6560,7 @@
    "scope": [
     "code"
    ],
-   "sha256": "3862612871bdc99095652ba1bc1d0b24b99d54cc5302c740625358bfe2b0470f"
+   "sha256": "cca5aac9bda33b655d99d094d2f96900b5971ca0aa7ca7e0e0e0f4eac7f50205"
   },
   {
    "path": "public/social25.css",
@@ -6360,12 +6579,28 @@
    "sha256": "7283c6a68d2e96c25643b5e6d5168385b5d267fd6dcd248e070675ea880d2d52"
   },
   {
+   "path": "public/studentRig40.mjs",
+   "player": true,
+   "scope": [
+    "code"
+   ],
+   "sha256": "7e9afe469c2d1e393788588938b37ccea46fcb0dd373adada56b41b25717cef7"
+  },
+  {
+   "path": "public/studentWear40.mjs",
+   "player": true,
+   "scope": [
+    "code"
+   ],
+   "sha256": "ed5c82cfde28589f5228df40e96dc65ff052e0d2fb84f240194d716f724d1a23"
+  },
+  {
    "path": "public/style.css",
    "player": true,
    "scope": [
     "code"
    ],
-   "sha256": "5510bc5db79ef1b3748933031f4a36636b7fdce56e582c0603dd23a6d02fc230"
+   "sha256": "2b669613f69d13a13f1a6cd1e77eb6d72d943ef29298bbd1abae3c7e7a10b9d0"
   },
   {
    "path": "public/team26.css",
@@ -6381,7 +6616,7 @@
    "scope": [
     "code"
    ],
-   "sha256": "955ef2f285e4bc2cb18a1e757b98396765776b907526e6921c5afb8b7116ed43"
+   "sha256": "b7056d60de8f0aa0eed78a834ebb939e1c462eddc36d40969d0add4debe04f4d"
   },
   {
    "path": "public/terminal.mjs",
@@ -6399,7 +6634,7 @@
     "map-review",
     "code"
    ],
-   "sha256": "69d3992c5674e8a3cfc282f51ab4ab9fd1ff4876907d6a4adb0f3d0e51a463de"
+   "sha256": "3f3aff8b4a2e3f3d35d94509bd76504e0c7c6bee353e431827ca048508c5686f"
   },
   {
    "path": "public/v21.css",
@@ -6407,7 +6642,7 @@
    "scope": [
     "code"
    ],
-   "sha256": "41da22e1f34dcfd64c5079aa2f82e0388abc153ffc939ad8c9b99a7c737236ab"
+   "sha256": "64968e8d7d8009d9ed8c096bc88e30e44cf90a588972b5e41222f2996838dc2c"
   },
   {
    "path": "public/v23.css",
@@ -6423,7 +6658,7 @@
    "scope": [
     "code"
    ],
-   "sha256": "e96e523f5ecc75c9c0b07768dc95e728699b22c9d97948e70a4ad6235eb744a3"
+   "sha256": "618143e516d164431ad1f6c9b05d0b0f290892508ae5d61d7563abb9b7268053"
   },
   {
    "path": "public/v25.css",
@@ -6431,7 +6666,7 @@
    "scope": [
     "code"
    ],
-   "sha256": "eeb9972a8e1933fc781c63469200fae6bc57c5e9b2f0688950bf4913d59755af"
+   "sha256": "b09d5e970bd56f87bd5ae86aa7f4e0fc53f74d4a3e00a20c4296a8f6475d1eb9"
   },
   {
    "path": "public/v26.css",
@@ -6458,6 +6693,22 @@
    "sha256": "787ef3a9731909ea0e344b4b0c88d58b5dc7281163d8a81dc12995657c9da8be"
   },
   {
+   "path": "public/wardrobe.mjs",
+   "player": true,
+   "scope": [
+    "code"
+   ],
+   "sha256": "77781bcf388ef61e30c09b930cc3440b7928205dc5b45fd9d62245b6ae2f0d72"
+  },
+  {
+   "path": "public/welcome40.css",
+   "player": true,
+   "scope": [
+    "code"
+   ],
+   "sha256": "c95c0181d2954f2ed28159f5b4f6f6052ea5946424ffa6eca5d498817c7714e3"
+  },
+  {
    "path": "public/world.mjs",
    "player": true,
    "scope": [
@@ -6471,7 +6722,7 @@
    "scope": [
     "code"
    ],
-   "sha256": "397b26c29552b03ca631790e167fa4881a4e9c098bd1b6da7b4442dab14ca19c"
+   "sha256": "f13e2619c3a41a9bb4a492b10f492e21eabdd83cc74304d1198dc8754595e990"
   },
   {
    "path": "test/actors33.test.mjs",
@@ -6495,7 +6746,7 @@
    "scope": [
     "code"
    ],
-   "sha256": "567193bf1bb97239d2283daba4fc5cdb1b60548bf4ce01488c5fe6bdd83bf74c"
+   "sha256": "c6fe8c8ad73482c65a996308063c01b507623824040aaba90c120cf75356983a"
   },
   {
    "path": "test/campus22.test.mjs",
@@ -6503,7 +6754,7 @@
    "scope": [
     "code"
    ],
-   "sha256": "60738ca6c717e3ea9c6d4d50d227b97b6906444d20f35abbbbb74d9ee147cdd3"
+   "sha256": "2b90b22e5c6d11cd825567f76a23ecbe48406cc89dc5ea56f4d0cde198d39699"
   },
   {
    "path": "test/campus30.test.mjs",
@@ -6519,7 +6770,7 @@
    "scope": [
     "code"
    ],
-   "sha256": "33f6c3bde9847a057c3dc71bdd7433b32edfa5d4838e04863ffcb2bdf2b9c02c"
+   "sha256": "d7ddb0b182ab2453c1dd435cde15e061bf7c0afe686f9b592f796b40c5f07ce6"
   },
   {
    "path": "test/daily.test.mjs",
@@ -6527,7 +6778,7 @@
    "scope": [
     "code"
    ],
-   "sha256": "b067e257c741802a2b84659977f818eb0899b2c3e8e1a30ca69843ed446a4e88"
+   "sha256": "7783001f524ad7c547d6411fdf29c715741aabf824f83fff21ceb021d0c1c919"
   },
   {
    "path": "test/eco25.test.mjs",
@@ -6551,7 +6802,7 @@
    "scope": [
     "code"
    ],
-   "sha256": "4af832c9d1d8dc248916b6ffe008bb132c0be967300215495756991602fb40b7"
+   "sha256": "4213e82cba4c8fa5e6f971ced4923a73b1bf78531aa4110568aeab631d3bbbe8"
   },
   {
    "path": "test/extra.test.mjs",
@@ -6559,7 +6810,7 @@
    "scope": [
     "code"
    ],
-   "sha256": "cb2f7a3db70ef8dd1ee4b681ec4d2e1f57b37ebcb2a95a407f84946469daee2e"
+   "sha256": "0e438164cd42cbfdb8ea09cfc929fad02b1cac11d63f511ea11a0b1af49ac0db"
   },
   {
    "path": "test/face28.test.mjs",
@@ -6575,7 +6826,7 @@
    "scope": [
     "code"
    ],
-   "sha256": "a9fb777212db6f8574e45d6019d36c51e296234d6a498bd11ba9a9d00380d94f"
+   "sha256": "6d8b06e0d569f6d3874cd02926bc90ac6dd68e97fafb45ee5a2cba8330cdb2e3"
   },
   {
    "path": "test/flag.test.mjs",
@@ -6599,7 +6850,7 @@
    "scope": [
     "code"
    ],
-   "sha256": "a9e8bbeb0046170b220c42a02945284e25db20fb15e8d3c2fab49709b4434c42"
+   "sha256": "3cfd85538922af82df32714bb9a6ada6d1db84f293504e9d21edb456b2de1760"
   },
   {
    "path": "test/group24.test.mjs",
@@ -6607,7 +6858,7 @@
    "scope": [
     "code"
    ],
-   "sha256": "aeb67a229140bcca064009d91dc1e1a6ee08f42a94bab40474575c6939f92846"
+   "sha256": "4b43d13f428147304ae4f7a8a2efc50443ab585d628d984335d903e925d91dce"
   },
   {
    "path": "test/integration.test.mjs",
@@ -6615,7 +6866,15 @@
    "scope": [
     "code"
    ],
-   "sha256": "d74216cfb668e7468177595ca66c167a2c20b09e1e0dc88979f1ef0720a8b28c"
+   "sha256": "8a6795272d6c16e96c14e24651504093e51e4efd4c9c0d1a8e15e9f79635b364"
+  },
+  {
+   "path": "test/invite40.test.mjs",
+   "player": false,
+   "scope": [
+    "code"
+   ],
+   "sha256": "a81f5dbf6607358c401b13a24cfd936b86de696027a91e58aa2a5e0594c24c0d"
   },
   {
    "path": "test/lan.test.mjs",
@@ -6623,7 +6882,15 @@
    "scope": [
     "code"
    ],
-   "sha256": "97fde92ae69ffc2449a925c0a8a0bb4b1b98b97b1e8240ef1186a5dfeb7a88a4"
+   "sha256": "f365d9c519e82bb10eeb8d9284e0161c4500a28b0b9d4fe136b963d434829292"
+  },
+  {
+   "path": "test/launch40.test.mjs",
+   "player": false,
+   "scope": [
+    "code"
+   ],
+   "sha256": "e8a20e9d0f5e18c35ee8105696502f05771321d69881bec21054e7cb5ffb9806"
   },
   {
    "path": "test/lessons.test.mjs",
@@ -6663,7 +6930,7 @@
    "scope": [
     "code"
    ],
-   "sha256": "1fc82380241939116ff842fb321a7b8b02fb22a514bd3ec13e11d27d63fca7dd"
+   "sha256": "aa2f73bb13bb953767268343dee71a2c4f1276e873032d84d4c3008eb68c14ce"
   },
   {
    "path": "test/motion25.test.mjs",
@@ -6679,7 +6946,7 @@
    "scope": [
     "code"
    ],
-   "sha256": "e95b8b2b745852984289918b30e9f9fc2005d7ae46f2ea4036a03a0955172872"
+   "sha256": "4583540b30fb758cc58142a0f3a7ba0d62b4db60650d958614697bc964f9d43a"
   },
   {
    "path": "test/packs28.test.mjs",
@@ -6695,7 +6962,7 @@
    "scope": [
     "code"
    ],
-   "sha256": "49d1b5de6326b601d2eb1e888daa11934e4933a5d7fab905f04456d1872af687"
+   "sha256": "a5038b2e1364ec3a03734adb429f5e6187c3b89991882ac401eafa0cce8a389a"
   },
   {
    "path": "test/pair25.test.mjs",
@@ -6703,7 +6970,15 @@
    "scope": [
     "code"
    ],
-   "sha256": "1a27a7b24864773f4121e6bfb56534f6a0ec272afe6abb17e5fa4935bde6d0de"
+   "sha256": "37890616bed36ff9d5bd495b9cc8c0fd34a1f06f5fc0ef62007fad6f08d507c9"
+  },
+  {
+   "path": "test/passport40.test.mjs",
+   "player": false,
+   "scope": [
+    "code"
+   ],
+   "sha256": "e0b3ccb2c3459d719a77cc680600db4e92a92853bc5198d463b2d7f66336c28c"
   },
   {
    "path": "test/port-retry.test.mjs",
@@ -6711,7 +6986,7 @@
    "scope": [
     "code"
    ],
-   "sha256": "7f296c585410b1ca0daa5c10a58702d0fe71326fe2e44db3f5cb63e8c56dcd02"
+   "sha256": "6b3a7fcbcf77c26a90075845956f95f627786acf9e389583b498b732d2a6ffbd"
   },
   {
    "path": "test/progress.test.mjs",
@@ -6719,7 +6994,7 @@
    "scope": [
     "code"
    ],
-   "sha256": "32fa66dcea494821fc5cb3040bcf14c9c2bc34feb29c2db829f222c28abb4a0a"
+   "sha256": "05793cad9268a30b079912c013112e6b251d7d1acd6c534e6643caf7ca7dc84c"
   },
   {
    "path": "test/ride-slide.test.mjs",
@@ -6735,7 +7010,7 @@
    "scope": [
     "code"
    ],
-   "sha256": "b4ce74eede03223d39b87ef7ec2a8c171783e0a9b9317c387d467728b326b132"
+   "sha256": "cd5cca88b1e8967ad5d37052a5529167332ecd2be75c3de33fbcf1b89c18931c"
   },
   {
    "path": "test/rig25.test.mjs",
@@ -6775,7 +7050,7 @@
    "scope": [
     "code"
    ],
-   "sha256": "d31906b591320b1aba9bce860b5fa55dc7a5ee10125ce4e59738920c8e019484"
+   "sha256": "1b29853a7a71a7e20cbee5d041b4c01f944a4a61e2b6dfcf8a44ff5cba76af94"
   },
   {
    "path": "test/team26.test.mjs",
@@ -6799,7 +7074,23 @@
    "scope": [
     "code"
    ],
-   "sha256": "7fa81ce7fce4beb35c04119cc78d245ed74a332fd2b905d3274ad1625c75b2d7"
+   "sha256": "0e0f06616df4c608783033e2930ddee8dfb715c5abdc6bd00b518dbbe9576d2c"
+  },
+  {
+   "path": "test/wardrobe40.test.mjs",
+   "player": false,
+   "scope": [
+    "code"
+   ],
+   "sha256": "f31a4bb5afe8ed44e0b63c8aeb2a249a085f2cc1ed9c63d1de1cab394a27e320"
+  },
+  {
+   "path": "test/world40.test.mjs",
+   "player": false,
+   "scope": [
+    "code"
+   ],
+   "sha256": "b8301b521eaf1e980ae31e5e8e1b1ee60b988835af94c36938ea19769ff283c4"
   },
   {
    "path": "tools/avatar25/build.mjs",
@@ -7192,7 +7483,7 @@
    "scope": [
     "code"
    ],
-   "sha256": "229e5f47bebc21eb31cc1bbea44b1e5afbf84df50ab8cac2c6d338d61908df6a"
+   "sha256": "0b2fe8f7512d0e8711bbd965ff864e3eb85ced9525d9f8d61018e47dfe631f27"
   },
   {
    "path": "tools/community33.mjs",
@@ -7216,7 +7507,7 @@
    "scope": [
     "code"
    ],
-   "sha256": "72c09498f8686db26edd75738078d938932199403065dd0241a8d3e6063217a9"
+   "sha256": "0f339eb274e75995606091abd906c018c12ada3bbbf7f9dc855d070cd5590a3b"
   },
   {
    "path": "tools/rights33/__init__.py",
@@ -7224,7 +7515,7 @@
    "scope": [
     "code"
    ],
-   "sha256": "3af97f0a70a0ec1348b9f227b71df4dbbb138da53523f4a40bb756dbc5b7f56b"
+   "sha256": "5e5b91971ee53472162d2aa835ad879b8c9671aef57410f502de5734f188baee"
   },
   {
    "path": "tools/rights33/audit.py",
@@ -7232,7 +7523,7 @@
    "scope": [
     "code"
    ],
-   "sha256": "20c7b6d3a097685750b5f45927a5914035e5366d7c86220be6fbf4804bcf802e"
+   "sha256": "7bdff0b8f8b26a67b1b05193b53fa115438fd94d00ef20ce8fba173b40d0faa3"
   },
   {
    "path": "tools/rights33/glyphs.py",
@@ -7256,7 +7547,7 @@
    "scope": [
     "code"
    ],
-   "sha256": "fad1a1c8853ac555bc40d2440815753ca9a0c064293db1eb2c29cdb338769d21"
+   "sha256": "49a14b1908808eb4472a97e609f23978ef2895463ae834f9e4250e2174ef063d"
   },
   {
    "path": "tools/rights33/provenance.py",
@@ -7264,7 +7555,7 @@
    "scope": [
     "code"
    ],
-   "sha256": "921c967c0d4b4cc5b28fcc1a4efbf7a29a6bccb4f02ab3e0f661c52c27c46307"
+   "sha256": "50c493f5523b7c3dc51dd8b940a3c875797715972666c31995081de831a8540c"
   },
   {
    "path": "tools/rights33/tone.py",
@@ -7315,12 +7606,12 @@
    "sha256": "fc0a31292c9eaa824d8ac3ee9914949954f227071e59db97644c9c1847e1b2e5"
   },
   {
-   "path": "启动福大Online-V3.3.cmd",
+   "path": "启动福大Online-V4.0.cmd",
    "player": true,
    "scope": [
     "code"
    ],
-   "sha256": "253d822580ac70a30c7678ab51b21a9952fd8354792e0bb074c4f7c5b955ab99"
+   "sha256": "2f88bafbd3c36e4fecdbca2f8d0828396e24a127923b6f1ae3f83bba5bfee76b"
   },
   {
    "path": "开始游戏.md",
@@ -7328,10 +7619,10 @@
    "scope": [
     "documentation"
    ],
-   "sha256": "674aeda85fe5fde35acbfa5e90ad2128ae6068d99da320f61973087dfd4163ae"
+   "sha256": "5a23fb0ed066df6227802f80fffef7f1e846a51df1eae58ed7e9037858d053c4"
   },
   {
-   "path": "本机构建-V3.3.cmd",
+   "path": "本机构建-V4.0.cmd",
    "player": false,
    "scope": [
     "code"
@@ -7339,20 +7630,159 @@
    "sha256": "2776ad9e7ded2ea76119d5e60340fef6ef67cb9f95d0f2a54ee99759d7bc5943"
   },
   {
-   "path": "玩法图鉴.html",
-   "player": false,
-   "scope": [
-    "documentation"
-   ],
-   "sha256": "4348fbb67be6a6fd92bbd78df64020e7f7701cfa9be52d4604e15804cbb3f864"
-  },
-  {
    "path": "验证说明.md",
    "player": false,
    "scope": [
     "documentation"
    ],
-   "sha256": "63a1ba669206065403af43e2a6854dce3e7f75672d37b651d93860977e73bc6a"
+   "sha256": "0fefb43d389c5d8968fa04ce7ee3f1cb21835c0e46f1f72c5aac9613b2495f37"
   }
- ]
+ ],
+ "delta_from_v3.3.0": {
+  "added": [
+   "checks/browser40.mjs",
+   "checks/history33/README.md",
+   "checks/history33/bike-test.mjs.txt",
+   "checks/history33/browser.mjs.txt",
+   "checks/history33/campus22.mjs.txt",
+   "checks/load40.mjs",
+   "checks/rig40.mjs",
+   "checks/sheet40.mjs",
+   "docs/rights-index-v3.3.0.json",
+   "docs/rights-v3.3.0.json",
+   "docs/v40/refined/desk.jpg",
+   "docs/v40/refined/female.png",
+   "docs/v40/refined/gate.jpg",
+   "docs/v40/refined/landscape.jpg",
+   "docs/v40/refined/male.png",
+   "docs/v40/refined/mobile.jpg",
+   "docs/v40/refined/mobileGame.jpg",
+   "docs/v40/refined/motion.png",
+   "docs/v40/refined/passport.jpg",
+   "docs/v40/refined/wardrobe.jpg",
+   "docs/演示图索引-v4.0.0.json",
+   "lib/bike.mjs",
+   "lib/passport.mjs",
+   "public/checkin.mjs",
+   "public/invite40.css",
+   "public/invite40.mjs",
+   "public/landscape40.css",
+   "public/landscape40.mjs",
+   "public/network40.mjs",
+   "public/outfit40.mjs",
+   "public/passport.css",
+   "public/passport.mjs",
+   "public/ride.mjs",
+   "public/sheetMesh.mjs",
+   "public/studentRig40.mjs",
+   "public/studentWear40.mjs",
+   "public/wardrobe.mjs",
+   "public/welcome40.css",
+   "test/invite40.test.mjs",
+   "test/launch40.test.mjs",
+   "test/passport40.test.mjs",
+   "test/wardrobe40.test.mjs",
+   "test/world40.test.mjs",
+   "启动福大Online-V4.0.cmd",
+   "本机构建-V4.0.cmd"
+  ],
+  "changed": [
+   "CONTRIBUTING.md",
+   "NOTICE.md",
+   "README.md",
+   "SECURITY.md",
+   "checks/delivery33.py",
+   "checks/launch.mjs",
+   "docs/rights.json",
+   "docs/授权核对.md",
+   "docs/演示图复核.md",
+   "lib/campus.mjs",
+   "lib/daily.mjs",
+   "lib/game.mjs",
+   "lib/lessons.mjs",
+   "lib/life.mjs",
+   "lib/market26.mjs",
+   "lib/pair24.mjs",
+   "lib/progress.mjs",
+   "lib/sports26.mjs",
+   "lib/team26.mjs",
+   "licenses/campus/README.md",
+   "licenses/campus/files.json",
+   "licenses/project/TERMS.md",
+   "package-lock.json",
+   "package.json",
+   "public/ambience.mjs",
+   "public/avatar.mjs",
+   "public/body28.mjs",
+   "public/campus.css",
+   "public/campus.mjs",
+   "public/chat26.css",
+   "public/client.mjs",
+   "public/credits.html",
+   "public/eco25.mjs",
+   "public/errands.mjs",
+   "public/face28.mjs",
+   "public/fields26.mjs",
+   "public/fitting28.css",
+   "public/fitting28.mjs",
+   "public/hub26.mjs",
+   "public/icons.mjs",
+   "public/index.html",
+   "public/options.mjs",
+   "public/play.mjs",
+   "public/portrait24.mjs",
+   "public/props22.mjs",
+   "public/rules.mjs",
+   "public/skin28.mjs",
+   "public/social24.mjs",
+   "public/style.css",
+   "public/team26.mjs",
+   "public/tracks.mjs",
+   "public/v21.css",
+   "public/v24.css",
+   "public/v25.css",
+   "server.mjs",
+   "test/bugfix22.test.mjs",
+   "test/campus22.test.mjs",
+   "test/chat.test.mjs",
+   "test/daily.test.mjs",
+   "test/errands.test.mjs",
+   "test/extra.test.mjs",
+   "test/final.test.mjs",
+   "test/game.test.mjs",
+   "test/group24.test.mjs",
+   "test/integration.test.mjs",
+   "test/lan.test.mjs",
+   "test/living26.test.mjs",
+   "test/notes.test.mjs",
+   "test/pair24.test.mjs",
+   "test/pair25.test.mjs",
+   "test/port-retry.test.mjs",
+   "test/progress.test.mjs",
+   "test/ride.test.mjs",
+   "test/sports26.test.mjs",
+   "test/voice26.test.mjs",
+   "tools/build33.mjs",
+   "tools/release33.py",
+   "tools/rights33/__init__.py",
+   "tools/rights33/audit.py",
+   "tools/rights33/prepare.py",
+   "tools/rights33/provenance.py",
+   "开始游戏.md",
+   "验证说明.md"
+  ],
+  "removed": [
+   "V3.3体验指南.html",
+   "checks/bike-test.mjs",
+   "checks/browser.mjs",
+   "checks/campus22.mjs",
+   "lib/hunt.mjs",
+   "lib/race.mjs",
+   "public/course.mjs",
+   "public/race.mjs",
+   "启动福大Online-V3.3.cmd",
+   "本机构建-V3.3.cmd",
+   "玩法图鉴.html"
+  ]
+ }
 }

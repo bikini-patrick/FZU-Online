@@ -1,4 +1,4 @@
-import { ride } from './race.mjs'
+import { ride } from './ride.mjs'
 // 与校园模型一致，单位为米，方位角从正东逆时针计。
 export const maps = [
   { id: 'library', name: '图书馆广场', x: 269.129, y: 137.814, az: -2.8523, r: 70 },

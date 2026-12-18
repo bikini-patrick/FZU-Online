@@ -15,7 +15,7 @@ function setup(f){
  const ctx={players,height,room:{},now:0}
  const act=(p,action,t,data={})=>sportAction(p,{type:'sport',action,...data},{...ctx,now:t})
  const view=(p,now)=>sportView(p,{...ctx,now})
- return {act,view,a:players[0],b:players[1],state:(p,now)=>({mode:'free',players,now,sports:view(p,now)})}
+ return {act,view,a:players[0],b:players[1],state:(p,now)=>({mode:'passport',players,now,sports:view(p,now)})}
 }
 for(const f of fields){
  test(f.name+' · 八人传送偏移、落点与球心匹配原场地',()=>{
@@ -73,4 +73,3 @@ test('瞄准和蓄力使用服务器时间；离场、过期、转入活动和�
  assert.equal(shotResult({field:'goal',side:0,power:-.75}),false)
  assert.equal(a.life.term.shots,0)
 })
-

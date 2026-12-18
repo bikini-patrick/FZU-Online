@@ -1,0 +1,154 @@
+/* Keep the same campus artwork and paper palette when prompting for a turn. */
+.phone40{--left40:env(safe-area-inset-left,0px);--right40:env(safe-area-inset-right,0px);
+  --top40:env(safe-area-inset-top,0px);--bottom40:env(safe-area-inset-bottom,0px);
+  --safeWidth40:calc(100vw - var(--left40) - var(--right40));
+  --safeHeight40:calc(100dvh - var(--top40) - var(--bottom40))}
+.phone40:has(#rotate40[open]){overflow:hidden}
+#rotate40{
+  border:0;padding:0;margin:auto;color:var(--ink);background:transparent;
+  width:min(340px,88vw);max-height:calc(var(--safeHeight40) - 28px);
+  border-radius:26px;box-shadow:0 6px 0 -1px #d7e6eb,0 18px 45px #042c4e40;
+  text-align:center;overscroll-behavior:contain
+}
+#rotate40::backdrop{
+  background:linear-gradient(#3daace28,#10365096),url('assets/campus.png') 28% center/cover
+}
+#rotate40 section{background:var(--paper);padding:26px 22px 20px}
+#rotate40 section>svg{width:138px;max-height:22dvh;margin-bottom:10px}
+#rotate40 h2{font-size:24px;letter-spacing:.08em;color:#114d49}
+#rotate40 p{margin:8px 0}
+#rotate40 .primary{margin:22px auto 18px;font-size:16px;min-height:46px}
+#rotate40 small{display:block;line-height:1.7;color:#526a7c}
+
+@media(orientation:landscape){
+  .phone40 #welcome{
+    display:grid;grid-template-columns:minmax(0,1fr) clamp(284px,46vw,410px);
+    grid-template-rows:auto 1fr auto;justify-items:center;align-items:center;
+    gap:8px 2vw;min-height:100dvh;
+    padding:calc(var(--top40) + 8px) calc(var(--right40) + 2vw) calc(var(--bottom40) + 12px) calc(var(--left40) + 2vw)
+  }
+  .phone40 #welcome .skyart{
+    height:100%;background:linear-gradient(0deg,#0b2b49ad,transparent 28%),url('assets/campus.png') 26% center/cover
+  }
+  .phone40 #welcome .logo{position:relative;inset:auto;grid-row:1;margin:6dvh 0 0 -4vw}
+  .phone40 #welcome h1{font-size:min(7vw,14dvh);line-height:1.1}
+  .phone40 #welcome .loc{font-size:12px;margin:.8em 0 0 .4em;letter-spacing:1px}
+  .phone40 #welcome header{
+    position:static;grid-row:2;align-self:end;
+    display:grid;grid-template-columns:repeat(4,1fr);justify-items:center;gap:8px
+  }
+  .phone40 #welcome .status{display:flex;grid-column:1/-1;height:30px;font-size:12px}
+  .phone40 #welcome .circle{width:40px;height:40px}
+  .phone40 #welcome .edition{
+    position:static;grid-row:3;transform:none;text-align:center;
+    color:white;font-size:10px;line-height:1.5;letter-spacing:0;white-space:normal;text-shadow:0 1px 3px #002242
+  }
+  .phone40 #welcome .edition span{display:block}
+  .phone40 #setup{
+    grid-area:1/2/4/3;display:grid;grid-template-columns:minmax(0,1fr) auto;
+    align-items:center;gap:clamp(4px,calc((var(--safeHeight40) - 300px)/8),10px) 8px;
+    padding:clamp(9px,3dvh,18px) clamp(10px,2vw,20px);width:100%;border-radius:18px
+  }
+  .phone40 #setup>*{grid-column:1/-1}
+  .phone40 .passHeading{padding-bottom:5px;gap:7px}
+  .phone40 .passHeading h2{font-size:17px}
+  .phone40 .passHeading div>span{display:none}
+  .phone40 .passIcon{width:26px;height:30px}
+  .phone40 .passIcon svg{width:18px;height:22px}
+  .phone40 #collection40{font-size:12px;padding:3px 8px}
+  .phone40 #setup .field:not(#locTitle){display:contents}
+  .phone40 #setup label{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  .phone40 #setup .name{grid-area:2/1;height:clamp(34px,10dvh,42px);min-width:0;padding-inline:9px;gap:5px}
+  .phone40 #name{min-width:0;font-size:16px}
+  .phone40 #shuffle{grid-area:2/2;min-height:34px}
+  .phone40 #setup #portraits24{--portrait-height:clamp(42px,12dvh,60px);margin:0}
+  .phone40 #setup #fitting28{margin:0;padding:6px 9px;min-height:34px;white-space:nowrap;font-size:13px}
+  .phone40 #setup #locTitle{font-size:12px;margin:0;line-height:1.2}
+  .phone40 #locations{gap:5px}
+  .phone40 #setup #locations button{gap:2px;font-size:12px;white-space:nowrap}
+  .phone40 #setup #locations img{height:clamp(32px,10dvh,48px)}
+  .phone40 #setup #enter{margin:0;min-height:clamp(38px,11dvh,46px);font-size:16px}
+
+  /* Leave the centre clear for contextual actions. Keep both thumb areas
+     outside the safe insets, including the bottom home indicator. */
+  .phone40 #hud{--thumb40:clamp(90px,29dvh,111px)}
+  .phone40 #hud .hudLeft{left:calc(var(--left40) + 8px);top:calc(var(--top40) + 7px);gap:4px}
+  .phone40 #hud .team:first-child{padding:3px 8px;gap:8px}
+  .phone40 #hud #passport40{position:static;order:3;min-height:33px;padding:5px 10px;font-size:12px}
+  .phone40 #hud #teamHint26{order:4;max-width:210px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;display:block}
+  .phone40 #hud #teamHint26:empty{display:none}
+  .phone40 #hud #rightHud{top:calc(var(--top40) + 7px);right:calc(var(--right40) + 8px)}
+  .phone40 #hud #mini{width:clamp(68px,22dvh,100px);height:clamp(68px,22dvh,100px)}
+  .phone40 #hud #time{top:calc(var(--top40) + 7px)}
+  .phone40 #hud #speed{top:calc(var(--top40) + 46px)}
+  .phone40 #hud #pad{
+    width:var(--thumb40);height:var(--thumb40);
+    left:calc(var(--left40) + 17px);bottom:calc(var(--bottom40) + 14px)
+  }
+  .phone40 #hud #pad i{width:40%;height:40%}
+  .phone40 #hud #touch button{right:calc(var(--right40) + 18px);touch-action:none}
+  .phone40 #hud #touch #jump{bottom:calc(var(--bottom40) + 14px)}
+  .phone40 #hud #touch #sprint{bottom:calc(var(--bottom40) + 77px)}
+  .phone40 #hud #centerHud,.phone40 #hud #sports26{
+    bottom:calc(var(--bottom40) + 9px);left:calc(var(--left40) + var(--safeWidth40)/2);
+    max-width:calc(var(--safeWidth40) - 2 * (var(--thumb40) + 24px));gap:4px
+  }
+  .phone40 #hud #stamp40,.phone40 #hud #quick>button{min-height:34px;padding:6px 10px}
+  .phone40 #studio{right:calc(var(--right40) + 14px);bottom:calc(var(--bottom40) + 10px)}
+
+  .phone40 :is(#modal,#fit28[open],#book40){
+    inset:var(--top40) var(--right40) var(--bottom40) var(--left40);
+    max-width:calc(var(--safeWidth40) - 18px);max-height:calc(var(--safeHeight40) - 16px)
+  }
+  .phone40 #fit28[open]{grid-template-columns:minmax(0,1fr) min(370px,55%)}
+  .phone40 #fit28 .fit-list .fit-collections .fit-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .phone40 #fit28 .fit-list .fit-dyes{gap:2px}
+  .phone40 #book40 .p40head{position:sticky;top:0;z-index:1;padding:5px 14px}
+  .phone40 #book40 .p40head>div:first-child small{display:none}
+  .phone40 #book40 .p40score small{display:inline;margin-left:8px}
+  .phone40 #book40 .p40head h2{font-size:18px}
+  .phone40 #book40 button{min-height:34px;padding:5px 8px}
+  .phone40 #book40 .p40spread{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:12px}
+  .phone40 #book40 .p40stamp{flex-direction:row;gap:5px;padding:6px 3px}
+  .phone40 #book40 .p40stamp small{font-size:10px}
+  .phone40 #book40 .p40detail{padding:0}
+  .phone40 #book40 .p40detail p{font-size:13px;margin:0;line-height:1.5}
+  .phone40 #book40 .p40buttons{margin:6px 0;gap:4px}
+  .phone40 #book40 .p40body{padding:8px 12px}
+  .phone40 #modal.roomChat26{
+    top:calc(var(--visible-top,0px) + var(--top40));
+    bottom:calc(100dvh - var(--visible-top,0px) - var(--visible-height,100dvh) + var(--bottom40));
+    max-height:calc(var(--visible-height,100dvh) - var(--top40) - var(--bottom40) - 8px)
+  }
+  .phone40 #modal.roomChat26 #talk{position:sticky;bottom:0;top:0;background:var(--paper)}
+}
+@media(orientation:landscape) and (max-width:540px){
+  .phone40 #welcome h1{font-size:6vw}
+  .phone40 #welcome .loc{font-size:10px;letter-spacing:0}
+  .phone40 #welcome header{gap:5px}
+  .phone40 #welcome .circle{width:34px;height:34px}
+}
+@media(orientation:landscape) and (max-height:335px){
+  .phone40 #setup .passHeading{padding:0;border:0}
+  .phone40 #setup .passIcon{height:26px}
+  .phone40 #welcome .logo{margin-top:5dvh}
+  .phone40 #welcome .circle{width:35px;height:35px}
+  .phone40 #welcome .status{height:26px}
+  .phone40 #hud #touch button{height:49px;width:49px}
+  .phone40 #hud #touch #sprint{bottom:calc(var(--bottom40) + 71px)}
+  .phone40 #hud .actions{gap:5px}
+}
+@media(orientation:landscape) and (max-height:305px){
+  .phone40 #welcome{padding-block:calc(var(--top40) + 5px) calc(var(--bottom40) + 9px)}
+  .phone40 #setup{padding-block:6px;row-gap:3px}
+  .phone40 #setup #locTitle{position:absolute;clip-path:inset(50%)}
+  .phone40 #hud #teamHint26:not(:empty){max-width:130px}
+}
+@media(orientation:landscape) and (max-height:270px){
+  .phone40 #setup #locations img{display:none}
+  .phone40 #setup #locations button{min-height:34px;background:#eef4f8;border-radius:9px;font-size:11px}
+  .phone40 #setup #locations [aria-pressed=true]{background:#dfefff;box-shadow:inset 0 0 0 2px var(--blue)}
+  .phone40 #setup #locations [aria-pressed=true]::after{display:none}
+  .phone40 #hud .hudLeft{gap:2px}
+  .phone40 #hud #pad{bottom:calc(var(--bottom40) + 9px)}
+}

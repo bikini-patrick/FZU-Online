@@ -1,0 +1,22 @@
+#invite40{color:#204863;font-size:14px;line-height:1.5;padding:6px 0}
+#invite40:has(section){display:grid;grid-template-columns:min(32vw,170px) minmax(0,1fr);gap:14px;align-items:center}
+#invite40 .lanCode{border-radius:14px;border:1px solid #cfe5ec;background:white;overflow:hidden}
+#invite40 .lanCode svg{display:block;width:100%;height:auto;color:#123552}
+#invite40 b{font-size:16px;color:#126d65}
+#invite40 p{margin:4px 0;font-size:13px}
+#invite40 :is(input,select){display:block;width:100%;font:14px monospace;color:#174064;background:white;border:1px solid #aac6d5;border-radius:8px;padding:7px 4px;margin:5px 0;user-select:text}
+#invite40 select[hidden]{display:none}
+#invite40 button{width:100%;min-height:38px;padding:6px;font-size:14px}
+#invite40 small{display:block;margin-top:5px}
+@media(max-width:480px) and (orientation:portrait){
+  #invite40:has(section){display:block}
+  #invite40 .lanCode{width:150px;margin:0 auto 12px}
+}
+@media(orientation:landscape) and (max-height:420px){
+  #modal:has(#invite40){padding:10px 16px;width:min(490px,94vw)}
+  #modal:has(#invite40) .modalTop{margin-bottom:4px}
+  #modal:has(#invite40) #feedback:empty{display:none}
+  #invite40 .lanCode{width:min(100%,52dvh)}
+  #invite40{padding:0}
+  #invite40 p,#invite40 small{line-height:1.3;margin:2px 0}
+}

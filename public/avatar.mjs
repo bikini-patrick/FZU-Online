@@ -1,6 +1,6 @@
 import {skinVs28,actorMaterial28,material28,skinBatch28} from './skin28.mjs'
 import {createBody28} from './body28.mjs'
-import {createFace28} from './face28.mjs'
+import {createStudentFace40,studentFaceShader} from './face28.mjs'
 import { loaded25 } from './rig25.mjs'
 import { animalRenderer, earMesh } from './animals.mjs'
 import { bodyAction, campusProps, canopyMesh, restingRoot, windscreenMesh } from './props22.mjs'
@@ -62,6 +62,7 @@ layout(location=6) in vec4 paint;
 layout(location=7) in vec3 tint;
 out vec3 tint28,surface28;
 uniform mat4 vp;
+uniform float stroke40;
 uniform bool shadow;
 out vec3 world, normal;
 out vec2 uv;
@@ -105,7 +106,7 @@ void main() {
   tint28=dot(tint,tint)>0.?tint:vec3(1.);
   color = paint;
   world = center.xyz+basis*pos;
-  gl_Position = vp*vec4(world,1.);
+  gl_Position = vp*vec4(world+(stroke40>0.?normalize(normal)*stroke40:vec3(0.)),1.);
 }`;
 
 const fragment = `#version 300 es
@@ -116,6 +117,8 @@ uniform highp sampler2D lampField;
 uniform mat4 toSun;
 #endif
 uniform vec3 eye, sunDir;
+uniform float stroke40;
+uniform bool lineShade40;
 uniform float daylight, cloud;
 uniform bool inside;
 uniform bool translucent;
@@ -125,12 +128,14 @@ in vec2 uv;
 flat in vec4 color;
 out vec4 frag;
 ${actorMaterial28}
+${studentFaceShader}
 void main() {
   if (shadow) {
     float t = max(0.,1.-dot(uv,uv));
     frag = vec4(color.rgb,color.a*t*t);
     return;
   }
+  if(stroke40>0.){frag=vec4(.139,.102,.142,1.);return;}
   vec3 N = normalize(normal), V = normalize(eye-world);
   vec3 L = normalize(sunDir);
   float dusk = 1.-smoothstep(.12,.64,L.z);
@@ -156,15 +161,44 @@ void main() {
   float lamp=texture(lampField,(world.xy+1024.5)/2048.).g;
   fill+=vec3(.54,.326,.127)*lamp*(1.-daylight)*(1.-smoothstep(2.,5.5,world.z));
   #endif
-  vec4 pigment=materialLight28(N,V,L,color);
+  bool paper=surfaceKind28==8||surfaceKind28==7||surfaceKind28==6||surfaceKind28==2;
+  vec3 nf=cross(dFdx(world),dFdy(world));
+  if(paper&&dot(nf,nf)>1.e-18)N=normalize(mix(N,normalize(nf),surfaceKind28==6?.10:.74));
+  vec4 pigment=surfaceKind28==6?cartoonFace40(surface28,color):paper?vec4(color.rgb*tint28,0.):materialLight28(N,V,L,color);
+  if(surfaceKind28==8){
+    // Reconstruct the pleat coordinate from the two ridge colours baked
+    // into drapeShape. It follows the skinned cloth, even on the bike.
+    float fold=clamp((1.086-tint28.x)/(.245-.054*surface28.z),0.,1.);
+    float w=max(.002,fwidth(fold));
+    float inset=smoothstep(.91-w,.91+w,fold);
+    float lip=1.-smoothstep(.09-w,.09+w,fold);
+    float nearFold=1.-smoothstep(.14,.48,w);
+    float hem=surface28.z+1.;
+    float h=max(.001,fwidth(hem));
+    float seam=1.-smoothstep(.002,.002+h,abs(hem-.023));
+    pigment.rgb*=mix(1.,1.045-.43*inset+.065*lip-.26*smoothstep(.64,.72,fold),nearFold);
+    pigment.rgb*=1.-.36*seam*(1.-smoothstep(.005,.027,h));
+  }
   float d = max(0.,dot(N,L)*.82+.18);
   float edge = pow(1.-clamp(dot(N,V),0.,1.),3.);
+  if(surfaceKind28!=0)d=mix(d,smoothstep(.15,.41,d)*.52+.23*smoothstep(.71,.84,d),.41);
   vec3 light = fill*(1.+.126*N.z)+direct*d*key;
   // Sky-blue rim light at night, a soft warm edge near sunset.
   vec3 rgb = pigment.rgb*light + vec3(.085,.095,.12)*edge;
   rgb += max(0.,pigment.a)*pow(max(0.,dot(N,normalize(L+V))),26.)*key;
   rgb += vec3(.11,.057,.017)*dusk*key*edge;
   rgb += pigment.rgb*max(0.,-pigment.a);
+  if(surfaceKind28!=0)rgb=mix(rgb,vec3(.12,.074,.10),.62*smoothstep(.48,.94,edge));
+  if(paper){
+    float f=clamp(dot(N,L)*.62+.38,0.,1.);
+    float ramp=.21+.27*step(.23,f)+.21*step(.48,f)+.22*step(.77,f);
+    vec3 level=fill*1.055+direct*key*(.63*ramp+.17*f);
+    level=mix(level,vec3(1.005,.987,.987),.16*daylight);
+    rgb=pigment.rgb*level*(.973+.032*N.z);
+    // A single silhouette band saves an extra pass on the two mobile tiers.
+    if(lineShade40)rgb=mix(rgb,vec3(.137,.084,.111),.89*(1.-smoothstep(.045,.24,abs(dot(normalize(normal),V)))));
+
+  }
   if(!inside)rgb=mix(rgb,rgb*vec3(.91,.952,1.08),cloud*.43);
   float haze = 1.-exp(-.00049*max(length(eye-world)-29.,0.));
   float alpha = translucent ? .285+.33*edge : 1.;
@@ -325,112 +359,6 @@ function tailoring(gl) {
   return cut
 }
 
-function face(part,cut,p,female,skin,hue,blink,smiling,detail,fine,t,swing,back,style=0) {
-  // Front features are fully behind the skull only in a rear chase view.
-  if(back)fine=false
-  const hair=style===1?'#482d26':style===2?'#201d2b':female?'#32232a':'#23202a',
-    tuft=style===1?'#63392c':style===2?'#302838':female?'#442c31':'#302a32',
-    glow=style===1?'#794635':female?'#5e3936':'#43383a';
-  if(fine)cut.face(p,skin,1,female?.961:1,1,.026);
-  else part(p,.002,0,.005,.198,female?.174:.184,.239,skin,-1);
-  // Back and crown, sideburns and layered fringe. Local +Y points screen-right.
-  part(p,-.046,0,.027,.166,.211,.238,hair,-1,.08);
-  part(p,-.013,0,.078,.228,.214,female?.159:.153,hair,-1,.069);
-  const smile=smiling?.004:0;
-  for(const s of [-1,1]) {
-    part(p,-.004,s*.09,-.023,.039,.031,.06,skin,-1);
-    part(joint(p,-.021,s*.087,.031,0,.13*s),0,0,0,.135,.044,.139,hair,-1);
-    if(!detail||back) continue;
-    part(p,.009,s*.098,-.021,.011,.013,.031,'#c17660',-1);
-    if(female)part(p,.007,s*.096,-.047,.012,.012,.012,'#f7d59a',-1,.32);
-    const eye=joint(p,.0906,s*.038,0,0,.05*s,.307*s);
-    const line='#372124', iris='#4c3027';
-    if(fine)part(eye,-.0005,0,-.006,.007,.039,.013,'#d88f77',-1);
-    if(!blink){
-      part(eye,.0006,0,-.001,.010,.039,female?.017:.015,'#fff4e9',-1);
-      part(eye,.0053,s*.0009,.0003,.005,.0165,female?.016:.0145,iris,-1,.028);
-      part(eye,.007,s*.0009,.0002,.004,.011,.013,'#21171c',-1);
-      if(fine)part(eye,.009,-.003,.003,.0025,.0048,.0048,'#ffffff',-1,-.32);
-    }
-    for(const d of [-1,1]) {
-      const lid=joint(eye,.0046,s*d*.0108,blink?.002:.0065,0,s*(d<0?.295:-.218));
-      part(lid,0,0,0,.0043,.023,female?.0048:.0038,line,-1);
-      const brow=joint(eye,.0037,s*d*.011,.022+smile,0,s*(d<0?.155:-.145));
-      part(brow,0,0,0,.007,.029,female?.005:.007,hair,-1);
-    }
-    if(female)part(joint(eye,.0036,s*.0215,.005,0,s*.28),0,0,0,.003,.012,.0035,line,-1);
-    if(fine)part(eye,.006,-.004,-.007,.003,.021,.0018,'#b56d60',-1);
-    if(fine) {
-      part(p,.098,s*.0088,-.042,.007,.006,.0026,'#ac5946',-1);
-      const lip=joint(p,.091,s*.0115,-.064+smile,0,s*(.146+smile*38),s*.122);
-      part(lip,0,0,0,.008,.027,.004,female?'#a9383c':'#8f453b',-1);
-    }
-  }
-  if(fine) {
-    part(p,.09,0,-.067+smile,.006,.033,.005,female?'#dd6d62':'#cd755e',-1);
-    if(smiling)part(p,.092,0,-.064+smile,.004,.031,.005,'#ffeada',-1);
-  }else if(detail&&!back)part(p,.087,0,-.06,.011,.04,.005,'#a54a44',-1);
-  if(female&&style===0){
-    const pony=joint(p,-.12,0,.069,.2+.094*swing,.11*sin(t*2.4)+.21*swing);
-    part(pony,0,0,.006,.088,.099,.072,hue,-1);
-    cut.lock(joint(pony,-.048,0,-.112,.219),hair,.055,.061,.163,.057);
-    if(detail)for(let i=-2;i<=2;i++)
-      cut.lock(joint(pony,-.062,i*.017,-.126,.219,.094*i),i%2?tuft:hair,.039,.027,.165-.008*i*i,.065);
-  }
-  if(female&&style===1){
-    part(p,-.069,0,-.012,.155,.224,.279,hair,-2,.063);
-    for(const s of [-1,1]){
-      cut.lock(joint(p,-.018,.092*s,-.027,-.09,.021*s+.025*swing),hair,.081,.032,.151,.057)
-      if(detail)for(let i=0;i<5;i++){
-        const q=joint(p,.032-.033*i,s*(.105-.003*i*i),-.05,-.145+.05*i,.022*s+.035*swing)
-        cut.lock(q,i%2?tuft:hair,.021,.014,.115+i*.005,.062)
-      }
-    }
-  }else if(female&&style===2){
-    for(const s of [-1,1]){
-      const bun=joint(p,-.058,.084*s,.101,.2,.21*s,.07*swing)
-      part(bun,0,0,0,.105,.113,.116,hair,-1)
-      part(bun,0,0,-.026,.109,.104,.021,hue,-2)
-      if(detail)for(let i=-2;i<=2;i++)
-        cut.lock(joint(bun,.012*i,.028*s,.013,-i*.26,.52*s),i%2?tuft:hair,.021,.023,.054)
-    }
-  }else if(!female&&style===2){
-    for(let i=0;i<(detail?18:8);i++){
-      const a=i*2.3999
-      part(p,.086*cos(a),.087*sin(a),.079+.039*sin(i*5.63),.083,.079,.089,i%3?hair:tuft,-1,.082)
-    }
-  }
-  if(!detail||back)return;
-  if(!female&&style===1){
-    for(let i=-4;i<=4;i++)
-      cut.lock(joint(p,.054-.003*i*i,i*.019,.1-.0016*i*i,-.45,.77,-.49),i%2?hair:tuft,.035,.033,.087)
-    for(const s of [-1,1]){
-      cut.lock(joint(p,.025,s*.09,.028,-.15,.08*s),hair,.031,.016,.058)
-      for(let i=0;i<4;i++)cut.lock(joint(p,-.018*i,.091*s,.044,-.32,-.06*s),i%2?hair:tuft,.023,.013,.049)
-    }
-    return
-  }
-  for(const s of [-1,1]){
-    if(!female)for(let j=0;j<4;j++){
-      const q=joint(p,.053,s*(.046+j*.009),.103-j*.009,-.37,s*(.8-.03*j),s*.55);
-      cut.lock(q,j%2?hair:tuft,.031,.032,.069-.005*j,.054);
-    }
-    const n=female?5:style===2?4:7;
-    for(let i=0;i<n;i++){
-      const f=i/(n-1),parting=female?(style===1?.04:style===2?0:-.019):.036;
-      const x=.083-.061*f*f, y=parting+s*(.016+.056*f)-parting*f;
-      const z=.091-.048*f*f+(female?.009:style===2?.017:-.009)+.006*sin(i*3.4+s);
-      const q=joint(p,x,y,z,-.26+.45*f,s*((female?.64:.52)+.24*f),s*.48*f);
-      cut.lock(q,i%2===0?hair:tuft,.026,.03,.067+f*.007,.059);
-      if(fine)cut.lock(joint(q,.021,0,.001,.09),i%2?glow:tuft,.003,.003,.045,.043);
-    }
-    cut.lock(joint(p,.026,s*.088,.022,-.19,.01*s),hair,.021,.015,female?.092:.059);
-    for(let j=0;j<4;j++)
-      cut.lock(joint(p,.039-j*.031,s*(.084+.012*sin(j)),.058+j*.003,-.36,0,s*.12),
-        j%2?tuft:hair,.021,.016,.069-j*.005,.06);
-  }
-}
-
 function lineFrame(a,b) {
   const x=b[0]-a[0],y=b[1]-a[1],z=b[2]-a[2];
   return joint(null,...a,Math.atan2(Math.hypot(x,y),-z),0,Math.atan2(-y,-x));
@@ -463,69 +391,6 @@ function handHeart(part,chest,s,skin,t){
   part(loop,-.01,s*.078,-.007,.048,.053,.079,skin,-1);
 }
 
-function parcel(part, p, detail) {
-  const tape = '#f5cf8a';
-  part(p,0,0,.405,.93,.88,.81,'#c8894b',.035);
-  part(p,0,0,.779,.947,.899,.079,'#e6a85f',.02);
-  part(p,0,0,.819,.935,.155,.012,tape,.005);
-  part(p,0,0,.827,.93,.01,.004,'#996033',.002);
-  for (const side of [-1,1]) {
-    part(p,side*.47,0,.708,.016,.155,.215,tape,.006);
-    part(p,.1,side*.442,.49,.453,.014,.271,cream,.006);
-    if (detail) {
-      for (let i = 0; i < 7; i++)
-        part(p,-.062+i*.027,side*.452,.51,i%3 ? .012 : .022,.008,.133,ink,.003);
-      part(p,.22,side*.452,.549,.116,.008,.045,'#db5937',.004);
-      part(p,.215,side*.452,.472,.133,.008,.019,denim,.004);
-      part(p,side*.466,-.228,.316,.013,.195,.025,'#714732',.005);
-      for (const offset of [-.053,.053]) {
-        part(p,side*.466,-.228+offset,.421,.013,.024,.138,'#714732',.005);
-        for (const s of [-1,1])
-          part(joint(p,side*.466,-.228+offset+s*.017,.471,0,s*.76),0,0,0,.013,.023,.068,'#714732',.005);
-      }
-    }
-  }
-}
-
-function bush(part, p, detail) {
-  part(p,0,0,.27,.995,1.058,.54,'#276146',-1);
-  part(p,-.059,.031,.61,.88,.945,.82,'#569f45',-1);
-  for (let i = 0; i < 8; i++) {
-    const a = i*PI/4;
-    const q = joint(p,.355*cos(a),.375*sin(a),.416+.081*sin(3*a),0,0,a);
-    part(q,0,0,0,.568,.596,.622,i%2 ? '#407d3e' : '#629e42',-1);
-    if (detail) {
-      part(q,.064,-.07,.234,.254,.272,.245,'#84b54a',-1);
-      part(joint(q,.235,.081,.16,0,-.55),0,0,0,.126,.227,.096,'#99c459',-1);
-    }
-  }
-  part(p,-.165,.08,.91,.509,.536,.351,'#8aba50',-1);
-  part(p,.13,-.127,.835,.49,.566,.391,'#74ab44',-1);
-}
-
-function bin(part, p, detail) {
-  const dark = '#14454c', teal = '#16887c';
-  part(p,0,0,.057,.585,.701,.114,dark,.045);
-  part(p,0,0,.516,.564,.681,.893,teal,.047);
-  part(p,0,0,.966,.525,.639,.257,dark,.045);
-  part(p,0,0,1.12,.65,.768,.157,teal,.075);
-  part(p,0,0,.858,.585,.706,.045,'#a2e2c9',.021);
-  for (const side of [-1,1]) {
-    part(p,side*.266,0,.964,.024,.508,.114,'#122d39',.012);
-    part(p,side*.282,0,.553,.029,.291,.291,cream,-1);
-    const seal = joint(p,side*.299,0,.55,0,.64*side);
-    part(seal,0,0,0,.014,.118,.226,teal,-1);
-    if (detail) {
-      part(seal,side*.009,0,-.043,.01,.013,.159,cream,.004);
-      part(p,0,side*.319,.97,.558,.086,.255,teal,.042);
-      for (let i = -2; i <= 2; i++)
-        part(p,side*.283,i*.091,.255,.02,.033,.195,'#167368',.01);
-    }
-  }
-}
-
-const props = new Map([['box',parcel],['bin',bin],['bush',bush]]);
-
 function animate(poses, actor, now) {
   const key = actor.id ?? actor;
   let pose = poses.get(key);
@@ -556,7 +421,7 @@ function animate(poses, actor, now) {
 function actorShader(gl,receive=false,soft=false) {
   const shader=program(gl,receive,soft)
   const loc=k=>gl.getUniformLocation(shader,k)
-  const lighting=Object.fromEntries(['sunDir','daylight','cloud','inside','toSun','canopy','lampField','surfaceKind28','packStrength28','fabric28'].map(k=>[k,loc(k)]))
+  const lighting=Object.fromEntries(['stroke40','lineShade40','sunDir','daylight','cloud','inside','toSun','canopy','lampField','surfaceKind28','packStrength28','fabric28'].map(k=>[k,loc(k)]))
   return {shader,lighting,vpLoc:loc('vp'),eyeLoc:loc('eye'),shadowLoc:loc('shadow'),filmLoc:loc('translucent')}
 }
 
@@ -598,23 +463,27 @@ export function createActors(gl,actorLight) {
   const pets = animalRenderer(joint,fullPart,simplePart,add.bind(null,rods),add.bind(null,wheels),add.bind(null,ears),add.bind(null,shade));
 
   const skins=[],decor=[],compiled=new Map()
-  let atlasShapes,activeMaterial,lighting28
+  let atlasShapes,activeMaterial,lighting28,inking=false
   const prepare=(shape,soft)=>{
     const key=shape.name||shape
     if(compiled.has(key))return compiled.get(key)
     const raw=atlasShapes?.get(shape.name)||shape
     const b=soft?skinBatch28(gl,raw):batch(gl,1,raw)
     ;(soft?skins:decor).push(b)
-    const render=soft?b.add:(frame,color,shine=.03,x=1,y=1,z=1,blink=0)=>add(b,frame,0,0,0,2*x,2*y,2*z,color,blink>0?-4-blink:-3,shine)
+    const apply=soft?b.add:(frame,color,shine=.03,x=1,y=1,z=1,blink=0)=>add(b,frame,0,0,0,2*x,2*y,2*z,color,blink>0?-4-blink:-3,shine)
+    const render=(...args)=>{
+      apply(...args)
+      if(inking)b.inkEnd=b.used
+    }
     compiled.set(key,render)
     return render
   }
   const mesh28=shape=>prepare(shape,false)
-  const faceNear=createFace28({joint,mesh:mesh28,getShape:name=>atlasShapes?.get(name)})
+  const faceNear=createStudentFace40({surface,joint,mesh:mesh28})
   const {student}=createBody28({
     joint,point,blend,length,hinge,lineFrame,handHeart,bodyAction,restingRoot,loaded25,
     COLORS,monogram,pedalPoint,gripPoint,add,mesh:mesh28,skin:shape=>prepare(shape,true),
-    face:(...args)=>args[9]&&!args[14]?.actor?.ambient?faceNear(...args):face(...args),
+    face:faceNear,
     getShape:name=>atlasShapes?.get(name)
   })
   const softBasic=actorShader(gl,false,true), softSun=actorLight&&actorShader(gl,true,true)
@@ -624,7 +493,7 @@ export function createActors(gl,actorLight) {
   gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([128,128,128,128]))
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST)
   gl.bindTexture(gl.TEXTURE_2D,null);gl.activeTexture(gl.TEXTURE0)
-  function flush(b) {
+  function flush(b,ink=false) {
     if (!b.used) return;
     const mat=b.material||0
     if(activeMaterial!==mat){
@@ -633,10 +502,10 @@ export function createActors(gl,actorLight) {
     }
     gl.bindVertexArray(b.vao);
     gl.bindBuffer(gl.ARRAY_BUFFER,b.buffer);
-    gl.bufferData(gl.ARRAY_BUFFER,b.data,gl.STREAM_DRAW,0,b.used);
+    if(!b.uploaded)gl.bufferData(gl.ARRAY_BUFFER,b.data,gl.STREAM_DRAW,0,b.used);
     if (b === shade) gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,b.used/20);
-    else gl.drawElementsInstanced(gl.TRIANGLES,b.count,gl.UNSIGNED_SHORT,0,b.used/(b.stride||20));
-    b.used = 0;
+    else gl.drawElementsInstanced(gl.TRIANGLES,b.count,gl.UNSIGNED_SHORT,0,(ink?b.inkEnd:b.used)/(b.stride||20));
+    if(!ink){b.used=0;b.inkEnd=0;b.uploaded=false}else b.uploaded=true
   }
 
   // Called after the opaque campus pass, using its LEQUAL depth buffer.
@@ -656,21 +525,32 @@ export function createActors(gl,actorLight) {
       if(user?.fishing && !actors.some(p=>p.id===user.id))
         pets.fishingGear(pets.tackle(joint(null,user.x,user.y,user.z,0,0,user.az),user,now,true));
     }
-    for (const actor of actors) {
+    // A dense group may face the same landmark. Reserve finger meshes for
+    // the nearest students. More distant players keep their colors and poses.
+    const budget=quality>=3?14:quality>=2?10:6
+    const nearIds=actors.length>budget?new Set(actors.filter(a=>!a.ambient&&!a.car)
+      .map(a=>({id:a.id,d:(a.x-eye[0])**2+(a.y-eye[1])**2+(a.z-eye[2])**2}))
+      .sort((a,b)=>a.d-b.d).slice(0,budget).map(v=>v.id)):null
+    // Contiguous near instances can share the VBO with distant instances,
+    // while the silhouette pass draws only the near prefix.
+    const order=actors.length<2?actors:actors.slice().sort((a,b)=>{
+      const d=p=>p.ambient?Infinity:(p.x-eye[0])**2+(p.y-eye[1])**2+(p.z-eye[2])**2
+      return d(a)-d(b)
+    })
+    for (const actor of order) {
       const anchor=!actor.shuttle&&actor.pose&&actor.seat||actor;
       const {x,y,z} = anchor, jump = actor.pose||actor.shuttle?0:actor.jump || 0, mid = z+jump+.87;
       const w = vp[3]*x+vp[7]*y+vp[11]*mid+vp[15];
       const size = actor.car?2.5:actor.shuttle?1.7:1;
       if (w < -1.4*size || Math.abs(vp[0]*x+vp[4]*y+vp[8]*mid+vp[12]) > w+padX*size ||
         Math.abs(vp[1]*x+vp[5]*y+vp[9]*mid+vp[13]) > w+padY*size) continue;
-      const model = props.get(actor.prop);
       const root = joint(null,x,y,z+jump,0,0,anchor.az || 0);
       const detail = w < (actor.ambient?5+quality*1.65:9+quality*4)
-      const fine = w < (actor.ambient?2+quality*.65:4+quality*2.5);
+      const focus=!nearIds||nearIds.has(actor.id)
+      const fine = focus&&w < (actor.ambient?2+quality*.65:4+quality*2.5);
       const part = w<1.9?fullPart:!fine||quality<2?lightPart:scaledPart;
       let ride=0;
-      if (model) model(part,root,detail);
-      else {
+      {
         const pose=animate(poses,actor,timeSeconds);
         if(actor.car){campus.car(root,actor,pose,detail,daylight);continue}
         if(actor.shuttle)campus.shuttle(root,actor,pose,detail,daylight);
@@ -683,11 +563,12 @@ export function createActors(gl,actorLight) {
           projectBones(shade,sunDir,z,daylight*(1-.8*cloud)):null;
         const distance=Math.hypot(eye[0]-x,eye[1]-y,eye[2]-mid)
         const tier=actor.ambient||distance>14?0:distance>7?Math.min(1,pack?.tier||0):pack?.tier||0
-        const hero=!actor.ambient&&distance<6.5
+        const hero=focus&&!actor.ambient&&distance<6.5
+        inking=quality>=2&&focus&&!actor.ambient&&distance<8
         student(part,base,actor,pose,timeSeconds,detail||hero,rig,campus,cut,fine||hero,peer,!jump&&detail?shade:null,eye,cast,
-          {tier,actor,eye,time:timeSeconds,mouth:options.mouth28?.(actor.id)||0,heightAt:options.heightAt,distance});
+          {tier,actor,eye,time:timeSeconds,mouth:options.mouth28?.(actor.id)||0,heightAt:options.heightAt,distance,sheet:options.sheet});
       }
-      const radius = (actor.shuttle?2.45:model ? 1.79 : 1.15)+jump*.33;
+      const radius = (actor.shuttle?2.45:1.15)+jump*.33;
       add(shade,root,-.07,.04,.019-jump,radius+ride*.83,radius*(.91-.233*ride),.01,'#182338',0,.43/(1+jump));
       if (ride) for (const x of [-.55,.535])
         add(shade,root,x,0,.022-jump,.52,.29,.01,'#131822',0,.63*ride);
@@ -695,7 +576,7 @@ export function createActors(gl,actorLight) {
         const beam=joint(root,.62,0,.024,0,0,-(actor.steer||0)*.205);
         add(shade,beam,1.38,0,0,3.69,1.24,.01,'#ffebc9',0,.34*(1.-daylight));
       }
-      if(!inside && daylight>.05 && quality>0 && (!detail||actor.shuttle||model)) {
+      if(!inside && daylight>.05 && quality>0 && (!detail||actor.shuttle)) {
         const dx=sunDir[0],dy=sunDir[1],len=Math.min(1.24,.55/(sunDir[2]+.13));
         const patch=joint(null,x-dx*len,y-dy*len,z+.017,0,0,Math.atan2(dy,dx));
         add(shade,patch,0,0,0,radius+len*1.62,radius*.76,.01,'#332d3c',0,.28*daylight*(1-.77*cloud));
@@ -703,7 +584,7 @@ export function createActors(gl,actorLight) {
     }
     atlasShapes=null
     for (const [key, pose] of poses) if (timeSeconds-pose.time > 3) poses.delete(key);
-    if (!shade.used&&!rods.used&&!near.used&&!far.used&&!wheels.used) return;
+    if (!shade.used&&!rods.used&&!near.used&&!far.used&&!wheels.used&&!decor.some(b=>b.used)&&!skins.some(b=>b.used)) return;
     const lit=actorLight&&!inside&&quality>=1&&actorLight()
     gl.activeTexture(gl.TEXTURE12)
     gl.bindTexture(gl.TEXTURE_2D,pack?.actor||white)
@@ -712,6 +593,7 @@ export function createActors(gl,actorLight) {
     activeMaterial=-1
     lighting28=lighting
     gl.useProgram(shader);
+    gl.uniform1i(lighting.lineShade40,quality<2?1:0)
     gl.uniform1i(lighting.fabric28,12)
     gl.uniform1f(lighting.packStrength28,pack?.actor?(pack.tier===2?1:.84):0)
     if(lit){
@@ -731,14 +613,32 @@ export function createActors(gl,actorLight) {
     gl.uniform1i(shadowLoc,0);
     gl.uniform1i(filmLoc,0);
     }
+    // Draw the expanded back faces before the flat fills. Off-screen geometry
+    // and building props never enter this pass.
+    const outline=quality>=2&&actors.some(a=>Math.hypot(eye[0]-a.x,eye[1]-a.y)<9)
+    function paint(list){
+      if(outline){
+        const culling=gl.isEnabled(gl.CULL_FACE)
+        gl.enable(gl.CULL_FACE)
+        gl.cullFace(gl.FRONT)
+        gl.uniform1f(lighting28.stroke40,options.fitting?.0032:.00195)
+        for(const b of list)if(b.inkEnd&&[2,6,7].includes(b.material)){
+          flush(b,true)
+        }
+        gl.uniform1f(lighting28.stroke40,0)
+        gl.cullFace(gl.BACK)
+        if(!culling)gl.disable(gl.CULL_FACE)
+      }
+      for(const b of list)flush(b)
+    }
     if(skins.some(b=>b.used)){
       use(lit?softSun:softBasic)
-      for(const b of skins)flush(b)
+      paint(skins)
     }
     const main=lit?outdoor:basic
     const {shadowLoc,filmLoc}=main
     use(main)
-    for(const b of decor)flush(b)
+    paint(decor)
     for(const b of cut.batches)flush(b);
     flush(near);
     flush(far);

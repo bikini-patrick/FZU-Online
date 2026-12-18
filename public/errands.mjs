@@ -109,7 +109,7 @@ export function errandPanel(state,p,btn) {
   const button=(data,label,style='choice')=>btn('errand',label,style,JSON.stringify(data))
   const entry=(order,urgent=false)=>{
     const action=urgent?{action:'accept',order:'rush',round:e.rush.round}:{action:'accept',order:order.id}
-    const title=(urgent?'全房急单 · ':'')+order.name+'　¥'+(urgent?15:order.pay)
+    const title=(urgent?'全校急单 · ':'')+order.name+'　¥'+(urgent?15:order.pay)
     return '<div class="line"><span><b>'+title+'</b><br>'+site(order.from).name+' → '+order.recipient+' · '+order.seconds+' 秒</span>'+
       (urgent&&e.rush.closed?'<b>已送达</b>':button(action,urgent?'抢单':'接单',urgent?'primary':'choice'))+'</div>'
   }
@@ -123,6 +123,6 @@ export function errandPanel(state,p,btn) {
   }
   html+='<h3>旗山校园跑　体育学分 '+state.life.peCredits+'</h3><p>嘉锡大道 → 图书馆广场 → 日晷 → 晋江楼。穿过首环开始计时，4 分钟内跑完，获得体育学分 +2、¥6、心情 +10。</p>'
   if(!active)html+=closeTo(p,'avenue')||closeTo(p,'study')?button({action:'lap'},'开始校园跑','primary'):'<p>在嘉锡大道或图书馆广场打开此页即可参跑。</p>'
-  html+='<h3>本房前三名　个人最佳 '+(state.life.lapBest?lapTime(state.life.lapBest):'—')+'</h3>'
+  html+='<h3>校园前三名　个人最佳 '+(state.life.lapBest?lapTime(state.life.lapBest):'—')+'</h3>'
   return html+(e.leaders.length?e.leaders.map((r,i)=>'<div class="line"><span>'+(i+1)+'. '+esc(r.name)+'</span><b>'+lapTime(r.ms)+'</b></div>').join(''):'<p>等待首位同学完赛</p>')
 }

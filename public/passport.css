@@ -1,0 +1,84 @@
+/* Folded paper and cinnabar seals. Scope the print palette to the passport. */
+#passport40,#stamp40{border:1px solid #dcebe8;color:#fff8e2;background:#105b53;border-radius:16px;box-shadow:0 3px 10px #1025372b;font-size:14px;font-weight:700;padding:9px 14px;min-height:39px}
+#passport40:before{content:"";width:12px;height:15px;border:1.5px solid;border-left-width:4px;border-radius:3px;transform:rotate(-8deg)}
+#stamp40{background:#ffdf96;color:#5f3413;min-height:44px;max-width:100%;line-height:1.35}
+#stamp40.guide40{background:#104e49eb;color:white}
+#book40,#seal40{--forest:#124e48;--ink:#173f3a;--rust:#aa452f;--paper:#fffbf0;color:var(--ink);font:15px/1.5 "Microsoft YaHei UI","PingFang SC",system-ui,sans-serif}
+#book40{width:min(736px,96vw);max-width:96vw;max-height:92dvh;margin:auto;padding:0;border:0;border-radius:22px;background:var(--paper);box-shadow:0 14px 54px #071e2e55;overscroll-behavior:contain;touch-action:pan-y;overflow-y:auto}
+#book40::backdrop{background:#081e2aad;backdrop-filter:blur(3px)}
+#book40 button{border:1px solid #d8dccc;background:#fffef9;color:var(--forest);border-radius:12px;font-size:14px;min-height:41px;padding:9px 14px}
+#book40 button:hover{border-color:#458679}
+#book40 button.active,#book40 .main40{background:var(--forest);color:white;border-color:transparent}
+#book40 small,#seal40 small{display:block;font-size:12px;letter-spacing:.02em;font-weight:500;line-height:1.5}
+#book40 .p40head,#book40 .p40foot,#book40 .p40nav,#book40 .p40pages,#book40 .p40buttons,#book40 .p40route{display:flex;align-items:center;gap:8px}
+#book40 .p40head{background:var(--forest);padding:16px 22px;color:var(--paper);gap:18px}
+#book40 .p40head h2{font-weight:800;font-size:26px;letter-spacing:.14em}
+#book40 .p40head small{color:#ffdc94}
+#book40 .p40head button{background:#ffffff15;color:white;border-color:#ffffff4a}
+#book40 .p40score{margin-left:auto;text-align:right}
+#book40 .p40nav{padding:10px 18px 0;gap:5px;background:#eff1e7;border-bottom:1px solid #e5e3d4}
+#book40 .p40nav button{flex:1;background:none;border:0;border-radius:0;color:#576f66}
+#book40 .p40nav button.active{box-shadow:inset 0 -3px 0 var(--rust);color:var(--rust)}
+#book40 .p40body{padding:18px 22px}
+#book40 .p40pages{margin-bottom:14px}
+#book40 .p40pages button{flex:1}
+#book40 .p40spread{display:grid;grid-template-columns:1.15fr 1fr;gap:20px;align-items:stretch}
+#book40 .p40grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#book40 .p40stamp{flex-direction:column;text-align:center;padding:13px 4px;gap:5px;background:#f8f6ea;font-size:13px;color:#70807a;border:1px dashed #bbbfae}
+#book40 .p40stamp b{display:block;color:var(--ink);font-size:15px}
+#book40 .p40stamp.chosen{background:white;box-shadow:inset 0 0 0 2px var(--forest);border-color:transparent}
+#book40 .p40stamp.filled{color:var(--rust)}
+#book40 .p40stamp i,#seal40 i{font:700 28px/47px serif;display:inline-block;min-width:54px;height:54px;border:4px double;border-radius:50%;transform:rotate(-10deg);text-align:center}
+#book40 .p40detail{border-left:1px dashed #c1c9b4;padding:10px 0 10px 18px;display:flex;flex-direction:column;justify-content:center}
+#book40 .p40detail small{color:var(--rust);font-size:14px;font-weight:700}
+#book40 h3{font-size:20px;margin:6px 0 12px;display:flex;align-items:center;justify-content:space-between;gap:4px}
+#book40 p{margin:6px 0;color:#455f54}
+#book40 .p40foot{margin-top:15px;padding-top:12px;justify-content:space-between;border-top:1px dashed #c1c9b4;font-size:13px}
+#book40 .p40buttons,#book40 .p40route{margin:14px 0;flex-wrap:wrap}
+#book40 .p40route button{flex:1;min-width:96px}
+#book40 .p40cancel{padding:0 22px 14px;margin:0}
+#book40 ol{padding-left:30px}#book40 li{padding:10px 0;border-bottom:1px dashed #c1c9b4}
+#book40 li b{float:right}
+#book40 .p40photo{width:100%;max-height:42dvh;object-fit:contain;display:block;background:#f0ecd9;border-radius:12px}
+#seal40{position:fixed;left:50%;top:20%;transform:translateX(-50%);z-index:15;border-radius:10px;background:var(--paper);color:var(--rust);border:1px solid #fff;padding:12px 20px;box-shadow:0 8px 22px #081e2a40;display:flex;gap:12px;align-items:center;animation:seal-arrives .44s cubic-bezier(.15,.9,.2,1.25) both;cursor:pointer;width:max-content;max-width:92vw}
+#seal40 b{font-size:20px}
+@keyframes seal-arrives{0%{transform:translateX(-50%) scale(1.7) rotate(-12deg);opacity:0}70%{transform:translateX(-50%) scale(.95) rotate(-3deg);opacity:1}100%{transform:translateX(-50%) rotate(-2deg)}}
+@media(prefers-reduced-motion:reduce){#seal40{animation:none}}
+@media(max-width:700px),(max-height:535px){
+ #passport40,#stamp40{font-size:12px;min-height:34px;padding:7px 11px}
+ #book40 .p40head{padding:11px 14px;gap:8px}
+ #book40 .p40head h2{font-size:21px}
+ #book40 .p40head small{font-size:10px}
+ #book40 .p40score{font-size:13px}
+ #book40 .p40body{padding:12px 14px}
+ #book40 button{font-size:13px;padding:8px;min-height:39px}
+ #book40 .p40nav{padding:2px 12px 0}
+ #book40 .p40pages{gap:4px;margin-bottom:9px}
+ #book40 .p40pages button{padding:4px 0;font-size:12px}
+ #book40 .p40stamp{padding:8px 4px;font-size:12px;gap:3px}
+ #book40 .p40stamp i{min-width:38px;height:38px;font-size:20px;line-height:31px}
+ #book40 .p40stamp b{font-size:14px}
+ #book40 .p40detail{padding:10px 0 0;border:0}
+ #book40 .p40detail h3{font-size:17px;margin:4px 0}
+ #book40 p{font-size:14px}
+ #book40 .p40foot,#book40 .p40buttons{margin:8px 0}
+ #book40 .p40nav,#book40 .p40grid{gap:6px}
+}
+@media(max-width:570px){
+ #book40 .p40spread{display:block}
+ #book40 .p40stamp{flex-direction:row;gap:6px;justify-content:flex-start;padding-left:7px;text-align:left}
+ #book40 .p40stamp small{font-size:10px}
+ #book40 .p40stamp b{font-size:13px}
+ #book40 .p40body{padding:10px}
+ #book40 .p40score{font-size:12px}
+}
+@media(max-width:590px) and (orientation:portrait){#passport40{position:absolute;top:87px;left:calc(100% - 102px);white-space:nowrap}}
+@media(max-height:490px) and (orientation:landscape){#passport40{position:absolute;left:calc(100% + 6px);top:0;white-space:nowrap}}
+
+@media(max-width:380px){
+ #book40 .p40head{gap:5px;padding:9px}
+ #book40 .p40head>div:first-child small{display:none}
+ #book40 .p40head h2{font-size:18px;letter-spacing:.07em}
+ #book40 .p40score b,#book40 .p40head button{white-space:nowrap}
+ #book40 .p40head button{padding:7px}
+}

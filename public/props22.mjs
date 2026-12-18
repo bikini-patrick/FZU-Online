@@ -314,7 +314,7 @@ export function campusProps(joint,part,pipe,ring,wedge,shade,film,glass){
     }
     const dx=eye[0]-x,dy=eye[1]-y,az=atan2(dy,dx),d=hypot(dx,dy)
     const ground=joint(null,x,y,z,0,0,az),pulse=.5+.5*sin(4*t)
-    const col=kind==='delivery'?'#ff711d':kind==='lap'?aqua:kind==='hunt'?'#ffd533':'#5bffbb'
+    const col=kind==='delivery'?'#ff711d':kind==='lap'?aqua:kind==='passport'?'#ffd533':'#5bffbb'
     const disc=joint(ground,0,0,.04,0,PI/2)
     const r=kind==='lap'?1.5:kind==='delivery'?1.1:.49
     hoop(disc,r,.044+.02*pulse,col,-.62)
@@ -329,25 +329,19 @@ export function campusProps(joint,part,pipe,ring,wedge,shade,film,glass){
       }
       return
     }
-    const h=(kind==='hunt'?1.08:kind==='delivery'?2.36:1.98)+.112*sin(t*3.45+x)
+    const h=(kind==='passport'?1.08:kind==='delivery'?2.36:1.98)+.112*sin(t*3.45+x)
     const icon=joint(ground,0,0,h)
     const haze=joint(icon,-.15,0,0,PI/2)
     shade(haze,0,0,0,1.95,1.95,.01,col,0,.34+.24*pulse)
-    if(kind==='hunt'){
-      const q=joint(icon,0,0,0,.06,.125*sin(t*2),.91*sin(1.65*t+x))
-      part(q,0,0,0,.048,.813,.509,col,.023,-.33)
-      part(q,.02,0,0,.028,.757,.448,white,.013,-.125)
-      part(q,.036,0,.153,.01,.745,.116,'#207786',.005)
-      part(q,.037,-.216,-.05,.011,.186,.212,'#b5e4e8',.005)
-      part(q,.049,-.216,-.016,.016,.083,.094,'#28566a',-1)
-      part(q,.049,-.216,-.122,.016,.142,.105,'#28566a',-1)
-      for(let i=0;i<3;i++)part(q,.04,.088-.026*i,.023-i*.066,.012,.309-.053*i,.026,ink,.006)
-      part(q,.044,-.219,.152,.014,.209,.027,white,.006)
+    if(kind==='passport'){
+      hoop(joint(icon,0,0,0,PI/2),.29,.057,col,-.32)
+      part(icon,0,0,0,.13,.13,.13,white,-1,-.36)
+      wedge(joint(icon,0,0,-.48,0,PI),0,0,0,.114,.295,.23,col,0,-.32)
     }else if(kind==='delivery'){
       hoop(joint(icon,0,0,0,0,0,PI/2),.471,.117,col,-.26)
       box(joint(icon,0,0,0,.12,0,.24*sin(t*2)))
       wedge(joint(icon,0,0,-.65,0,PI),0,0,0,.138,.419,.328,col,0,-.32)
-    }else if(kind==='shelf'){
+    }else if(kind==='shelf'||kind==='book'){
       notebook(joint(icon,0,0,0,PI/2))
       hoop(joint(icon,0,0,0,0,0,PI/2),.409,.042,col,-.29)
     }

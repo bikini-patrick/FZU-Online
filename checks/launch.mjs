@@ -23,11 +23,11 @@ async function run(profile=''){
        if(address){clearTimeout(timer);resolve(address[0])}
      })
    })
-   const {urls,hideSeconds,seekSeconds}=await(await fetch(base+'api/info')).json()
-   assert.equal(hideSeconds,60);assert.equal(seekSeconds,300)
+   const {urls,limit}=await(await fetch(base+'api/info')).json()
+   assert.equal(limit,50)
    const link=urls[0]||base
    console.log('Detected private LAN addresses:',urls.length)
-   assert.equal((await fetch(link+'?room=123456')).status,200)
+   assert.equal((await fetch(link)).status,200)
    assert.equal((await fetch(base+'local-data/campus.json')).status,404)
    assert.equal((await fetch(base+'lib/game.mjs')).status,404)
    s=new WebSocket(link.replace('http:','ws:')+'play',{origin:link.slice(0,-1)})

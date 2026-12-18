@@ -9,7 +9,10 @@ CATALOG = 'licenses/campus/files.json'
 ODBL = '77d2692c3d64efdd4db18dce2407699baf62930e2b50d6e5ed90b48acf16b7c1'
 CREDIT = '© OpenStreetMap contributors'
 LICENSE = 'https://opendatacommons.org/licenses/odbl/1-0/'
-CANDIDATE = 'FZU-Online-v3.3.0-source.zip'
+sys.path.insert(0,str(ROOT/'tools'))
+from release33 import ARCHIVES, SOURCE_URL
+CANDIDATE = ARCHIVES['source']
+SCREENSHOTS = 'docs/演示图索引-v4.0.0.json'
 ORIGINAL = {'public/assets/students25.glb'}
 for tier in ('standard', 'hd', 'ultra'):
     ORIGINAL.update('public/packs28/'+tier+'/'+f for f in ('actor.webp','students.glb'))
@@ -85,11 +88,31 @@ def catalog(files):
           'model/data/quads.gz','model/data/campus.json.gz','model/data/walk.bin.gz',
           'model/output/world.gz','public/tracks.mjs','public/assets/map.svg',
           'public/assets/world.bin','public/assets/nav.bin')),'incomplete data offer')
-    return {'edition':'FZU-Online 3.3','source_archive':CANDIDATE,'source_url':'https://github.com/bikini-patrick/FZU-Online/releases/download/v3.3.0/FZU-Online-v3.3.0-source.zip',
+    return {'edition':'FZU-Online 4.0 LAN','source_archive':CANDIDATE,'source_url':SOURCE_URL,
             'description':'同版配对目录。内含混合来源，分类仅用于定位，请查分项条款。',
             'attribution':CREDIT,'license_for_osm':LICENSE,
             'osm':census(files['model/data/fzu.osm']),
             'counts':dict(Counter(r['group'] for r in results)),'files':results}
+
+def lan_screenshots(files, refresh=False):
+    # Keep the original screenshot record intact, including its historic method.
+    result=json.loads(files[SCREENSHOTS].read_text('utf8'))
+    names={'docs/v40/refined/'+n for n in ('desk.jpg','female.png','gate.jpg','landscape.jpg',
+           'male.png','mobile.jpg','mobileGame.jpg','motion.png','passport.jpg','wardrobe.jpg')}
+    pictures={n for n in files if n.startswith('docs/') and n.lower().endswith(('.jpg','.jpeg','.png','.webp'))}
+    check(result['edition']=='v4.0.0-lan' and len(result['files'])==len(names)
+          and {r['path'] for r in result['files']}==pictures==names,'LAN screenshot coverage')
+    for row in result['files']:
+        n=row['path']
+        sha=file_sha(files[n])
+        if refresh:
+            from PIL import Image
+            with Image.open(files[n]) as im:
+                im.load()
+                check(not im.getexif() and not im.info.get('xmp'),'review screenshot metadata '+n)
+                row.update(sha256=sha,width=im.width,height=im.height)
+        check(row['sha256']==sha,'review LAN screenshot '+n)
+    return result
 
 def inspect(files):
     def load(n):return json.loads(files[n].read_text('utf8'))
@@ -100,6 +123,7 @@ def inspect(files):
     check(len(docs)==len(images)==338 and {r['path'] for r in docs}==images,'historical screenshot coverage')
     for row in docs:
         check(row['sha256']==file_sha(files[row['path']]),'review screenshot '+row['path'])
+    lan_screenshots(files)
     cards=load('licenses/campus/postcards.json')
     check(set(cards)=={'public/assets/'+k+'.jpg' for k in ('gate','jinjiang','avenue','library')},'postcards')
     for n,r in cards.items():
@@ -107,21 +131,29 @@ def inspect(files):
     landing=files['public/assets/campus.png'].read_bytes()
     check(b'c2pa.created' in landing and b'gpt-image' in landing,'missing image origin markers')
     credit=files['public/credits.html'].read_text('utf8')
-    check(('https://github.com/bikini-patrick/FZU-Online/releases/download/v3.3.0/'+CANDIDATE) in credit and 'licenses/campus/files.json' in credit and '生成' in credit,'archive reference')
+    for n in ('NOTICE.md','licenses/campus/README.md','public/credits.html'):
+        text=files[n].read_text('utf8')
+        check(SOURCE_URL in text and '/download/v3.3.0/' not in text,'archive URL '+n)
+    check('V4.0' in credit and 'licenses/campus/files.json' in credit and '生成' in credit,'archive reference')
     check('openstreetmap.org/copyright' in files['public/client.mjs'].read_text('utf8')
           and 'OpenStreetMap' in files['public/index.html'].read_text('utf8'),'map attribution')
     page=files['licenses/campus/map.html'].read_text('utf8')
     check(CREDIT in page and LICENSE in page and '../../public/assets/map.svg' in page,'standalone map attribution')
 
 if __name__=='__main__':
-    sys.path.insert(0,str(ROOT/'tools'))
     from release33 import collect, SOURCE, RUNTIME
     files=collect(RUNTIME+SOURCE)
+    if sys.argv[1:]==['--refresh-screenshots']:
+        data=lan_screenshots(files,refresh=True)
+        files[SCREENSHOTS].write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n',
+                                       encoding='utf8', newline='\n')
+        print('Updated LAN screenshot hashes only. Run --refresh-catalog and audit.py --refresh after review.')
+        sys.exit(0)
     if sys.argv[1:]==['--refresh-catalog']:
         (ROOT/CATALOG).write_text(json.dumps(catalog(files),ensure_ascii=False,indent=2)+'\n',
                                   encoding='utf8', newline='\n')
         files[CATALOG]=ROOT/CATALOG
     elif sys.argv[1:]:
-        raise SystemExit('Use --refresh-catalog only for a reviewed source update.')
+        raise SystemExit('Use --refresh-catalog or --refresh-screenshots only for a reviewed source update.')
     inspect(files)
-    print('PASS campus files, 18 original assets, 338 screenshots, 4 postcards and notices')
+    print('PASS campus files, 18 original assets, 338 historical + 10 LAN screenshots, 4 postcards and notices')

@@ -1,0 +1,67 @@
+{
+  "edition": "v4.0.0-lan",
+  "description": "docs/演示图复核.md",
+  "source": "游戏画面与程序化角色展示，电脑模拟玩家，无真实玩家。",
+  "files": [
+    {
+      "path": "docs/v40/refined/desk.jpg",
+      "sha256": "673534982a61391733ad6acc8d1e621466b2b83b2da064f6bf856dfe3e0e3d89",
+      "width": 1366,
+      "height": 768
+    },
+    {
+      "path": "docs/v40/refined/female.png",
+      "sha256": "a4ebbcff64f9730c211d28e4f26cc9593f828b4fcb504ec7a10410d7f74e017e",
+      "width": 2160,
+      "height": 1510
+    },
+    {
+      "path": "docs/v40/refined/gate.jpg",
+      "sha256": "518da2bb5eab5b0330bd7ddbbc372f15cec93c241d1285c30d2abd2e04b3f0c9",
+      "width": 1440,
+      "height": 1001
+    },
+    {
+      "path": "docs/v40/refined/landscape.jpg",
+      "sha256": "6bbdfb6e174082e75c5f38f0e329854c829e3324ba63d7c91f6e70b067c37e7b",
+      "width": 844,
+      "height": 390
+    },
+    {
+      "path": "docs/v40/refined/male.png",
+      "sha256": "4142bc1f76376dcb18141c5187d24d3474b3edce028adc1a7b8b94636d979ac5",
+      "width": 2160,
+      "height": 1510
+    },
+    {
+      "path": "docs/v40/refined/mobile.jpg",
+      "sha256": "32cc555d8afd85ae3a09e87ec3bd28072a43be780900be8f7f449432b4e06c2b",
+      "width": 844,
+      "height": 390
+    },
+    {
+      "path": "docs/v40/refined/mobileGame.jpg",
+      "sha256": "ec681261cf5210e7ef059d5cb60c15e43fffe53977ad89dbdb361f3498faeff3",
+      "width": 844,
+      "height": 390
+    },
+    {
+      "path": "docs/v40/refined/motion.png",
+      "sha256": "6ce48061856e21acec26c212ee90a9822efc343dbebc2729b6c41913c1f31928",
+      "width": 2340,
+      "height": 1650
+    },
+    {
+      "path": "docs/v40/refined/passport.jpg",
+      "sha256": "a22b4ed6df9148b9587332e99a95b4d44d88579ad77a9f2c7a2746a22c9642ee",
+      "width": 1366,
+      "height": 768
+    },
+    {
+      "path": "docs/v40/refined/wardrobe.jpg",
+      "sha256": "e12f47a44ba133c556168703abf3f6e344dae33d407ae3b8f4d58cbfcf9544f7",
+      "width": 1366,
+      "height": 768
+    }
+  ]
+}

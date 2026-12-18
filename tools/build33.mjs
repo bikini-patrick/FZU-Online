@@ -36,4 +36,4 @@ const tests=readdirSync('test').filter(f=>f.endsWith('.test.mjs')).sort().map(f=
 assert(tests.length)
 run('--test',...tests)
 run('checks/launch.mjs')
-console.log('V3.3 本机构建通过。启动游戏可运行 npm start。')
+console.log('V4.0 本机构建通过。启动游戏可运行 npm start。')

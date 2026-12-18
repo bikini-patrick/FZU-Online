@@ -1,3 +1,4 @@
+import {createDecoder} from '../public/network40.mjs'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {once} from 'node:events'
@@ -6,7 +7,7 @@ import WebSocket from 'ws'
 import {createLan} from '../server.mjs'
 import {nearby,handPanel} from '../public/social24.mjs'
 
-test('8 个 WebSocket 同房，4 对牵手同步、互不串线，独立解散后切回躲猫猫',async t=>{
+test('8 个 WebSocket 同房，4 对牵手同步、互不串线，独立解散',async t=>{
   const server=createLan()
   const port=await server.listen(0,'127.0.0.1')
   t.after(()=>server.close())
@@ -21,9 +22,10 @@ test('8 个 WebSocket 同房，4 对牵手同步、互不串线，独立解散�
   }
   for(let i=0;i<8;i++){
     const ws=new WebSocket(origin.replace('http','ws')+'/play',{origin})
+    const decode=createDecoder()
     const player={send:m=>ws.send(JSON.stringify(m))}
     ws.on('message',data=>{
-      const m=JSON.parse(data)
+      const m=decode(JSON.parse(data))
       if(m.type==='state')player.state=m
       if(m.type==='joined'){player.id=m.id;player.code=m.code}
       if(m.type==='error')errors.push(m.message)
@@ -47,7 +49,7 @@ test('8 个 WebSocket 同房，4 对牵手同步、互不串线，独立解散�
   const together=(view,a,b)=>{
     const first=view.players[a],second=view.players[b]
     return first.partner===second.id&&second.partner===first.id&&first.leading&&!second.leading&&
-      Math.abs(Math.hypot(first.x-second.x,first.y-second.y)-.82)<1e-6
+      Math.abs(Math.hypot(first.x-second.x,first.y-second.y)-.82)<.015
   }
   await until(()=>players.every(p=>pairs.every(([a,b])=>together(p.state,a,b))))
   assert(players.every(p=>p.state.hand.kind==='linked'))
@@ -57,7 +59,7 @@ test('8 个 WebSocket 同房，4 对牵手同步、互不串线，独立解散�
   players[7].send({type:'hand',action:'leave',to:players[0].id})
   await until(()=>players.every(p=>p.state.players.filter(q=>q.partner).length===6))
   for(const p of players)assert(pairs.slice(1).every(([a,b])=>together(p.state,a,b)))
-  players[0].send({type:'settings',mode:'hide'})
-  await until(()=>players.every(p=>p.state.mode==='hide'&&!p.state.hand&&p.state.players.every(q=>!q.partner)))
+  for(const [a,b] of pairs.slice(1))players[a].send({type:'hand',action:'leave',to:players[b].id})
+  await until(()=>players.every(p=>!p.state.hand&&p.state.players.every(q=>!q.partner)))
   assert.deepEqual(errors,[])
 })

@@ -1,7 +1,7 @@
 {
-  "edition": "FZU-Online 3.3",
-  "source_archive": "FZU-Online-v3.3.0-source.zip",
-  "source_url": "https://github.com/bikini-patrick/FZU-Online/releases/download/v3.3.0/FZU-Online-v3.3.0-source.zip",
+  "edition": "FZU-Online 4.0 LAN",
+  "source_archive": "FZU-Online-v4.0.0-source.zip",
+  "source_url": "https://github.com/bikini-patrick/FZU-Online/releases/download/v4.0.0/FZU-Online-v4.0.0-source.zip",
   "description": "同版配对目录。内含混合来源，分类仅用于定位，请查分项条款。",
   "attribution": "© OpenStreetMap contributors",
   "license_for_osm": "https://opendatacommons.org/licenses/odbl/1-0/",
@@ -760,8 +760,8 @@
     {
       "path": "public/fields26.mjs",
       "group": "routes-and-manifests",
-      "bytes": 12277,
-      "sha256": "b291528a550cf95dc99ec508ce27f8fa33165db720b137d46a651cf5c1eed928"
+      "bytes": 12285,
+      "sha256": "64cc6ca94a3f37964e5e5f5ca6b5720f126220d3d18ba15a95c01468e3b489fd"
     },
     {
       "path": "public/manifest29.mjs",
@@ -892,8 +892,8 @@
     {
       "path": "public/tracks.mjs",
       "group": "routes-and-manifests",
-      "bytes": 22701,
-      "sha256": "69d3992c5674e8a3cfc282f51ab4ab9fd1ff4876907d6a4adb0f3d0e51a463de"
+      "bytes": 21443,
+      "sha256": "3f3aff8b4a2e3f3d35d94509bd76504e0c7c6bee353e431827ca048508c5686f"
     },
     {
       "path": "tools/bake29/旗山四地标-烘焙场景.blend",

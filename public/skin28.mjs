@@ -1,6 +1,6 @@
 // Flexible garments and hands use a local palette of up to four affine transforms.
 // One instance per limb, no per-vertex JavaScript deformation or extra framebuffer.
-export const material28 = mat=>({skin:1,hair:2,cloth:3,shoe:4}[mat]||0)
+export const material28 = mat=>({skin:1,hair:2,cloth:3,shoe:4,anime:6,sheet:7,pleats:8}[mat]||0)
 export const skinVs28=`#version 300 es
 precision highp float;
 layout(location=0) in vec4 aNormal;
@@ -12,6 +12,7 @@ layout(location=7) in mat3x4 bone1;
 layout(location=10) in mat3x4 bone2;
 layout(location=13) in mat3x4 bone3;
 uniform mat4 vp;
+uniform float stroke40;
 out vec3 world,normal,tint28,surface28;
 out vec2 uv;
 flat out vec4 color;
@@ -23,7 +24,7 @@ void main(){
   color=paint;
   surface28=position.xyz;
   uv=vec2(0.);
-  gl_Position=vp*vec4(world,1.);
+  gl_Position=vp*vec4(world+normalize(normal)*stroke40,1.);
 }`
 
 export function skinBatch28(gl,shape){

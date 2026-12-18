@@ -20,7 +20,7 @@ test('晋江楼打卡前保留 T，打卡后 E 进楼；普通车必须明确选
   assert.equal(entryButton(site('jinjiang'),true,false).key,'E')
   assert.equal(entryButton(site('gate'),true,false),null)
   assert.equal(entryButton(site('food'),false,true).action,'parkEnter')
-  const g=new Game({code:'012345'})
+  const g=new Game({mode:'free',code:'012345'})
   g.join({id:'a',name:'晨风'},0)
   const act=m=>g.action('a',m,10)
   const p=g.players.get('a')
@@ -103,13 +103,13 @@ test('食堂栏杆附近 1.97 米到 1.83 米不再切换视角，贴墙收近�
 
 test('跳帧及短暂重连仅补取新通知，首次进房、重复快照与模式切换不回放',()=>{
   const notes=[{seq:1,text:'已还车'},{seq:3,text:'闭馆 · 学分 +1'},{seq:4,text:'任务完成'}]
-  const d={mode:'free',note:notes[2],notes}
-  const p={mode:'free',note:notes[0]}
+  const d={mode:'passport',note:notes[2],notes}
+  const p={mode:'passport',note:notes[0]}
   assert.equal(personalNotice(null,d),'')
   assert.equal(personalNotice(p,d),'闭馆 · 学分 +1 · 任务完成')
   assert.equal(personalNotice(d,d),'')
-  assert.equal(personalNotice({mode:'hide'},d),'')
-  assert.equal(personalNotice(p,{mode:'free',note:notes[1]}),notes[1].text)
+  assert.equal(personalNotice({mode:'unknown'},d),'')
+  assert.equal(personalNotice(p,{mode:'passport',note:notes[1]}),notes[1].text)
 })
 
 test('三条配送路线与四段校园跑每 25 厘米取样，沿途箭头全部在可走地面',t=>{
@@ -134,7 +134,7 @@ test('三条配送路线与四段校园跑每 25 厘米取样，沿途箭头全�
 })
 
 test('先收到骑行输入仍能通知到期，重连能补取断线期间的新消息',()=>{
-  const g=new Game({code:'012345'})
+  const g=new Game({mode:'free',code:'012345'})
   for(const id of ['a','b'])g.join({id,name:id},0)
   g.action('a',{type:'buy',item:'short'},0)
   g.action('b',{type:'buy',item:'umbrella'},0)
@@ -151,7 +151,7 @@ test('先收到骑行输入仍能通知到期，重连能补取断线期间的�
 })
 
 test('同帧任务超时、短租到期与其他玩家发言均可见',()=>{
-  const g=new Game({code:'012345'})
+  const g=new Game({mode:'free',code:'012345'})
   g.join({id:'a',name:'青禾'},0)
   g.action('a',{type:'errand',action:'accept',order:'noodles'},0)
   g.action('a',{type:'buy',item:'short'},630000)
@@ -165,7 +165,7 @@ test('同帧任务超时、短租到期与其他玩家发言均可见',()=>{
 
 test('走到图书馆东阶和紫荆园玻璃门边缘仍能从本楼进入、原路退出',()=>{
   for(const [place,x,y] of [['study',235.6,127.8],['study',213.3,121],['food',-377.513,-596.815],['dorm',-496.98,-685.49],['class',10.05,205.23],['jinjiang',552.5,322.43]]){
-    const g=new Game({code:'012345'})
+    const g=new Game({mode:'free',code:'012345'})
     g.join({id:'a',name:'小旗'},0)
     const p=g.players.get('a')
     Object.assign(p,{x,y,z:height(x,y)})
