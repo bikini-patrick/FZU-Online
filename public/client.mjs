@@ -56,11 +56,11 @@ function sound(notes=[580],duration=.095){
    })
  }catch{}
 }
-function toast(msg){
+function toast(msg,duration=2900){
  clearTimeout(toastTimer)
  if(modal.open){$('#feedback').textContent=msg;return}
  $('#toast').hidden=false;$('#toast').textContent=msg
- toastTimer=setTimeout(()=>$('#toast').hidden=true,2900)
+ toastTimer=setTimeout(()=>$('#toast').hidden=true,duration)
 }
 function updateSound(){ $('#sound').innerHTML=icon(on?'sound':'mute');$('#sound').setAttribute('aria-pressed',on)}
 updateSound()
@@ -141,7 +141,7 @@ function quit(message,closing=false){
  if(ws){act('leave');ws.close();ws=null}
  state=null;meId='';modal.close();$('#game').hidden=true;$('#welcome').hidden=false;$('#load').hidden=true;$('#toast').hidden=true
  $('#fit28')?.close();update();if(!closing)online()
- if(message)toast(message)
+ if(message)toast(message,message.startsWith('无法打开校园')?8000:2900)
 }
 $('#cancel').onclick=()=>quit()
 window.addEventListener('pagehide',()=>{if(ws||!$('#load').hidden)quit('',true)})

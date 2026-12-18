@@ -3,7 +3,7 @@ from pathlib import Path
 import argparse, hashlib, re, os, json, zipfile, tempfile
 ROOT=Path(__file__).resolve().parent.parent
 DIST=ROOT/'dist'
-TAG='v4.0.0'
+TAG='v4.0.1'
 ARCHIVES={edition:f'FZU-Online-{TAG}-{edition}.zip' for edition in ('source','game')}
 SOURCE_URL=f"https://github.com/bikini-patrick/FZU-Online/releases/download/{TAG}/{ARCHIVES['source']}"
 RUNTIME=['LICENSE','server.mjs','package.json','package-lock.json','启动福大Online-V4.0.cmd',

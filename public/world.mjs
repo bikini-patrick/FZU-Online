@@ -1,3 +1,4 @@
+import {coreFiles,loadCoreFile} from './resources40.mjs'
 import {stampPanes33,paneVertex33,spriteLook33,atmosphere,skyFragment,details,surfaceFragment,reflectedSurface,lampVertex,lampFragment,grassVertex,grassFragment} from './landscape.mjs'
 // WebGL 2. z up, metres, linear light. All assets are local.
 const $=s=>document.querySelector(s), D={}, cvs=$('#scene'), gl=cvs.getContext('webgl2',{antialias:!matchMedia('(pointer:coarse)').matches,alpha:false,powerPreference:'high-performance'});
@@ -7,42 +8,29 @@ if(!gl)throw new Error('请使用支持 WebGL 2 的浏览器并开启图形加�
 const g=gl;
 const bytes=s=>s;
 export {g,makeMatrix,worldPass,program};
-export async function loadCampus(progress){
+export async function loadCampus(progress,controller=new AbortController(),onDownloaded=()=>{}){
  const layout=[["world.gz", 0, 8857997], ["chunks.gz", 8857997, 9158290], ["sky.jpg", 9158290, 9431370], ["woods.png", 9431370, 10471841], ["grass.jpg", 10471841, 10540268], ["wall.jpg", 10540268, 10549552], ["road.jpg", 10549552, 10623572], ["pave.jpg", 10623572, 10705294], ["grassN.jpg", 10705294, 10806239], ["wallN.jpg", 10806239, 10833184], ["roadN.jpg", 10833184, 10926943], ["paveN.jpg", 10926943, 10939474]]
  // Keep parallel downloads independent of shader/mesh preparation, including retries.
- const controller=new AbortController()
  try{
    const urls=['world.bin','nav.bin','landscape.bin','facade.bin','daylight33.bin']
-   const responses=await Promise.all(urls.map(file=>fetch('/assets/'+file,{signal:controller.signal})))
-   if(!responses.every(r=>r.ok))throw Error('校园资源加载失败')
-   const sizes=responses.map(r=>Number(r.headers.get('Content-Length')))
-   const total=sizes.every(n=>n>0)?sizes.reduce((a,b)=>a+b,0):0
-   let received=0,last=-1
-   const step=n=>{
-     received+=n
-     const pct=total?Math.min(100,Math.floor(100*received/total)):Math.floor(received/100000)
-     if(pct===last)return
-     progress(total?'正在下载校园资源 · '+pct+'%':'已下载 '+(received/1e6).toFixed(1)+' MB')
-     last=pct
-   }
-   const [data,walk,extra,facade,daylight33]=await Promise.all(responses.map(async r=>{
-     if(!r.body?.getReader){const a=new Uint8Array(await r.arrayBuffer());step(a.length);return a}
-     const rd=r.body.getReader(),parts=[]
-     let len=0
-     while(true){
-       const {value,done}=await rd.read()
-       if(done)break
-       len+=value.length;parts.push(value);step(value.length)
-     }
-     const out=new Uint8Array(len)
-     let pos=0
-     for(const p of parts){out.set(p,pos);pos+=p.length}
-     return out
-   }))
-   if(data.length!==layout.at(-1)[2])throw Error('校园数据版本不一致')
+   const loaded=urls.map(()=>0)
+   const total=urls.reduce((n,file)=>n+coreFiles[file].bytes,0)
+   let last=-1
+   const [data,walk,extra,facade,daylight33]=await Promise.all(urls.map((file,i)=>
+     loadCoreFile(file,controller.signal,n=>{
+       loaded[i]=Math.max(loaded[i],n)
+       const pct=Math.floor(100*loaded.reduce((a,b)=>a+b,0)/total)
+       if(pct===last)return
+       last=pct
+       progress('正在加载校园资源 · '+pct+'%')
+     })
+   ))
+   if(controller.signal.aborted)throw controller.signal.reason
+   if(data.length!==layout.at(-1)[2])throw Error('场景布局与资源不匹配，请刷新页面并检查游戏包。')
    for(const [name,a,b] of layout)D[name]=data.subarray(a,b)
    D['walk.bin.gz']=walk;D['landscape.gz']=extra;D['facade.gz']=facade;D.daylight33=daylight33
  }catch(error){controller.abort();throw error}
+ onDownloaded()
  const world=worldPass()
  progress('正在载入建筑与树木')
  await world.load()

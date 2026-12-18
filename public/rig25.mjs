@@ -1,3 +1,4 @@
+import {fetchResource} from './resources40.mjs'
 // Rigid skin glTF profile. Each primitive is weighted to one bone. Recover bone-local
 // geometry once; the existing WebGL2 batches can then instance the same sleeve on
 // every arm. Two-link IK and the GLB idle clip drive the joints in avatar.mjs.
@@ -53,7 +54,7 @@ export function decodeStudents(buffer){
 // On the LAN the model is shared between the lobby and the game via ESM caching.
 export const loaded25=typeof window==='undefined'?null:await (async()=>{
   try{
-    const response=await fetch(new URL('./assets/students25.glb',import.meta.url),{signal:AbortSignal.timeout(8000)})
+    const response=await fetchResource('./assets/students25.glb',{signal:AbortSignal.timeout(8000)})
     if(!response.ok)throw Error('student asset '+response.status)
     return decodeStudents(await response.arrayBuffer())
   }catch(e){

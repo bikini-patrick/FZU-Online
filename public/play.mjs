@@ -94,13 +94,33 @@ export function selectPack28(tier){
  })
  return packs.select(tier,prefs.bake29,prefs.all30)
 }
+let downloading
 export function releasePack28(){
+ // Stop unfinished network requests on cancel. Once GPU preparation has
+ // started, keep the shared scene promise for the next visit.
+ if(downloading){
+   downloading.abort()
+   downloading=loadTask=null
+ }
  room?.release30?.()
  packs?.dispose()
  packs=packState=null
 }
 export async function ready(progress,current=()=>true){
- if(!loadTask)loadTask=loadCampus(progress).then(w=>{world=w;world.height=campusHeight(w.height);draw=createActors(g,world.actorLight);signs=createSigns(g);grade=createSky(g);room=createRooms(g);court=createFields(g);finish=makeFinish(g)}).catch(e=>{loadTask=null;throw e})
+ if(!loadTask){
+   const controller=downloading=new AbortController()
+   const task=loadCampus(text=>{if(current())progress(text)},controller,()=>{
+     if(downloading===controller)downloading=null
+   }).then(w=>{
+     world=w;world.height=campusHeight(w.height)
+     draw=createActors(g,world.actorLight);signs=createSigns(g);grade=createSky(g)
+     room=createRooms(g);court=createFields(g);finish=makeFinish(g)
+   }).catch(e=>{
+     if(loadTask===task)downloading=loadTask=null
+     throw e
+   })
+   loadTask=task
+ }
  await loadTask
  if(!current())return
  if(packState?.phase!=='ready'||packState.wanted!==prefs.pack28||packState.reason){

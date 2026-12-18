@@ -102,6 +102,11 @@ def snapshot():
     require(files['public/assets/daylight33.bin'].read_bytes()==table(),'daylight table')
     # The UI was rewritten for LAN. Keep the historical digest in its own edition.
     expected.update({n:v for n,v in review.items() if n!='public/client.mjs'})
+    # V4.0.1 switched the two loaders to inline requests. Keep the raw
+    # historical review intact and check the exact revised module hashes.
+    loaders=load('docs/rights.json')['updated_loaders']
+    require(set(loaders)=={'public/world.mjs','public/indoors.mjs'},'review scene loaders')
+    expected.update(loaders)
     client=files['public/client.mjs'].read_text('utf8')
     require('日光室外色彩' in client and 'agx' not in client.lower(),'review client daylight control')
     for n,d in expected.items():

@@ -1,21 +1,21 @@
 {
- "edition": "v4.0.0-lan",
+ "edition": "v4.0.1-lan",
  "scope_sha256": {
-  "art": "7c20fd30ed79cb3ecd5194459fd56f8fee5c508a195a4bf1c1bba2226b7bfb35",
-  "bpy": "19a81befaf90a6677b14fd9e8b802ef801d5f15aac54edfdaf7fc7bd4716c8f3",
-  "campus-data": "b0ab7d213cbc2375a1c0ec06bd397d2b9f5c54652b99e7346c8773d95f6c060a",
-  "code": "f6f12e689567691ce27497c90b3354f5e7ab359f03a8e4807e6c7b15e514a66f",
-  "colour": "ae4e685aa0c64f71a39178ac3afef9d477a4814c9ef296d5ca728ea2f3a295e6",
-  "community": "15fb53a6a550cc1f3a2c654099af2a672779fe2e151e23c519e6f5855e4fd731",
-  "dependencies": "33252db1f8cf66d4c1ddf356f1df7ea01856ca073ed03cc3bf4db90dd5be1caa",
-  "documentation": "304f8c96a208e2102ea438cd6c2e78c95aa08609adc0071c6683fcd936cb4d6b",
-  "environment": "2729d50c07119fc432cd7a64ac046e4bdf5b743e33df10d59d800d6f16a161cf",
-  "identity": "5fcf01575398f5c183e79a102b14368813705085edde15e2941e48a419061c70",
-  "map-review": "1208534ca02752db2457f7b4ddf7ede5bf7949d50e0aac7dcbee87da902254fa",
-  "original-assets": "578fa04b5c2857ff4422c5c043f7952b85c9c8b41dfc1df0dacc1b5d9655771d",
-  "outlines": "936cd98310c339668788c7a241fdcac0e0025fedaef3991eb5ea947b781e5ea2",
-  "records": "a93ef1e81ce365852bcf07a7a3e102e44a315b19b5f3e7f7f45f80069b654815",
-  "visual-assets": "6beacda73f8b83b19337e91e52e35c80c88c6dac8644a63687bf93280eeb201c"
+  "art": "6ebdf28fec7eefedfd766613f0ea0593ebf736ed987c08cf5053fa4d73f8d344",
+  "bpy": "ea652fe5dde1ab0a6c9cd8a1904514e925f9dc4a7316c7402a6cfcd21c4e6bcd",
+  "campus-data": "443aef596aa2d1a1954a0ee2261ae74e5bc5e15826bf9d40e80b35b93e81078f",
+  "code": "5c5fe01afe592ae961df320b342f09173f4ee70b0e2c2691361ae9a81b92b829",
+  "colour": "e0b7fc0f7d7d2beb28812af480c94debe67b54744674b26c894581cfa96706d4",
+  "community": "c96377461e3d93bb4dd65104e55bf048d9aa1eb548a9d5d99db642cd0ce01fa0",
+  "dependencies": "2fa5b07fb043285f69fbb8fab146f5bfca3edb9dd51d3b75d1595e2029e25cba",
+  "documentation": "f59d2f30793450a164ee775bcd41f136945e20f2c7bbec49bfa5d0d9852bdbbe",
+  "environment": "4eaefc1f63b1ddc83a84f9b77c6e25311abf4568cd6a38ffe141f168f660d049",
+  "identity": "3554a2bd34b64c2a2ace313d64d861c5d5808bcc1a2d88b694fd3d94a6607006",
+  "map-review": "ac6a88d0837f54e21538f56df938382326ef9708b1e376a76706ecd662f746b8",
+  "original-assets": "e9e240d2f3fecee2f2187fe6b54d8d6849405f20a22e51ede115fbdef4c09599",
+  "outlines": "5069751a554b4866b2da65b812f4af623a4f745245980baaf04290e7f5f353bc",
+  "records": "43a212b0dc6b252cf8c362d9fddd4d0496a91ddd884b7e8f422bc3fddc6c574b",
+  "visual-assets": "49e68216e137ea622c1deb7ae59d004a55f3d3a57168f5affd254b9559ec83a7"
  },
  "files": [
   {
@@ -96,7 +96,7 @@
    "scope": [
     "records"
    ],
-   "sha256": "eef573cd34bdad59808a4bc84d19c7a9b519d8f472172efd9e44d4f37ecf7031"
+   "sha256": "1e8a90c912de9076fa55b33c36e334657c8e2dbc990990e9386890ccad080f39"
   },
   {
    "path": "README.md",
@@ -104,7 +104,7 @@
    "scope": [
     "documentation"
    ],
-   "sha256": "1bf966a61f70ff0216c33dad12cceb72f539122ac8dc37d8f54645b068281758"
+   "sha256": "6dcefc7864396b9e92e8b2001cc4e4d38b9d9056aa34d3f710ba4e01a912ee8f"
   },
   {
    "path": "SECURITY.md",
@@ -570,7 +570,7 @@
    "scope": [
     "code"
    ],
-   "sha256": "34fa1b5466425d95d7f928f481e4e2a322d88e0818519ffa9a0a14cf81a5c7bd"
+   "sha256": "a72ddc24112c32f74585ade8d184e41398815165c530c41de28caf579c705013"
   },
   {
    "path": "checks/campus-shot.jpg",
@@ -1780,7 +1780,7 @@
    "scope": [
     "code"
    ],
-   "sha256": "34d30f41925fb0d1a0bfbdd4275587df3a54400c4fe7c32d670aa2da9267a873"
+   "sha256": "e90c5ea3d169884eb688f96fd084fc0931739758c30029bc7efcf233bf251497"
   },
   {
    "path": "checks/dine22.jpg",
@@ -4142,7 +4142,7 @@
    "scope": [
     "records"
    ],
-   "sha256": "9866a59231ab200b269863232bb3e55e9846ae2bd5f6f22a27419593efb2a787"
+   "sha256": "448517aff289f74f748e48360229280414830103ed8dbaea5f137b662394d82d"
   },
   {
    "path": "docs/v40/refined/desk.jpg",
@@ -4471,7 +4471,7 @@
     "records",
     "campus-data"
    ],
-   "sha256": "8823c63c0c311bd4695716b77449b54c2593d252e259489d4e9fafc91c3f978f"
+   "sha256": "338e3a12c391b72fc854f897bd1146f981e8d6eeeb8f51dd7f7dfb7935c68963"
   },
   {
    "path": "licenses/campus/art.md",
@@ -4489,7 +4489,7 @@
     "records",
     "campus-data"
    ],
-   "sha256": "f64411fa2700d227814a19b3b25a56f35411a8402864c9beb3e4a4e1859633d2"
+   "sha256": "cd2496b644da67c8c0e8fbe27b9aeedf01d394e03563f986b66b579b51910d02"
   },
   {
    "path": "licenses/campus/map.html",
@@ -5601,7 +5601,7 @@
    "scope": [
     "code"
    ],
-   "sha256": "b74e6eeab8e3baeb7bd73d2fac58636904ac45d285dadf856ad57d8ac6199e60"
+   "sha256": "6a7ce4c330e83a4d982a852c2e8eda271136166d3eeecb7e996c8992689efc6f"
   },
   {
    "path": "package.json",
@@ -5609,7 +5609,7 @@
    "scope": [
     "code"
    ],
-   "sha256": "c6826b7c93463106912e0d2bfaa43bee78a0e8b8092913a0ad6e31bd4e0e3ad0"
+   "sha256": "c52667c5306b3b387c9be53ae17c42773e3258a63b13f15403583fac56600ba1"
   },
   {
    "path": "public/ambience.mjs",
@@ -5970,7 +5970,7 @@
    "scope": [
     "code"
    ],
-   "sha256": "2fccaa24c750df1cf928a16b0d79567a16e1382f40d888c427029e662510bc9d"
+   "sha256": "f7af7abc471efa02c5f859c604b592e2695c07eee1e856ccf3f48a610386cd8b"
   },
   {
    "path": "public/community33.mjs",
@@ -5987,7 +5987,7 @@
    "scope": [
     "documentation"
    ],
-   "sha256": "fbfca0d0f7962eeb4b52191bbd9d8f3fff862d90e9e8e7feff433b691bb39f49"
+   "sha256": "fdb6655ba88191425405bdf2e260f76dc1d0deba01f95faf299ef5683b768f81"
   },
   {
    "path": "public/daily.css",
@@ -6100,7 +6100,7 @@
    "scope": [
     "documentation"
    ],
-   "sha256": "8baf94ed780ac5f7efc8c9132728b80905fd50c85164fbdab7a952527a228b7d"
+   "sha256": "5c10dd38f80beecde96eb2201e77c7c4e71396961b1adf24f6544d655d50ba01"
   },
   {
    "path": "public/indoors.mjs",
@@ -6109,7 +6109,7 @@
     "colour",
     "code"
    ],
-   "sha256": "f42d2f37190f754714a45806bb581eca1c9ad548c3eac480f5c44edadfcb82c2"
+   "sha256": "1b748ed533654cee24a70c57c830912ece2d3fbe8292afccafa6cde247a0056c"
   },
   {
    "path": "public/invite40.css",
@@ -6271,7 +6271,7 @@
    "scope": [
     "code"
    ],
-   "sha256": "f7874b961285e60d4a9e6f238b6136062e36bf184ba88e7102d92e141de9f31f"
+   "sha256": "b72433d4c06f684346864288ea76054fb3384fdef2d116821f9a34cf368e7aaf"
   },
   {
    "path": "public/packs28/hd/actor.webp",
@@ -6375,7 +6375,7 @@
    "scope": [
     "code"
    ],
-   "sha256": "59dffa261069e15b46b289b77d87471c935ed2c71030fd8ac51466ad4b2e8f89"
+   "sha256": "cc9bf3c991cef11ec07b42e56a5c126bd22881cc75bcfe9612b5d4ccc3223af0"
   },
   {
    "path": "public/portrait24.css",
@@ -6410,6 +6410,14 @@
    "sha256": "ea91d7118a5395289170da848b7c6758b996163bfbccf312591ab65a4911b7c0"
   },
   {
+   "path": "public/resources40.mjs",
+   "player": true,
+   "scope": [
+    "code"
+   ],
+   "sha256": "1158231dd0009895b1e24fe2ed95eec829f1727a44efba2bde25ed9c9d5cd75a"
+  },
+  {
    "path": "public/ride.mjs",
    "player": true,
    "scope": [
@@ -6431,7 +6439,7 @@
    "scope": [
     "code"
    ],
-   "sha256": "6395980b6109ad1dc96b6674fa8ae5010538685a5f82ee46d79dd431607bafba"
+   "sha256": "a425cfa82a39bd88ab7431c05973a248ff1f34ab613d2124595474884d9d3215"
   },
   {
    "path": "public/rooms30/class.bin",
@@ -6714,7 +6722,7 @@
    "scope": [
     "code"
    ],
-   "sha256": "ffb8ebec2094ca64bca9f610d5c4b84f7ab477fe6850dad5c15fe51e6da982c7"
+   "sha256": "81b47a14bb34fffdbfc4589d890c34ced5d2ad8c015b7d2548c54910db0bad04"
   },
   {
    "path": "server.mjs",
@@ -6722,7 +6730,7 @@
    "scope": [
     "code"
    ],
-   "sha256": "f13e2619c3a41a9bb4a492b10f492e21eabdd83cc74304d1198dc8754595e990"
+   "sha256": "8e0f24cbd567d43e2e35e64c01d1ecbf35860bbbe8aef9d97a1ac5729ceb375d"
   },
   {
    "path": "test/actors33.test.mjs",
@@ -6995,6 +7003,14 @@
     "code"
    ],
    "sha256": "05793cad9268a30b079912c013112e6b251d7d1acd6c534e6643caf7ca7dc84c"
+  },
+  {
+   "path": "test/resources401.test.mjs",
+   "player": false,
+   "scope": [
+    "code"
+   ],
+   "sha256": "2725577be809ebdebdae695f877bbb7ae6a6e0998e46e3e0b1be75377f1574e5"
   },
   {
    "path": "test/ride-slide.test.mjs",
@@ -7502,12 +7518,20 @@
    "sha256": "0a924e15a6bd3067c4d5e8609f75f43db908861140f1d7a69db896ecb14a3d48"
   },
   {
+   "path": "tools/patch401.py",
+   "player": false,
+   "scope": [
+    "code"
+   ],
+   "sha256": "9a45abc2e610ffbcd472123bc427921748a848fe66124fff89cae984155c966a"
+  },
+  {
    "path": "tools/release33.py",
    "player": false,
    "scope": [
     "code"
    ],
-   "sha256": "0f339eb274e75995606091abd906c018c12ada3bbbf7f9dc855d070cd5590a3b"
+   "sha256": "38d68a14bc4d63efb6067799ba42448de089bd7aeb1db643d3e8e922e9abb7d6"
   },
   {
    "path": "tools/rights33/__init__.py",
@@ -7523,7 +7547,7 @@
    "scope": [
     "code"
    ],
-   "sha256": "7bdff0b8f8b26a67b1b05193b53fa115438fd94d00ef20ce8fba173b40d0faa3"
+   "sha256": "d714aa228bd6f0b790b39fd4f93626eea805bcbf8830b1bd645468ad123aa86a"
   },
   {
    "path": "tools/rights33/glyphs.py",
@@ -7619,7 +7643,7 @@
    "scope": [
     "documentation"
    ],
-   "sha256": "5a23fb0ed066df6227802f80fffef7f1e846a51df1eae58ed7e9037858d053c4"
+   "sha256": "687ef6f1f945d8255e6d54391a3d31d9d1a10aabfc8d0e6d47310051860b29b6"
   },
   {
    "path": "本机构建-V4.0.cmd",
@@ -7635,7 +7659,7 @@
    "scope": [
     "documentation"
    ],
-   "sha256": "0fefb43d389c5d8968fa04ce7ee3f1cb21835c0e46f1f72c5aac9613b2495f37"
+   "sha256": "a2545b9ca4a8a683fa5b63cc3d317e5b3e8111d75d3a11c15ed562a8846d4364"
   }
  ],
  "delta_from_v3.3.0": {
@@ -7672,6 +7696,7 @@
    "public/outfit40.mjs",
    "public/passport.css",
    "public/passport.mjs",
+   "public/resources40.mjs",
    "public/ride.mjs",
    "public/sheetMesh.mjs",
    "public/studentRig40.mjs",
@@ -7681,8 +7706,10 @@
    "test/invite40.test.mjs",
    "test/launch40.test.mjs",
    "test/passport40.test.mjs",
+   "test/resources401.test.mjs",
    "test/wardrobe40.test.mjs",
    "test/world40.test.mjs",
+   "tools/patch401.py",
    "启动福大Online-V4.0.cmd",
    "本机构建-V4.0.cmd"
   ],
@@ -7728,10 +7755,13 @@
    "public/hub26.mjs",
    "public/icons.mjs",
    "public/index.html",
+   "public/indoors.mjs",
    "public/options.mjs",
+   "public/packs28.mjs",
    "public/play.mjs",
    "public/portrait24.mjs",
    "public/props22.mjs",
+   "public/rig25.mjs",
    "public/rules.mjs",
    "public/skin28.mjs",
    "public/social24.mjs",
@@ -7741,6 +7771,7 @@
    "public/v21.css",
    "public/v24.css",
    "public/v25.css",
+   "public/world.mjs",
    "server.mjs",
    "test/bugfix22.test.mjs",
    "test/campus22.test.mjs",

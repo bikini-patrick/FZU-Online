@@ -8,7 +8,7 @@
 
 原始地图、建筑和路网数据仅随对应的完整源码提供，运行包只含游戏使用的部分和配对说明。
 
-© [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) · [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/)。模型使用 OSM 要素并补充建筑、生活区、道路、入口与碰撞网格。已删除编辑者账号、变更集、时间及部分联系和门牌标签。同版[完整源码 ZIP](https://github.com/bikini-patrick/FZU-Online/releases/download/v4.0.0/FZU-Online-v4.0.0-source.zip) 内的 model/data/fzu.osm、quads.gz、其他中间数据及 model/src 包含摘录和处理过程。运行包未附所有底库。发布范围依据维护者的核实说明，使用时请保留同版数据入口和 ODbL 声明。
+© [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) · [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/)。模型使用 OSM 要素并补充建筑、生活区、道路、入口与碰撞网格。已删除编辑者账号、变更集、时间及部分联系和门牌标签。同版[完整源码 ZIP](https://github.com/bikini-patrick/FZU-Online/releases/download/v4.0.1/FZU-Online-v4.0.1-source.zip) 内的 model/data/fzu.osm、quads.gz、其他中间数据及 model/src 包含摘录和处理过程。运行包未附所有底库。发布范围依据维护者的核实说明，使用时请保留同版数据入口和 ODbL 声明。
 
 [校园总图](https://hjz.fzu.edu.cn/info/1061/1782.htm)、规划公示、照片、校名题字和公共艺术品分别核实。此处致谢不表示学校或原作者授权。不将学校标识、他人作品、地理数据及个人信息纳入项目自有授权。
 

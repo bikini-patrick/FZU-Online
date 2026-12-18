@@ -15,12 +15,27 @@ const url='http://127.0.0.1:'+await app.listen(0)+'/'
 const b=await chromium.launch({channel:'chrome',headless:true,args:['--enable-unsafe-swiftshader','--disable-background-timer-throttling','--disable-renderer-backgrounding']})
 const mobile=await b.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:1})
 const desk=await b.newPage({viewport:{width:1366,height:768}})
-const errs=[]
+const errs=[],blocked=[]
+const scene='/api/scene/401/'
+const core=['world','nav','landscape','facade','daylight33'].map(name=>scene+'assets/'+name).sort()
+const legacy=path=>/\.(bin|glb)$/i.test(path)
+const redact=text=>text.replace(/\b(?:\d{1,3}\.){3}\d{1,3}\b/g,'[IP]')
 for(const p of [desk,mobile]){
  p.setDefaultTimeout(30000)
- p.on('pageerror',e=>{if(errs.length<4)console.log('PAGE',e.stack);errs.push(e.message)})
- p.on('response',r=>{if(r.status()>=400)errs.push([r.url(),r.status()])})
- p.on('websocket',s=>{const expand=createDecoder(); s.on('framereceived',({payload})=>{const m=JSON.parse(payload);if(m.type==='joined')p.me=m.id;if(m.type==='state'){p.s=expand(m);p.pose=p.s.players.find(u=>u.id===p.me)}if(m.type==='error')console.log('server',m.message)})})
+ p.coreResponses=[]
+ // Simulate a download manager taking over binary URLs, even with a query string.
+ await p.route(u=>legacy(u.pathname),route=>{
+   blocked.push(new URL(route.request().url()).pathname)
+   return route.abort('blockedbyclient')
+ })
+ p.on('pageerror',e=>{if(errs.length<4)console.log('PAGE',redact(e.stack||e.message));errs.push(redact(e.message))})
+ p.on('response',r=>{
+   const path=new URL(r.url()).pathname,headers=r.headers(),type=headers['content-type']
+   if(r.status()>=400)errs.push([path,r.status()])
+   if(/^application\/octet-stream\b/i.test(type))errs.push([path,type])
+   if(core.includes(path))p.coreResponses.push({path,status:r.status(),type,disposition:headers['content-disposition']})
+ })
+ p.on('websocket',s=>{const expand=createDecoder(); s.on('framereceived',({payload})=>{const m=JSON.parse(payload);if(m.type==='joined')p.me=m.id;if(m.type==='state'){p.s=expand(m);p.pose=p.s.players.find(u=>u.id===p.me)}if(m.type==='error')console.log('server',redact(m.message))})})
 }
 const wait=ms=>new Promise(r=>setTimeout(r,ms))
 const shot=async(p,id)=>{await p.screenshot({path:join(out,id+'.jpg'),quality:92,timeout:35000});console.log(id,await p.evaluate(()=>[document.documentElement.scrollWidth,innerWidth]))}
@@ -34,7 +49,7 @@ try{
  await desk.click('#lanInvite')
  if(app.urls.length){
    await desk.waitForSelector('#invite40 svg')
-   assert.equal(await desk.inputValue('#invite40 input'),app.urls[0])
+   assert(await desk.inputValue('#invite40 input')===app.urls[0])
    await desk.click('#invite40 button')
    await desk.waitForFunction(()=>document.querySelector('#invite40 small').textContent.includes('复制'))
  }else await desk.waitForFunction(()=>document.querySelector('#invite40').textContent.includes('没有可分享'))
@@ -61,7 +76,10 @@ try{
  await desk.click('[data-fit28=apply]')
  // A stale lobby can still say "open" when the world has filled up.
  let campusDownloads=0
- const watch=req=>{if(req.url().endsWith('.bin')||req.url().endsWith('/play.mjs'))campusDownloads++}
+ const watch=req=>{
+   const path=new URL(req.url()).pathname
+   if(path.startsWith(scene)||legacy(path)||path==='/play.mjs')campusDownloads++
+ }
  desk.on('request',watch)
  await desk.route('**/health',route=>route.fulfill({json:{ok:true,capacity:50,online:49,available:0}}))
  await desk.click('#enter')
@@ -76,6 +94,16 @@ try{
  await shot(desk,'game')
  await mobile.click('#enter');await mobile.waitForSelector('#roomLabel:not(:empty)')
  await until(()=>mobile.s?.players.length===2&&desk.s.players.length===2)
+ assert.deepEqual(blocked,[])
+ for(const [label,p] of [['桌面',desk],['手机横屏',mobile]]){
+   assert.deepEqual(p.coreResponses.map(r=>r.path).sort(),core,label+'核心资源应各加载一次')
+   for(const r of p.coreResponses){
+     assert.equal(r.status,200,r.path)
+     assert.equal(r.type,'application/vnd.fzu-online.resource',r.path)
+     assert.equal(r.disposition,'inline',r.path)
+   }
+   console.log(label+'核心资源响应数',p.coreResponses.length)
+ }
  assert.equal(mobile.s.players.find(p=>p.id===desk.me).look.top,'top_4')
  const friend=desk.s.players.find(p=>p.id===mobile.me)
  assert.equal(friend.look.gender,'female')
@@ -135,13 +163,36 @@ try{
  const oldId=desk.me
  await desk.reload()
  await desk.waitForSelector('#locations button')
+ // Hold the old response through cancellation. A new click must not wait for it.
+ let held,worldRequests=0,fallbackRequests=0
+ const isWorld=u=>u.pathname===scene+'assets/world'
+ const intercept=route=>{
+   if(++worldRequests===1){held=route;return}
+   return route.continue()
+ }
+ desk.on('request',r=>{if(new URL(r.url()).pathname===scene+'assets/world/text')fallbackRequests++})
+ await desk.route(isWorld,intercept)
  await desk.click('#enter')
+ await until(()=>held)
+ await desk.click('#cancel')
+ await desk.click('#enter')
+ await until(()=>worldRequests===2)
+ await held.fulfill({body:''}).catch(()=>{}) // The cancelled request may have closed already.
  await until(()=>desk.me!==oldId&&desk.pose.id===desk.me)
+ assert.equal(fallbackRequests,0)
+ await desk.unroute(isWorld,intercept)
+ console.log('取消未完成的资源加载后可重新进入，旧请求未触发备用下载')
  assert.deepEqual(desk.s.passport.stamps,['gate'])
  assert.equal(desk.pose.look.top,'top_4')
+ assert.deepEqual(blocked,[])
  assert.deepEqual(errs,[])
  console.log('PASS desktop, mobile emulation, outfit, book, stamp, download, pixel, restore')
+}catch(error){
+ // Playwright navigation errors can include the full invitation URL.
+ console.error(redact(error.stack||String(error)))
+ process.exitCode=1
 }finally{
+ console.log('模拟下载器拦截次数',blocked.length)
  console.log('Error count',errs.length)
  await b.close();await app.close();rmSync(saveDir,{recursive:true,force:true})
 }

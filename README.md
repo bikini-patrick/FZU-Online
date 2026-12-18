@@ -1,6 +1,8 @@
 # 福大 Online · 旗山校区
 
-**V4.0 局域网版**　[下载游戏包](https://github.com/bikini-patrick/FZU-Online/releases/download/v4.0.0/FZU-Online-v4.0.0-game.zip) · [下载完整源码和模型](https://github.com/bikini-patrick/FZU-Online/releases/download/v4.0.0/FZU-Online-v4.0.0-source.zip) · [版本与校验值](https://github.com/bikini-patrick/FZU-Online/releases/tag/v4.0.0)
+**V4.0.1 局域网版**　[下载游戏包](https://github.com/bikini-patrick/FZU-Online/releases/download/v4.0.1/FZU-Online-v4.0.1-game.zip) · [下载完整源码和模型](https://github.com/bikini-patrick/FZU-Online/releases/download/v4.0.1/FZU-Online-v4.0.1-source.zip) · [版本与校验值](https://github.com/bikini-patrick/FZU-Online/releases/tag/v4.0.1)
+
+**已安装 V4.0.0 的房主**　[下载增量补丁](https://github.com/bikini-patrick/FZU-Online/releases/download/v4.0.1/FZU-Online-v4.0.1-patch.zip)。先关闭旧服务，再将补丁内容覆盖到含 `server.mjs` 的原目录，重启后让玩家刷新。该补丁修复了下载器反复接管场景文件、进而误报“校园数据版本不一致”的问题。首次安装请下载完整游戏包。
 
 一台电脑开启校园，手机和电脑同网加入。最多 50 人可以一起逛旗山校区、集齐 12 枚印章，或骑车去湖边钓鱼、喂猫，给朋友留一张校园明信片。个人制作的非官方游戏，场景经过简化，不能用于实际导航。
 

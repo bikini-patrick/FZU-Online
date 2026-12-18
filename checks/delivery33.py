@@ -9,7 +9,7 @@ from urllib.parse import urlsplit
 from urllib.request import build_opener, ProxyHandler, Request
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = '4.0.0'
+VERSION = '4.0.1'
 LAUNCHER = '启动福大Online-V4.0.cmd'
 
 # Load ws and the actual client decoder from each unpacked distribution.
@@ -117,6 +117,13 @@ def verify_player(directory, env):
             for name in ('credits.html', 'client.mjs', 'passport.mjs', 'network40.mjs',
                          'manifest33.mjs', 'bakes33/dorm/light.webp', 'assets/world.bin'):
                 assert get(name) == (directory / 'public' / name).read_bytes(), name
+            for name in ('assets/world.bin', 'assets/daylight33.bin', 'rooms30/study.bin',
+                         'packs28/standard/students.glb', 'bakes33/library/uv.bin'):
+                path = 'api/scene/401/' + name.rsplit('.', 1)[0]
+                with client.open(url + path, timeout=15) as response:
+                    assert response.headers.get_content_type() == 'application/vnd.fzu-online.resource'
+                    assert response.headers['Content-Disposition'] == 'inline'
+                    assert response.read() == (directory / 'public' / name).read_bytes()
             for name in ('local-data/campus.json', 'model/data/fzu.osm', 'lib/game.mjs',
                          'server.mjs', 'FILELIST.json'):
                 try:

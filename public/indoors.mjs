@@ -1,3 +1,4 @@
+import {fetchResource} from './resources40.mjs'
 import {paintVisitorSigns,buildVisitorFloor,studyUp,floorRect,shopStrip} from './buildings.mjs'
 // Metre-scale rooms. One static indexed mesh per room and a shared, locally painted atlas.
 export const rooms = ['dorm', 'food', 'class', 'study', 'foyer', 'gallery', 'stacks', 'tea', 'mart']
@@ -797,7 +798,7 @@ export function createRooms(gl) {
     const {controller,id,mesh}=entry
     const timeout=setTimeout(()=>controller.abort(),12000)
     try{
-      const r=await fetch(new URL('./rooms30/'+id+'.bin',import.meta.url),{signal:controller.signal})
+      const r=await fetchResource('./rooms30/'+id+'.bin',{signal:controller.signal})
       if(!r.ok||!r.body)throw Error('室内光照不可用')
       const source=r.body.pipeThrough(new DecompressionStream('gzip'))
       const bytes=await new Response(source).arrayBuffer()

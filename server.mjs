@@ -1,3 +1,4 @@
+import {coreFiles,resourcePath,resourceType} from './public/resources40.mjs'
 import {gzipSync} from 'node:zlib'
 import http from 'node:http'
 import https from 'node:https'
@@ -18,12 +19,28 @@ const mime={'.html':'text/html; charset=utf-8','.css':'text/css','.mjs':'text/ja
 const assets=new Map()
 for(const file of readdirSync(root,{recursive:true})){
  const type=mime[path.extname(file)]
- if(type)assets.set('/'+file.split(path.sep).join('/'),{type,file:path.join(root,file)})
+ if(!type)continue
+ const name='/'+file.split(path.sep).join('/'),item={type,file:path.join(root,file)}
+ assets.set(name,item)
+ // Alias only enumerated public assets. Never construct disk paths from a request.
+ const route=resourcePath(name)
+ if(route===name)continue
+ if(assets.has(route))throw Error('重复的校园资源入口 '+route)
+ assets.set(route,{...item,type:resourceType,inline:true})
+ if(name.startsWith('/assets/')&&Object.hasOwn(coreFiles,name.slice(8))){
+   assets.set(route+'/text',{...item,type:'text/plain; charset=us-ascii',inline:true,base64:true})
+ }
 }
 const local=ip=>/^(127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|169\.254\.)/.test(ip)
 const addresses=()=>Object.entries(networkInterfaces()).flatMap(([name,list])=>
  list.filter(a=>a.family==='IPv4'&&!a.internal&&local(a.address)&&!/Karing|TUN |TAP-|Tailscale|VPN|Wireguard|ZeroTier|vEthernet|WSL|VirtualBox|VMware|docker/i.test(name)).map(a=>({ip:a.address,virtual:/virtual|wsl|vmware|vEthernet|docker/i.test(name)})))
  .sort((a,b)=>a.virtual-b.virtual).map(a=>a.ip)
+function streamAsset(res,file,encoding){
+ const stream=createReadStream(file,{encoding})
+ // An intercepted or cancelled response can close before the file is read.
+ res.once('close',()=>stream.destroy())
+ stream.on('error',()=>res.destroy()).pipe(res)
+}
 function send(s,msg){
  if(s.readyState!==1||s.bufferedAmount>=96000)return false
  s.send(JSON.stringify(msg))
@@ -48,7 +65,7 @@ export function createLan({saveDir,tls,capacity=50,aoi=100,hz=10,ipLimit=60}={})
  const connections=new Map()
  let sent=0,lastMeter=Date.now(),broadcastAt=0,peak=0,lagMax=0,limitUntil=0,maxTick=0
  const online=()=>[...sessions.values()].filter(e=>e.socket).length
- const health=()=>({ok:true,version:'4.0.0',online:online(),capacity,available:Math.max(0,capacity-game.players.size),storage:profiles.status().state,hz:Date.now()<limitUntil?5:hz,aoi:game.aoi})
+ const health=()=>({ok:true,version:'4.0.1',online:online(),capacity,available:Math.max(0,capacity-game.players.size),storage:profiles.status().state,hz:Date.now()<limitUntil?5:hz,aoi:game.aoi})
  let urls=[],secureUrls=[],hosts=new Set(),secureHosts=new Set(),timer,alive,autosave
  function allowed(req){return local(req.socket.remoteAddress)&&(req.socket.encrypted?secureHosts:hosts).has(req.headers.host)}
  function handle(req,res){
@@ -69,6 +86,12 @@ export function createLan({saveDir,tls,capacity=50,aoi=100,hz=10,ipLimit=60}={})
    if(!item){res.writeHead(404).end();return}
    try{
      const stat=statSync(item.file)
+     if(item.inline)res.setHeader('Content-Disposition','inline')
+     if(item.base64){
+       res.writeHead(200,{'Content-Type':item.type,'Content-Length':4*Math.ceil(stat.size/3),'Cache-Control':'no-store'})
+       if(req.method==='HEAD')return res.end()
+       return streamAsset(res,item.file,'base64')
+     }
      const compressed=stat.size>1200&&/^(text|image\/svg)/.test(item.type)&&/(?:^|,)\s*gzip\s*(?:,|$)/i.test(req.headers['accept-encoding']||'')
      const tag='"'+stat.size+'-'+Math.trunc(stat.mtimeMs)+(compressed?'-gzip':'')+'"'
      res.setHeader('Vary','Accept-Encoding')
@@ -78,10 +101,10 @@ export function createLan({saveDir,tls,capacity=50,aoi=100,hz=10,ipLimit=60}={})
        if(item.tag!==tag){item.gz=gzipSync(readFileSync(item.file),{level:5});item.tag=tag}
        res.setHeader('Content-Encoding','gzip')
      }
-     res.writeHead(200,{'Content-Type':item.type,'Content-Length':compressed?item.gz.length:stat.size,'Cache-Control':/^(image|model|application)/.test(item.type)?'public, max-age=1800, must-revalidate':'no-cache'})
+     res.writeHead(200,{'Content-Type':item.type,'Content-Length':compressed?item.gz.length:stat.size,'Cache-Control':item.inline?'private, no-cache':/^(image|model|application)/.test(item.type)?'public, max-age=1800, must-revalidate':'no-cache'})
      if(req.method==='HEAD')return res.end()
      if(compressed)return res.end(item.gz)
-     createReadStream(item.file).on('error',()=>res.destroy()).pipe(res)
+     streamAsset(res,item.file)
    }catch(error){
      // A missing optional asset should never close rooms or discard progress.
      if(res.headersSent)res.destroy()
@@ -266,7 +289,7 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
  try{port=await app.listen(Number(env.FZU_PORT||8094),env.FZU_HOST)}
  catch(e){if(e.code!=='EADDRINUSE'||env.FZU_PORT)throw e;port=await app.listen(0,env.FZU_HOST)}
  const url='http://127.0.0.1:'+port+'/'
- console.log('\n  福大 Online   /   V4.0  ·  局域网版\n\n  本机打开  '+url)
+ console.log('\n  福大 Online   /   V4.0.1  ·  局域网版\n\n  本机打开  '+url)
  for(const u of app.urls)console.log('  同网设备  '+u)
  if(app.securePort)console.log('  本机安全  https://127.0.0.1:'+app.securePort+'/')
  for(const u of app.secureUrls)console.log('  同网安全  '+u)

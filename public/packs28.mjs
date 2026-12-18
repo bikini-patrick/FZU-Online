@@ -1,3 +1,5 @@
+import {fetchResource,validAsset28} from './resources40.mjs'
+export {validAsset28}
 import {streamFocus33} from './focus33.mjs'
 import {campus30} from './manifest30.mjs'
 export const zoneBytes30=[0,...['hd','ultra'].map(id=>campus30.ground.file.bytes+
@@ -10,17 +12,6 @@ export const packBytes28=manifest28.map(r=>Object.values(r.assets).reduce((s,x)=
 const fail=()=>{throw Error('角色数据格式不匹配')}
 const check=v=>{if(!v)fail()}
 const srgb=x=>x<.0031308?12.92*x:1.055*x**(1/2.4)-.055
-const crcTable=Uint32Array.from({length:256},(_,i)=>{
- for(let n=0;n<8;n++)i=i&1?0xedb88320^(i>>>1):i>>>1
- return i
-})
-export function validAsset28(buffer,info){
- if(!info||buffer.byteLength!==info.bytes)return false
- const data=new Uint8Array(buffer)
- let c=-1
- for(let i=0;i<data.length;i++)c=(c>>>8)^crcTable[(c^data[i])&255]
- return (~c>>>0)===info.crc
-}
 // This loader deliberately accepts the rig library produced by tools/avatar28/build.mjs.
 // Primitive data is inverted from Blender-friendly Y-up bind pose to local Z-up metres.
 export function decodeRig28(buffer,tier){
@@ -105,7 +96,7 @@ async function illumination29(gl,tier,signal,zone,detail){
   const prefix=detail?'./bakes33/'+zone+'/':ground?'./bakes30/':zone?'./bakes30/'+zone+'/':'./bakes29/'
   const size=detail?detail.size:ground?2048:1024<<tier
   async function data(file){
-    const r=await fetch(new URL(prefix+file,import.meta.url),{signal})
+    const r=await fetchResource(prefix+file,{signal})
     if(!r.ok)throw Error('无法读取光照资源')
     const bytes=await r.arrayBuffer()
     if(signal.aborted||!validAsset28(bytes,ground?campus30.ground.file:spec.files[file]))throw Error('烘焙校验失败')
@@ -166,7 +157,7 @@ export function createPack28(gl,notify=()=>{},{portrait=false}={}){
    const spec=manifest28[tier],next={...empty(),tier}
    const signal=controller.signal
    const pending=Object.keys(spec.assets).filter(n=>!portrait||n!=='terrain.webp').map(async file=>{
-     const r=await fetch(new URL('./packs28/'+spec.dir+'/'+file,import.meta.url),{signal})
+     const r=await fetchResource('./packs28/'+spec.dir+'/'+file,{signal})
      if(!r.ok)throw Error('无法读取 '+file)
      const bytes=await r.arrayBuffer()
      if(signal.aborted)throw Error('取消加载')
